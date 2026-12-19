@@ -1,0 +1,11 @@
+# Sobreposição para E2E: frontend em build de PRODUÇÃO (CSP estrita, sem overlay de dev).
+# Usado por `make test-e2e` em projeto Compose isolado (-p minhasaude-e2e), com volumes descartáveis.
+services:
+  frontend:
+    build:
+      context: ./frontend
+      target: prod
+    image: minhasaude-frontend:prod
+    volumes: !reset []
+    environment:
+      NEXT_TELEMETRY_DISABLED: "1"

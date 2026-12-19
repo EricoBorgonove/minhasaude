@@ -26,3 +26,12 @@ COPY --from=build --chown=node:node /app/public ./public
 USER node
 EXPOSE 3000
 CMD ["node", "server.js"]
+
+# Testes E2E (Playwright com navegadores) executados contra a stack via nginx.
+FROM mcr.microsoft.com/playwright:v1.66.1-noble AS e2e
+WORKDIR /app
+COPY package.json package-lock.json ./
+RUN npm ci --no-audit --no-fund && npm cache clean --force
+COPY playwright.config.ts tsconfig.json ./
+COPY e2e ./e2e
+CMD ["npx", "playwright", "test"]

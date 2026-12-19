@@ -5,7 +5,9 @@ const baseURL = process.env.E2E_BASE_URL ?? "http://localhost:8080";
 
 export default defineConfig({
   testDir: "./e2e",
-  fullyParallel: true,
+  // Um worker: com 3 navegadores em paralelo a VM Docker (≈4 GiB) estoura timeouts do axe;
+  // 18 testes rodam em ~30 s em série. Reavaliar quando houver mais testes.
+  workers: 1,
   forbidOnly: !!process.env.CI,
   retries: process.env.CI ? 1 : 0,
   reporter: [["list"], ["html", { open: "never" }]],
