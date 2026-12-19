@@ -32,3 +32,12 @@
 | RF-28 | RN-28 | US-28/UC-28 | T28 | AC-28.1–5 |
 | RF-29 | RN-29 | US-29/UC-29 | T29 | AC-29.1–4 |
 | RF-30 | RN-30 | US-30/UC-30 | T30 | AC-30.1–4 |
+
+## Evidências de implementação
+
+| Tarefa | Critério | Evidência |
+|---|---|---|
+| T01 | AC-01.1 subir stack limpa | `make test-compose-boot` (projeto isolado, volumes vazios) |
+| T01 | AC-01.2 health 200 sem dados privados | `apps/core/tests/test_health.py`, `test_contract.py`, `frontend/e2e/home.spec.ts` |
+| T01 | AC-01.3 serviços internos não publicados | `test_clean_compose_boot.sh` (config e `docker ps`), redes `internal: true` |
+| T01 | AC-01.4 lint e testes passam | `make lint`, `make test-backend`, `make test-frontend`, `make test-e2e`, CI `.github/workflows/ci.yml` |

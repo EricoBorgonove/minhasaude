@@ -1,4 +1,17 @@
 # Changelog
 
+## [Não lançado]
+
+### T01 — Fundação do repositório (19/12/2026)
+- Monorepo com backend Django 5.2 LTS/DRF (Python 3.13, `uv.lock`) e frontend Next.js 16/React 19/TypeScript 6 (`package-lock.json`).
+- Settings `base/dev/test/prod`; produção recusa iniciar sem segredo forte, hosts e origens CSRF; `REGISTRATION_OPEN=false` por padrão.
+- `GET /api/v1/health/live` e `GET /api/v1/health/ready` (503 sem detalhes internos); contrato OpenAPI refinado.
+- Envelope de erro `{code,message,field_errors,request_id}`, `request_id` ponta a ponta, logs JSON sem query/corpo, `Cache-Control: no-store` e CSP na API.
+- Página pública inicial, estado de indisponibilidade (Next e página estática do nginx), 404 em pt-BR, CSP com nonce em produção.
+- `compose.yaml` (dev) com nginx, frontend, backend, Celery worker/beat, PostgreSQL 17 e Redis 8; somente nginx publicado em 127.0.0.1.
+- `compose.prod.yaml` base (não-root, read-only, cap_drop, TLS/HSTS) sem deploy.
+- Makefile de gates, `test_clean_compose_boot`, E2E Playwright + axe, CI no GitHub Actions.
+- ADRs 008–011.
+
 ## 1.0.0-planning — 2026-12-19
 - Baseline de engenharia, escopo e planos. Nenhuma implementação.
