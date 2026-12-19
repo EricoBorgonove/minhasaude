@@ -28,3 +28,7 @@ test-results/
 # Sistema / editores
 .DS_Store
 .idea/
+
+# Certificados e chaves
+*.pem
+*.key
