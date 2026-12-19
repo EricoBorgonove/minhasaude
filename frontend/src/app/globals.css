@@ -1,0 +1,65 @@
+@import "tailwindcss";
+
+/* Tokens de docs/design/01-design-system.md. Tema escuro segue o sistema; alternância manual é T04. */
+:root {
+  --primary: #132e2a;
+  --primary-foreground: #ffffff;
+  --accent: #36715f;
+  --gold: #b5a16c;
+  --background: #f5f4ef;
+  --surface: #ffffff;
+  --text: #132e2a;
+  --muted: #50615b;
+  --danger: #a12d35;
+  --warning: #875500;
+  --border: #d9d6cb;
+  color-scheme: light;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --primary: #b5a16c;
+    --primary-foreground: #132e2a;
+    --accent: #85b49e;
+    --background: #0d1c19;
+    --surface: #19342f;
+    --text: #eae8df;
+    --muted: #afc3ba;
+    --danger: #f1a7ab;
+    --warning: #f0c477;
+    --border: #2c4a44;
+    color-scheme: dark;
+  }
+}
+
+@theme inline {
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-accent: var(--accent);
+  --color-gold: var(--gold);
+  --color-background: var(--background);
+  --color-surface: var(--surface);
+  --color-foreground: var(--text);
+  --color-muted: var(--muted);
+  --color-danger: var(--danger);
+  --color-warning: var(--warning);
+  --color-border: var(--border);
+  --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+}
+
+html {
+  font-size: 16px;
+}
+
+body {
+  background: var(--background);
+  color: var(--text);
+  font-family: var(--font-sans);
+}
+
+:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
+}
