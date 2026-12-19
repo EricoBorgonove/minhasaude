@@ -40115,100 +40115,20 @@
     "/health/live": {
       "get": {
         "operationId": "get_health_live",
-        "summary": "T29 GET health/live",
+        "summary": "T01 GET health/live — liveness do processo (não consulta dependências)",
         "tags": [
+          "T01",
           "T29"
         ],
         "security": [],
         "parameters": [],
         "responses": {
           "200": {
-            "description": "Sucesso",
+            "description": "Processo saudável; nenhum dado privado ou interno.",
             "content": {
               "application/json": {
                 "schema": {
-                  "type": "object",
-                  "description": "Projeção específica do domínio; não retornar campos privados."
-                }
-              }
-            }
-          },
-          "400": {
-            "description": "Erro padronizado",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
-          },
-          "401": {
-            "description": "Erro padronizado",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
-          },
-          "403": {
-            "description": "Erro padronizado",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
-          },
-          "404": {
-            "description": "Erro padronizado",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
-          },
-          "409": {
-            "description": "Erro padronizado",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
-          },
-          "413": {
-            "description": "Erro padronizado",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
-          },
-          "429": {
-            "description": "Erro padronizado",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
-          },
-          "500": {
-            "description": "Erro padronizado",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
+                  "$ref": "#/components/schemas/HealthStatus"
                 }
               }
             }
@@ -40219,96 +40139,26 @@
     "/health/ready": {
       "get": {
         "operationId": "get_health_ready",
-        "summary": "T29 GET health/ready",
+        "summary": "T01 GET health/ready — prontidão (PostgreSQL acessível); T29 pode acrescentar dependências",
         "tags": [
+          "T01",
           "T29"
         ],
         "security": [],
         "parameters": [],
         "responses": {
           "200": {
-            "description": "Sucesso",
+            "description": "Processo saudável; nenhum dado privado ou interno.",
             "content": {
               "application/json": {
                 "schema": {
-                  "type": "object",
-                  "description": "Projeção específica do domínio; não retornar campos privados."
+                  "$ref": "#/components/schemas/HealthStatus"
                 }
               }
             }
           },
-          "400": {
-            "description": "Erro padronizado",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
-          },
-          "401": {
-            "description": "Erro padronizado",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
-          },
-          "403": {
-            "description": "Erro padronizado",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
-          },
-          "404": {
-            "description": "Erro padronizado",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
-          },
-          "409": {
-            "description": "Erro padronizado",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
-          },
-          "413": {
-            "description": "Erro padronizado",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
-          },
-          "429": {
-            "description": "Erro padronizado",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
-          },
-          "500": {
-            "description": "Erro padronizado",
+          "503": {
+            "description": "Dependência obrigatória indisponível; sem detalhes internos.",
             "content": {
               "application/json": {
                 "schema": {
@@ -48628,6 +48478,21 @@
                 }
               }
             }
+          }
+        }
+      },
+      "HealthStatus": {
+        "type": "object",
+        "required": [
+          "status"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "status": {
+            "type": "string",
+            "enum": [
+              "ok"
+            ]
           }
         }
       }
