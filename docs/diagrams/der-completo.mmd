@@ -1,0 +1,1161 @@
+erDiagram
+  User {
+    uuid id PK
+    datetime created_at
+    datetime updated_at
+    int version
+    email email
+    text password_hash
+    date birth_date
+    bool is_active
+    datetime email_verified_at
+    text locale
+    text timezone
+    text role
+  }
+  SocialIdentity {
+    uuid id PK
+    datetime created_at
+    datetime updated_at
+    int version
+    text provider
+    text subject
+    uuid user_id FK
+  }
+  UserSession {
+    uuid id PK
+    datetime created_at
+    datetime updated_at
+    int version
+    uuid user_id FK
+    text session_key_hash
+    text device_label
+    datetime last_seen_at
+    datetime expires_at
+    datetime revoked_at
+  }
+  PrivacyAcceptance {
+    uuid id PK
+    datetime created_at
+    datetime updated_at
+    int version
+    uuid user_id FK
+    text document_version
+    text purpose
+    datetime accepted_at
+    datetime revoked_at
+  }
+  HealthProfile {
+    uuid id PK
+    datetime created_at
+    datetime updated_at
+    int version
+    uuid owner_id FK
+    text display_name
+    text blood_type
+    text notes
+  }
+  HeightRecord {
+    uuid id PK
+    datetime created_at
+    datetime updated_at
+    int version
+    uuid owner_id FK
+    datetime measured_at
+    decimal height_cm
+  }
+  HealthCondition {
+    uuid id PK
+    datetime created_at
+    datetime updated_at
+    int version
+    uuid owner_id FK
+    text name
+    date onset_date
+    text status
+    text notes
+  }
+  Allergy {
+    uuid id PK
+    datetime created_at
+    datetime updated_at
+    int version
+    uuid owner_id FK
+    text name
+    text reaction
+    text severity
+  }
+  ClinicalHistory {
+    uuid id PK
+    datetime created_at
+    datetime updated_at
+    int version
+    uuid owner_id FK
+    text kind
+    text description
+    date event_date
+  }
+  EmergencyContact {
+    uuid id PK
+    datetime created_at
+    datetime updated_at
+    int version
+    uuid owner_id FK
+    text name
+    text relationship
+    text phone
+  }
+  DashboardLayout {
+    uuid id PK
+    datetime created_at
+    datetime updated_at
+    int version
+    uuid owner_id FK
+    text breakpoint
+    json widgets
+    text theme
+  }
+  BodyMeasurement {
+    uuid id PK
+    datetime created_at
+    datetime updated_at
+    int version
+    uuid owner_id FK
+    datetime measured_at
+    decimal weight_kg
+    decimal fat_pct
+    decimal muscle_kg
+    decimal muscle_pct
+    decimal visceral_index
+    text visceral_scale
+    decimal bone_kg
+    decimal water_pct
+    decimal waist_cm
+    decimal bmi
+    decimal height_cm_snapshot
+    decimal bmr_kcal
+    text bmr_method
+    text notes
+    text source
+    uuid client_mutation_id
+  }
+  BodyDimension {
+    uuid id PK
+    datetime created_at
+    datetime updated_at
+    int version
+    uuid owner_id FK
+    uuid measurement_id FK
+    text site
+    decimal value_cm
+  }
+  BodyPhoto {
+    uuid id PK
+    datetime created_at
+    datetime updated_at
+    int version
+    uuid owner_id FK
+    uuid measurement_id FK
+    uuid document_id FK
+    datetime captured_at
+    text view
+  }
+  GlucoseReading {
+    uuid id PK
+    datetime created_at
+    datetime updated_at
+    int version
+    uuid owner_id FK
+    datetime measured_at
+    decimal value_mg_dl
+    text context
+    int minutes_after_meal
+    uuid meal_id FK
+    text notes
+    text source
+    uuid client_mutation_id
+  }
+  BloodPressureReading {
+    uuid id PK
+    datetime created_at
+    datetime updated_at
+    int version
+    uuid owner_id FK
+    datetime measured_at
+    decimal systolic_mmhg
+    decimal diastolic_mmhg
+    decimal pulse_bpm
+    text arm
+    text posture
+    int rest_minutes
+    text exercise_context
+    text notes
+    text source
+    uuid client_mutation_id
+  }
+  VitalReading {
+    uuid id PK
+    datetime created_at
+    datetime updated_at
+    int version
+    uuid owner_id FK
+    datetime measured_at
+    text kind
+    decimal value
+    text unit
+    text context
+    text notes
+    text source
+    uuid client_mutation_id
+  }
+  HealthGoal {
+    uuid id PK
+    datetime created_at
+    datetime updated_at
+    int version
+    uuid owner_id FK
+    text metric_key
+    decimal baseline
+    decimal target
+    text unit
+    date starts_on
+    date ends_on
+    text status
+    text notes
+  }
+  AlertThreshold {
+    uuid id PK
+    datetime created_at
+    datetime updated_at
+    int version
+    uuid owner_id FK
+    text metric_key
+    text context
+    decimal lower
+    decimal upper
+    text unit
+    bool active
+    datetime effective_at
+    text source_label
+  }
+  Document {
+    uuid id PK
+    datetime created_at
+    datetime updated_at
+    int version
+    uuid owner_id FK
+    text object_key
+    text original_name
+    text mime_type
+    bigint size_bytes
+    text sha256
+    text category
+    text scan_status
+    datetime uploaded_at
+  }
+  StorageQuota {
+    uuid id PK
+    datetime created_at
+    datetime updated_at
+    int version
+    uuid owner_id FK
+    bigint max_bytes
+    bigint used_bytes
+    bigint reserved_bytes
+  }
+  BeverageType {
+    uuid id PK
+    datetime created_at
+    datetime updated_at
+    int version
+    uuid owner_id FK
+    text name
+    bool is_plain_water
+    bool is_alcoholic
+  }
+  HydrationLog {
+    uuid id PK
+    datetime created_at
+    datetime updated_at
+    int version
+    uuid owner_id FK
+    datetime consumed_at
+    uuid beverage_type_id FK
+    decimal volume_ml
+    uuid meal_item_id FK
+    text notes
+    text source
+    uuid client_mutation_id
+  }
+  QuickVolume {
+    uuid id PK
+    datetime created_at
+    datetime updated_at
+    int version
+    uuid owner_id FK
+    decimal volume_ml
+    int position
+  }
+  FoodSource {
+    uuid id PK
+    datetime created_at
+    datetime updated_at
+    int version
+    text name
+    text version
+    text license
+    text source_url
+    datetime imported_at
+  }
+  Nutrient {
+    uuid id PK
+    datetime created_at
+    datetime updated_at
+    int version
+    text code
+    text name
+    text unit
+    text category
+  }
+  Food {
+    uuid id PK
+    datetime created_at
+    datetime updated_at
+    int version
+    uuid owner_id FK
+    uuid source_id FK
+    text name
+    text external_id
+    text basis_unit
+    decimal basis_amount
+    decimal density_g_ml
+    int revision
+    text visibility
+  }
+  FoodNutrient {
+    uuid id PK
+    datetime created_at
+    datetime updated_at
+    int version
+    uuid owner_id FK
+    uuid food_id FK
+    uuid nutrient_id FK
+    decimal amount
+    bool estimated
+  }
+  FoodPortion {
+    uuid id PK
+    datetime created_at
+    datetime updated_at
+    int version
+    uuid owner_id FK
+    uuid food_id FK
+    text label
+    decimal amount
+    text unit
+  }
+  FoodBarcode {
+    uuid id PK
+    datetime created_at
+    datetime updated_at
+    int version
+    uuid owner_id FK
+    uuid food_id FK
+    text barcode
+  }
+  MealType {
+    uuid id PK
+    datetime created_at
+    datetime updated_at
+    int version
+    uuid owner_id FK
+    text name
+    int position
+  }
+  Meal {
+    uuid id PK
+    datetime created_at
+    datetime updated_at
+    int version
+    uuid owner_id FK
+    datetime consumed_at
+    uuid meal_type_id FK
+    text notes
+    text source
+    uuid client_mutation_id
+  }
+  MealItem {
+    uuid id PK
+    datetime created_at
+    datetime updated_at
+    int version
+    uuid owner_id FK
+    uuid meal_id FK
+    uuid food_id FK
+    uuid recipe_id FK
+    text label_snapshot
+    decimal quantity
+    text unit
+    json nutrient_snapshot
+    json source_snapshot
+  }
+  FavoriteMeal {
+    uuid id PK
+    datetime created_at
+    datetime updated_at
+    int version
+    uuid owner_id FK
+    text name
+    json items
+  }
+  DietaryRestriction {
+    uuid id PK
+    datetime created_at
+    datetime updated_at
+    int version
+    uuid owner_id FK
+    text name
+    text kind
+    text notes
+  }
+  Recipe {
+    uuid id PK
+    datetime created_at
+    datetime updated_at
+    int version
+    uuid owner_id FK
+    text name
+    text instructions
+    decimal yield_g
+    decimal portions
+    uuid photo_id FK
+  }
+  RecipeIngredient {
+    uuid id PK
+    datetime created_at
+    datetime updated_at
+    int version
+    uuid owner_id FK
+    uuid recipe_id FK
+    uuid food_id FK
+    decimal quantity
+    text unit
+  }
+  MealPlan {
+    uuid id PK
+    datetime created_at
+    datetime updated_at
+    int version
+    uuid owner_id FK
+    text name
+    date week_start
+  }
+  MealPlanItem {
+    uuid id PK
+    datetime created_at
+    datetime updated_at
+    int version
+    uuid owner_id FK
+    uuid plan_id FK
+    date planned_date
+    uuid meal_type_id FK
+    json items
+  }
+  Medication {
+    uuid id PK
+    datetime created_at
+    datetime updated_at
+    int version
+    uuid owner_id FK
+    text name
+    text active_ingredient
+    text category
+    text strength
+    text form
+  }
+  Treatment {
+    uuid id PK
+    datetime created_at
+    datetime updated_at
+    int version
+    uuid owner_id FK
+    uuid medication_id FK
+    text status
+    date starts_on
+    date ends_on
+  }
+  TreatmentVersion {
+    uuid id PK
+    datetime created_at
+    datetime updated_at
+    int version
+    uuid owner_id FK
+    uuid treatment_id FK
+    datetime effective_at
+    decimal dose_amount
+    text dose_unit
+    text route
+    text instructions
+    uuid prescription_id FK
+    text prescriber
+  }
+  MedicationSchedule {
+    uuid id PK
+    datetime created_at
+    datetime updated_at
+    int version
+    uuid owner_id FK
+    uuid version_id FK
+    text kind
+    json rule
+    text timezone
+  }
+  MedicationIntake {
+    uuid id PK
+    datetime created_at
+    datetime updated_at
+    int version
+    uuid owner_id FK
+    uuid schedule_id FK
+    uuid version_id FK
+    datetime scheduled_at
+    datetime taken_at
+    text status
+    decimal quantity_used
+    text notes
+  }
+  MedicationStock {
+    uuid id PK
+    datetime created_at
+    datetime updated_at
+    int version
+    uuid owner_id FK
+    uuid treatment_id FK
+    text unit
+    decimal quantity
+    decimal minimum
+  }
+  StockMovement {
+    uuid id PK
+    datetime created_at
+    datetime updated_at
+    int version
+    uuid owner_id FK
+    uuid stock_id FK
+    uuid intake_id FK
+    text kind
+    decimal delta
+    datetime occurred_at
+    text notes
+  }
+  ExamType {
+    uuid id PK
+    datetime created_at
+    datetime updated_at
+    int version
+    uuid owner_id FK
+    text name
+    text category
+    text visibility
+  }
+  ExamParameter {
+    uuid id PK
+    datetime created_at
+    datetime updated_at
+    int version
+    uuid owner_id FK
+    uuid exam_type_id FK
+    text name
+    text code
+    text default_unit
+  }
+  Laboratory {
+    uuid id PK
+    datetime created_at
+    datetime updated_at
+    int version
+    uuid owner_id FK
+    text name
+  }
+  LaboratoryExam {
+    uuid id PK
+    datetime created_at
+    datetime updated_at
+    int version
+    uuid owner_id FK
+    uuid exam_type_id FK
+    uuid laboratory_id FK
+    datetime collected_at
+    datetime reported_at
+    uuid document_id FK
+    text fasting_context
+  }
+  ExamResult {
+    uuid id PK
+    datetime created_at
+    datetime updated_at
+    int version
+    uuid owner_id FK
+    uuid exam_id FK
+    uuid parameter_id FK
+    text original_value
+    decimal numeric_value
+    text qualifier
+    text unit
+    text method
+    text specimen
+    decimal reference_low
+    decimal reference_high
+    text reference_text
+    decimal normalized_value
+    text normalized_unit
+    text conversion_version
+  }
+  UnitConversion {
+    uuid id PK
+    datetime created_at
+    datetime updated_at
+    int version
+    text metric_code
+    text from_unit
+    text to_unit
+    decimal factor
+    decimal offset
+    text version
+  }
+  HealthcareProfessional {
+    uuid id PK
+    datetime created_at
+    datetime updated_at
+    int version
+    uuid owner_id FK
+    text name
+    text specialty
+    text registration
+  }
+  MedicalAppointment {
+    uuid id PK
+    datetime created_at
+    datetime updated_at
+    int version
+    uuid owner_id FK
+    uuid professional_id FK
+    text specialty
+    text facility
+    datetime scheduled_at
+    text status
+    text kind
+    text reason
+    text notes
+    text guidance
+    datetime return_at
+  }
+  AppointmentLink {
+    uuid id PK
+    datetime created_at
+    datetime updated_at
+    int version
+    uuid owner_id FK
+    uuid appointment_id FK
+    uuid exam_id FK
+    uuid treatment_id FK
+    uuid document_id FK
+    text referral
+  }
+  VaccinationRecord {
+    uuid id PK
+    datetime created_at
+    datetime updated_at
+    int version
+    uuid owner_id FK
+    text vaccine_name
+    text dose_label
+    text manufacturer
+    text lot
+    date administered_on
+    text facility
+    date next_due_on
+    uuid document_id FK
+    text notes
+    text source
+    uuid client_mutation_id
+  }
+  SymptomEntry {
+    uuid id PK
+    datetime created_at
+    datetime updated_at
+    int version
+    uuid owner_id FK
+    text name
+    datetime started_at
+    datetime ended_at
+    int intensity
+    text location
+    text context
+    text factors
+    text associated
+    text notes
+    text source
+    uuid client_mutation_id
+  }
+  ActivityType {
+    uuid id PK
+    datetime created_at
+    datetime updated_at
+    int version
+    uuid owner_id FK
+    text name
+    text category
+    text visibility
+  }
+  ActivitySession {
+    uuid id PK
+    datetime created_at
+    datetime updated_at
+    int version
+    uuid owner_id FK
+    uuid activity_type_id FK
+    datetime started_at
+    int duration_seconds
+    decimal distance_m
+    int steps
+    decimal energy_kcal
+    text energy_method
+    decimal mean_hr
+    decimal max_hr
+    int intensity
+    text notes
+    text source
+    uuid client_mutation_id
+  }
+  Exercise {
+    uuid id PK
+    datetime created_at
+    datetime updated_at
+    int version
+    uuid owner_id FK
+    text name
+    text muscle_group
+    text visibility
+  }
+  WorkoutPlan {
+    uuid id PK
+    datetime created_at
+    datetime updated_at
+    int version
+    uuid owner_id FK
+    text name
+    text notes
+  }
+  WorkoutExercise {
+    uuid id PK
+    datetime created_at
+    datetime updated_at
+    int version
+    uuid owner_id FK
+    uuid plan_id FK
+    uuid exercise_id FK
+    int position
+    int sets
+    int reps
+    decimal load_kg
+    int rest_seconds
+  }
+  WorkoutSession {
+    uuid id PK
+    datetime created_at
+    datetime updated_at
+    int version
+    uuid owner_id FK
+    uuid plan_id FK
+    uuid activity_session_id FK
+    datetime started_at
+    datetime ended_at
+  }
+  ExerciseSet {
+    uuid id PK
+    datetime created_at
+    datetime updated_at
+    int version
+    uuid owner_id FK
+    uuid session_id FK
+    uuid exercise_id FK
+    int position
+    int reps
+    decimal load_kg
+    int rest_seconds
+  }
+  SleepSession {
+    uuid id PK
+    datetime created_at
+    datetime updated_at
+    int version
+    uuid owner_id FK
+    text kind
+    datetime bed_at
+    datetime asleep_at
+    datetime awake_at
+    int quality
+    int rested
+    text notes
+    text source
+    uuid client_mutation_id
+  }
+  SleepInterruption {
+    uuid id PK
+    datetime created_at
+    datetime updated_at
+    int version
+    uuid owner_id FK
+    uuid sleep_id FK
+    datetime started_at
+    datetime ended_at
+  }
+  WellnessEntry {
+    uuid id PK
+    datetime created_at
+    datetime updated_at
+    int version
+    uuid owner_id FK
+    datetime recorded_at
+    int mood
+    int stress
+    int anxiety
+    int energy
+    text journal
+    text source
+    uuid client_mutation_id
+  }
+  Reminder {
+    uuid id PK
+    datetime created_at
+    datetime updated_at
+    int version
+    uuid owner_id FK
+    text kind
+    text subject_ref
+    text title
+    json rule
+    text timezone
+    datetime starts_at
+    datetime ends_at
+    bool enabled
+    json channels
+  }
+  ReminderOccurrence {
+    uuid id PK
+    datetime created_at
+    datetime updated_at
+    int version
+    uuid owner_id FK
+    uuid reminder_id FK
+    datetime due_at
+    text state
+    datetime snoozed_until
+  }
+  NotificationPreference {
+    uuid id PK
+    datetime created_at
+    datetime updated_at
+    int version
+    uuid owner_id FK
+    json channels
+    time quiet_start
+    time quiet_end
+    json weekdays
+    text timezone
+    text summary_frequency
+  }
+  PushSubscription {
+    uuid id PK
+    datetime created_at
+    datetime updated_at
+    int version
+    uuid owner_id FK
+    text endpoint
+    text keys_encrypted
+    datetime revoked_at
+  }
+  Notification {
+    uuid id PK
+    datetime created_at
+    datetime updated_at
+    int version
+    uuid owner_id FK
+    uuid occurrence_id FK
+    text event_key
+    text channel
+    text state
+    datetime scheduled_at
+    datetime sent_at
+    datetime read_at
+  }
+  AlertEvent {
+    uuid id PK
+    datetime created_at
+    datetime updated_at
+    int version
+    uuid owner_id FK
+    uuid threshold_id FK
+    text record_ref
+    datetime occurred_at
+    datetime acknowledged_at
+  }
+  ShareGrant {
+    uuid id PK
+    datetime created_at
+    datetime updated_at
+    int version
+    uuid owner_id FK
+    text kind
+    text token_hash
+    json scope
+    text encrypted_snapshot
+    datetime expires_at
+    datetime revoked_at
+  }
+  EmergencyCard {
+    uuid id PK
+    datetime created_at
+    datetime updated_at
+    int version
+    uuid owner_id FK
+    json selected_fields
+    datetime updated_for_card_at
+  }
+  ImportJob {
+    uuid id PK
+    datetime created_at
+    datetime updated_at
+    int version
+    uuid owner_id FK
+    text module
+    text format
+    uuid document_id FK
+    text status
+    json mapping
+    text checksum
+    datetime confirmed_at
+    json result_summary
+  }
+  ImportRow {
+    uuid id PK
+    datetime created_at
+    datetime updated_at
+    int version
+    uuid owner_id FK
+    uuid job_id FK
+    int row_number
+    json payload
+    text status
+    text error_code
+    uuid record_id
+  }
+  ExportJob {
+    uuid id PK
+    datetime created_at
+    datetime updated_at
+    int version
+    uuid owner_id FK
+    text format
+    json scope
+    text status
+    uuid document_id FK
+    datetime expires_at
+  }
+  ReportJob {
+    uuid id PK
+    datetime created_at
+    datetime updated_at
+    int version
+    uuid owner_id FK
+    text kind
+    json scope
+    text format
+    text status
+    uuid document_id FK
+    datetime expires_at
+  }
+  AuditEvent {
+    uuid id PK
+    datetime created_at
+    datetime updated_at
+    int version
+    uuid owner_id FK
+    uuid actor_id FK
+    text action
+    text resource_type
+    uuid resource_id
+    datetime occurred_at
+    uuid request_id
+    text outcome
+  }
+  DeletionRequest {
+    uuid id PK
+    datetime created_at
+    datetime updated_at
+    int version
+    uuid owner_id FK
+    datetime requested_at
+    datetime confirmed_at
+    text status
+    datetime due_at
+    datetime completed_at
+  }
+  DeletionTombstone {
+    uuid id PK
+    datetime created_at
+    datetime updated_at
+    int version
+    text subject_hash
+    datetime deleted_at
+    datetime expires_at
+  }
+  MutationReceipt {
+    uuid id PK
+    datetime created_at
+    datetime updated_at
+    int version
+    uuid owner_id FK
+    uuid client_mutation_id
+    text resource_type
+    text request_hash
+    int response_status
+    uuid resource_id
+    datetime expires_at
+  }
+  User ||--o{ SocialIdentity : "user_id"
+  User ||--o{ UserSession : "user_id"
+  User ||--o{ PrivacyAcceptance : "user_id"
+  User ||--o{ HealthProfile : "owner_id"
+  User ||--o{ HeightRecord : "owner_id"
+  User ||--o{ HealthCondition : "owner_id"
+  User ||--o{ Allergy : "owner_id"
+  User ||--o{ ClinicalHistory : "owner_id"
+  User ||--o{ EmergencyContact : "owner_id"
+  User ||--o{ DashboardLayout : "owner_id"
+  User ||--o{ BodyMeasurement : "owner_id"
+  User ||--o{ BodyDimension : "owner_id"
+  BodyMeasurement ||--o{ BodyDimension : "measurement_id"
+  User ||--o{ BodyPhoto : "owner_id"
+  BodyMeasurement o|--o{ BodyPhoto : "measurement_id"
+  Document ||--o{ BodyPhoto : "document_id"
+  User ||--o{ GlucoseReading : "owner_id"
+  Meal o|--o{ GlucoseReading : "meal_id"
+  User ||--o{ BloodPressureReading : "owner_id"
+  User ||--o{ VitalReading : "owner_id"
+  User ||--o{ HealthGoal : "owner_id"
+  User ||--o{ AlertThreshold : "owner_id"
+  User ||--o{ Document : "owner_id"
+  User ||--o{ StorageQuota : "owner_id"
+  User ||--o{ BeverageType : "owner_id"
+  User ||--o{ HydrationLog : "owner_id"
+  BeverageType ||--o{ HydrationLog : "beverage_type_id"
+  MealItem o|--o{ HydrationLog : "meal_item_id"
+  User ||--o{ QuickVolume : "owner_id"
+  User o|--o{ Food : "owner_id"
+  FoodSource o|--o{ Food : "source_id"
+  User o|--o{ FoodNutrient : "owner_id"
+  Food ||--o{ FoodNutrient : "food_id"
+  Nutrient ||--o{ FoodNutrient : "nutrient_id"
+  User o|--o{ FoodPortion : "owner_id"
+  Food ||--o{ FoodPortion : "food_id"
+  User o|--o{ FoodBarcode : "owner_id"
+  Food ||--o{ FoodBarcode : "food_id"
+  User ||--o{ MealType : "owner_id"
+  User ||--o{ Meal : "owner_id"
+  MealType ||--o{ Meal : "meal_type_id"
+  User ||--o{ MealItem : "owner_id"
+  Meal ||--o{ MealItem : "meal_id"
+  Food o|--o{ MealItem : "food_id"
+  Recipe o|--o{ MealItem : "recipe_id"
+  User ||--o{ FavoriteMeal : "owner_id"
+  User ||--o{ DietaryRestriction : "owner_id"
+  User ||--o{ Recipe : "owner_id"
+  Document o|--o{ Recipe : "photo_id"
+  User ||--o{ RecipeIngredient : "owner_id"
+  Recipe ||--o{ RecipeIngredient : "recipe_id"
+  Food ||--o{ RecipeIngredient : "food_id"
+  User ||--o{ MealPlan : "owner_id"
+  User ||--o{ MealPlanItem : "owner_id"
+  MealPlan ||--o{ MealPlanItem : "plan_id"
+  MealType ||--o{ MealPlanItem : "meal_type_id"
+  User o|--o{ Medication : "owner_id"
+  User ||--o{ Treatment : "owner_id"
+  Medication ||--o{ Treatment : "medication_id"
+  User ||--o{ TreatmentVersion : "owner_id"
+  Treatment ||--o{ TreatmentVersion : "treatment_id"
+  Document o|--o{ TreatmentVersion : "prescription_id"
+  User ||--o{ MedicationSchedule : "owner_id"
+  TreatmentVersion ||--o{ MedicationSchedule : "version_id"
+  User ||--o{ MedicationIntake : "owner_id"
+  MedicationSchedule o|--o{ MedicationIntake : "schedule_id"
+  TreatmentVersion ||--o{ MedicationIntake : "version_id"
+  User ||--o{ MedicationStock : "owner_id"
+  Treatment ||--o{ MedicationStock : "treatment_id"
+  User ||--o{ StockMovement : "owner_id"
+  MedicationStock ||--o{ StockMovement : "stock_id"
+  MedicationIntake o|--o{ StockMovement : "intake_id"
+  User o|--o{ ExamType : "owner_id"
+  User o|--o{ ExamParameter : "owner_id"
+  ExamType ||--o{ ExamParameter : "exam_type_id"
+  User ||--o{ Laboratory : "owner_id"
+  User ||--o{ LaboratoryExam : "owner_id"
+  ExamType ||--o{ LaboratoryExam : "exam_type_id"
+  Laboratory o|--o{ LaboratoryExam : "laboratory_id"
+  Document o|--o{ LaboratoryExam : "document_id"
+  User ||--o{ ExamResult : "owner_id"
+  LaboratoryExam ||--o{ ExamResult : "exam_id"
+  ExamParameter ||--o{ ExamResult : "parameter_id"
+  User ||--o{ HealthcareProfessional : "owner_id"
+  User ||--o{ MedicalAppointment : "owner_id"
+  HealthcareProfessional o|--o{ MedicalAppointment : "professional_id"
+  User ||--o{ AppointmentLink : "owner_id"
+  MedicalAppointment ||--o{ AppointmentLink : "appointment_id"
+  LaboratoryExam o|--o{ AppointmentLink : "exam_id"
+  Treatment o|--o{ AppointmentLink : "treatment_id"
+  Document o|--o{ AppointmentLink : "document_id"
+  User ||--o{ VaccinationRecord : "owner_id"
+  Document o|--o{ VaccinationRecord : "document_id"
+  User ||--o{ SymptomEntry : "owner_id"
+  User o|--o{ ActivityType : "owner_id"
+  User ||--o{ ActivitySession : "owner_id"
+  ActivityType ||--o{ ActivitySession : "activity_type_id"
+  User o|--o{ Exercise : "owner_id"
+  User ||--o{ WorkoutPlan : "owner_id"
+  User ||--o{ WorkoutExercise : "owner_id"
+  WorkoutPlan ||--o{ WorkoutExercise : "plan_id"
+  Exercise ||--o{ WorkoutExercise : "exercise_id"
+  User ||--o{ WorkoutSession : "owner_id"
+  WorkoutPlan o|--o{ WorkoutSession : "plan_id"
+  ActivitySession o|--o{ WorkoutSession : "activity_session_id"
+  User ||--o{ ExerciseSet : "owner_id"
+  WorkoutSession ||--o{ ExerciseSet : "session_id"
+  Exercise ||--o{ ExerciseSet : "exercise_id"
+  User ||--o{ SleepSession : "owner_id"
+  User ||--o{ SleepInterruption : "owner_id"
+  SleepSession ||--o{ SleepInterruption : "sleep_id"
+  User ||--o{ WellnessEntry : "owner_id"
+  User ||--o{ Reminder : "owner_id"
+  User ||--o{ ReminderOccurrence : "owner_id"
+  Reminder ||--o{ ReminderOccurrence : "reminder_id"
+  User ||--o{ NotificationPreference : "owner_id"
+  User ||--o{ PushSubscription : "owner_id"
+  User ||--o{ Notification : "owner_id"
+  ReminderOccurrence o|--o{ Notification : "occurrence_id"
+  User ||--o{ AlertEvent : "owner_id"
+  AlertThreshold ||--o{ AlertEvent : "threshold_id"
+  User ||--o{ ShareGrant : "owner_id"
+  User ||--o{ EmergencyCard : "owner_id"
+  User ||--o{ ImportJob : "owner_id"
+  Document ||--o{ ImportJob : "document_id"
+  User ||--o{ ImportRow : "owner_id"
+  ImportJob ||--o{ ImportRow : "job_id"
+  User ||--o{ ExportJob : "owner_id"
+  Document o|--o{ ExportJob : "document_id"
+  User ||--o{ ReportJob : "owner_id"
+  Document o|--o{ ReportJob : "document_id"
+  User ||--o{ AuditEvent : "owner_id"
+  User o|--o{ AuditEvent : "actor_id"
+  User ||--o{ DeletionRequest : "owner_id"
+  User ||--o{ MutationReceipt : "owner_id"

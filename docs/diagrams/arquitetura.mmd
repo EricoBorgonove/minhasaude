@@ -1,0 +1,15 @@
+flowchart TD
+ B[Web desktop / Tablet / PWA] --> N[Nginx HTTPS same origin]
+ N --> F[Next.js TypeScript]
+ N --> A[Django REST modular]
+ F --> A
+ A --> P[(PostgreSQL)]
+ A --> M[(MinIO privado)]
+ A --> R[(Redis)]
+ R --> C[Celery worker / Beat]
+ C --> P
+ C --> M
+ C --> E[SMTP / Web Push]
+ A --> O[Prometheus / Grafana / Sentry condicional]
+ P --> K[Backup local criptografado]
+ M --> K

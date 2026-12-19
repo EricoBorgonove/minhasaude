@@ -1,0 +1,2 @@
+# Convenções para agentes
+Leia CLAUDE.md (fonte operacional), BACKLOG.md, PROGRESS.md e docs. Qualquer agente deve seguir as mesmas políticas. Implementar uma tarefa por vez, trabalhar em branches locais se autorizado, commits pequenos e verificáveis, sem trabalho destrutivo. Não adicionar credenciais nem dados clínicos reais. Segurança por objeto, testes, revisão humana antes de alterações de escopo. Em conflito de regra, prevalece decisão humana mais recente documentada. Não há código nesta entrega.

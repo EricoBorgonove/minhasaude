@@ -1,0 +1,8 @@
+flowchart TD
+ A[Upload validado] --> B[Mapear colunas]
+ B --> C[Prévia / erros / checksum]
+ C --> D{Confirmação}
+ D -- Não --> E[Cancelar]
+ D -- Sim --> F[Celery valida novamente]
+ F --> G[Persistir lote idempotente]
+ G --> H[Relatório de erros e sucessos]

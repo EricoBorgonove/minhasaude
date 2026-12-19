@@ -1,0 +1,35 @@
+@startuml
+skinparam classAttributeIconSize 0
+class User
+class HealthProfile
+class BodyMeasurement
+class GlucoseReading
+class BloodPressureReading
+class Meal
+class MealItem
+class Food
+class Treatment
+class TreatmentVersion
+class MedicationIntake
+class StockMovement
+class LaboratoryExam
+class ExamResult
+class Document
+class ShareGrant
+User "1" -- "0..1" HealthProfile
+User "1" -- "*" BodyMeasurement
+User "1" -- "*" GlucoseReading
+User "1" -- "*" BloodPressureReading
+User "1" -- "*" Meal
+Meal "1" -- "*" MealItem
+MealItem "*" --> "0..1" Food
+User "1" -- "*" Treatment
+Treatment "1" -- "*" TreatmentVersion
+TreatmentVersion "1" -- "*" MedicationIntake
+MedicationIntake "0..1" -- "*" StockMovement
+User "1" -- "*" LaboratoryExam
+LaboratoryExam "1" -- "*" ExamResult
+LaboratoryExam "*" --> "0..1" Document
+User "1" -- "*" Document
+User "1" -- "*" ShareGrant
+@enduml

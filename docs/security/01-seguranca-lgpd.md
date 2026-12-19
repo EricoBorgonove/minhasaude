@@ -1,0 +1,22 @@
+# Segurança, LGPD e prontidão
+Documento técnico, não parecer jurídico ou certificação de conformidade. Dados de saúde são dados pessoais sensíveis (LGPD art. 5º II); mapear base legal específica de cada finalidade (art. 11), transparência, direitos (art. 18), segurança (art. 46) e incidentes (art. 48). Revisão da Profª Débora Paiva ou responsável jurídico antes da abertura pública. Fontes oficiais: https://planalto.gov.br/ccivil_03/_ato2015-2018/2018/lei/l13709.htm ; https://www.gov.br/anpd/pt-br/anpd/canais_atendimento/agente-de-tratamento/comunicado-de-incidente-de-seguranca-cis ; https://www.gov.br/anpd/pt-br/assuntos/noticias/anpd-aprova-o-regulamento-de-comunicacao-de-incidente-de-seguranca
+## Inventário e governança
+| Tratamento | Finalidade | Controles / decisão jurídica pendente |
+|---|---|---|
+| Conta, nascimento, sessão | autenticar e verificar maioridade | minimização, retenção, base legal registrada |
+| Medições, clínica, dieta, diário, fotos | acompanhar saúde pessoal | dados sensíveis; validar hipótese art. 11; consentimento quando essa for a base adequada, específico e revogável |
+| Arquivos e links | armazenar e compartilhar seleção | autorização específica, expiração, revogação, informar terceiros, sem indexação |
+| E-mail/push | avisar sem revelar saúde | opt-in configurável, payload mínimo, terceiros mapeados |
+| Logs/backup | integridade e segurança | minimização, retenção, acesso auditável e criptografia |
+| IA/integração futura | não processar nesta versão | avaliação de transferência, contratos e consentimento antes de habilitar |
+Definir controlador, operadores, contato de privacidade, inventário, bases legais, aviso de privacidade e termos versionados, retenção, fluxo de direitos e avaliação de impacto antes de produção. Aceite de termos não equivale automaticamente a consentimento de saúde. Não vender dados.
+## Acesso
+USER somente próprio; SUPPORT metadados técnicos mínimos; AUDITOR eventos pseudonimizados; ADMIN usuários/quotas/jobs/catálogo; SUPER_ADMIN gestão de papéis; nenhum perfil de staff ganha acesso ao conteúdo clínico. Testes de autorização por objeto e cross-tenant inclusive documentos, relacionamentos, analytics, jobs e links. Separar conta de operação/admin, credenciais únicas, senha robusta Argon2id, proteção brute-force, sessão revogável, expiração proposta 12h absoluto/30min inatividade admin e 7 dias absoluto usuário; reautenticar ações críticas. MFA/2FA fora de V1 por decisão recente; admin restrito a VPN/allowlist enquanto ausente.
+## Controles
+TLS, HSTS em domínio validado, CSP, CSRF, cookies HttpOnly Secure SameSite, sem CORS permissivo, headers anti-framing e no-sniff, sanitização XSS, ORM, rate limits, limites de tamanho, scan de arquivo, evitar SSRF (push/URL externa allowlist/validação), segredos via env/secret mount, rotação, pin de dependências, cifrar disco/backups e avaliar cifragem de campos, redes privadas. Proteger URLs assinadas contra logs/referrer e usar TTL 60s (proposta), não cachear saúde em CDN. Compartilhamento token 32 bytes aleatórios, hash, revogação imediata, TTL padrão 24h máximo proposto 7 dias; cópias já baixadas não revogáveis. QR contém link, não dados.
+## Direitos e exclusão
+Exportação integral gratuita, correção, acesso e demais solicitações aplicáveis. Exclusão com confirmação separada, revogação imediata de sessões/links após confirmação, jobs cancelados, expurgo por lotes e objetos; proposta prazo operacional 30 dias informado, sujeito a validação jurídica, exceções justificadas. Backups expiram por política; tombstones reaplicados em restore antes de reabrir. Não prometer apagar backups instantaneamente. Auditar sem valores médicos.
+## Incidentes
+Detectar, conter, preservar evidências mínimas, rotacionar credenciais, avaliar risco relevante e impacto, acionar responsável. A ANPD orienta comunicação exigível ao órgão e titulares em três dias úteis, ressalvada legislação específica; verificar regime e obrigação no caso concreto. Exercitar resposta.
+## Gate de lançamento (proposta de segurança, não decisão já aprovada)
+Cadastro público funcional com feature flag REGISTRATION_OPEN=false em produção restrita. Sem MFA admin e sem backup externo, **não habilitar cadastro aberto de dados reais** por padrão; exigir avaliação humana documentada, implementar salvaguardas ou antecipar ambos antes da abertura. Aceite técnico V1 não é autorização para produção pública.

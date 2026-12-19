@@ -1,0 +1,16 @@
+@startuml
+actor Titular
+participant "API Django" as API
+database PostgreSQL as DB
+participant "Serviço de lembretes" as R
+Titular -> API: Confirmar administração + Idempotency-Key
+API -> DB: BEGIN; lock intake e stock
+alt repetição
+ DB --> API: receipt existente
+else novo registro válido
+ API -> DB: Persistir intake + stock movement + receipt
+ API -> DB: COMMIT
+ API -> R: after_commit eventual aviso de reposição
+end
+API --> Titular: estado confirmado ou 409
+@enduml

@@ -1,0 +1,3 @@
+# Roadmap
+V1.0: tarefas T01–T30, com entrega incremental restrita. V2: Claude API + Whisper local, OCR, foto/áudio, extração e revisão humana, assistente consultivo e escrita confirmada, consentimento granular, minimização e controle de custos. V3: Google Calendar, WhatsApp, conectores wearable, app móvel nativo quando necessário. V4: monetização e portal profissional autorizado. Sem dependentes.
+Backlog independente: F-01 MFA/2FA (admin obrigatório antes do público); F-02 backup externo criptografado (antes do público recomendado como gate); F-03 documentação pública API; F-04 avaliação jurídica/regulatória e prontidão comercial. Nenhum endpoint fake ou dependência IA instalada na V1.

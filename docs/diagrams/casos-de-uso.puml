@@ -1,0 +1,31 @@
+@startuml
+left to right direction
+actor Visitante
+actor Titular
+actor Operador
+actor Destinatario
+rectangle "Minha Saúde V1" {
+ usecase "Cadastrar e autenticar" as U1
+ usecase "Registrar indicadores e alimentação" as U2
+ usecase "Gerenciar tratamentos e exames" as U3
+ usecase "Registrar atividades, sono e sintomas" as U4
+ usecase "Consultar dashboard e relatórios" as U5
+ usecase "Exportar dados" as U6
+ usecase "Compartilhar seleção / revogar" as U7
+ usecase "Consultar ficha autorizada" as U8
+ usecase "Gerenciar quotas e contas" as U9
+ usecase "Solicitar exclusão" as U10
+ usecase "Sincronizar pendências" as U11
+}
+Visitante --> U1
+Titular --> U2
+Titular --> U3
+Titular --> U4
+Titular --> U5
+Titular --> U6
+Titular --> U7
+Titular --> U10
+Titular --> U11
+Destinatario --> U8
+Operador --> U9
+@enduml

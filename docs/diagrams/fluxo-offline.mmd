@@ -1,0 +1,18 @@
+sequenceDiagram
+ actor U as Titular
+ participant P as PWA
+ participant I as IndexedDB privado
+ participant D as Django
+ participant DB as PostgreSQL
+ U->>P: Preenche registro offline
+ P->>I: Criptografa pendência opt-in
+ P->>D: Após conexão: valida sessão e owner
+ alt autenticado
+ P->>D: POST sync/mutations UUID e base_version
+ D->>DB: Transação e receipt idempotente
+ DB-->>D: ID, versão ou conflito
+ D-->>P: Resultado por mutação
+ P->>I: Remove somente confirmadas
+ else sessão inválida
+ D-->>P: 401, pausa
+ end

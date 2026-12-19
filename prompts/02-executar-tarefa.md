@@ -1,0 +1,2 @@
+# Prompt de execução
+Execute exclusivamente a próxima tarefa pendente na ordem BACKLOG.md, após conferir dependências e revisão aprovada. Leia tarefa, RF/RN e contratos correspondentes. Crie testes focais, confirme falhas esperadas, implemente, execute gates reais, revise segurança e aceite. Atualize PROGRESS.md e CHANGELOG.md com evidências e commit local se autorizado. Pare e reporte resultado, limitações, testes e próximo passo. Não implementar backlog futuro, não fazer deploy público.

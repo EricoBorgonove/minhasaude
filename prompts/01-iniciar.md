@@ -1,0 +1,2 @@
+# Prompt de início (colar no Claude Code)
+Você está na raiz do projeto Minha Saúde. Leia CLAUDE.md, AGENTS.md, README.md, BACKLOG.md, PROGRESS.md e docs/requirements/01-visao-escopo.md. Não implemente ainda. Confirme a lista de exclusões, dependências, riscos críticos de lançamento e a tarefa T01. Apresente plano curto com arquivos e testes, sinalize apenas decisões bloqueantes, aguarde minha autorização para executar T01. Não crie um produto completo em uma única resposta.
