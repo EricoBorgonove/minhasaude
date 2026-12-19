@@ -9,7 +9,8 @@ RUN npm ci --no-audit --no-fund && npm cache clean --force
 
 FROM deps AS dev
 COPY . .
-RUN mkdir -p .next && chown -R node:node .next
+# .next é volume anônimo; gravável por qualquer uid (o compose usa o uid do host).
+RUN mkdir -p .next && chmod 1777 .next
 USER node
 EXPOSE 3000
 CMD ["npm", "run", "dev"]

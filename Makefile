@@ -5,6 +5,9 @@ SHELL := /bin/bash
 .DEFAULT_GOAL := help
 
 COMPOSE := docker compose
+# uid/gid do host para contêineres de dev que gravam no bind mount (ver compose.yaml).
+export HOST_UID := $(shell id -u)
+export HOST_GID := $(shell id -g)
 RUN_BACKEND := $(COMPOSE) run --rm --no-deps -e DJANGO_SETTINGS_MODULE=config.settings.test backend
 RUN_FRONTEND := $(COMPOSE) run --rm --no-deps frontend
 E2E_COMPOSE := docker compose -p minhasaude-e2e -f compose.yaml -f compose.e2e.yaml

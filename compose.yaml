@@ -45,7 +45,10 @@ services:
       context: ./frontend
       target: dev
     image: minhasaude-frontend:dev
+    # Mesmo uid/gid do host: o `next dev` grava arquivos no bind mount (Linux exige permissão).
+    user: "${HOST_UID:-1000}:${HOST_GID:-1000}"
     environment:
+      HOME: /tmp
       NEXT_TELEMETRY_DISABLED: "1"
       WATCHPACK_POLLING: "true"
     volumes:
