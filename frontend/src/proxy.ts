@@ -7,7 +7,8 @@ export function proxy(request: NextRequest) {
   const csp = [
     "default-src 'self'",
     `script-src 'self' 'nonce-${nonce}' 'strict-dynamic'${isDev ? " 'unsafe-eval'" : ""}`,
-    `style-src 'self' 'nonce-${nonce}'`,
+    // Somente em desenvolvimento: overlay do Next usa estilos inline (nonce faria o navegador ignorar unsafe-inline).
+    isDev ? "style-src 'self' 'unsafe-inline'" : `style-src 'self' 'nonce-${nonce}'`,
     "img-src 'self' blob: data:",
     "font-src 'self'",
     "connect-src 'self'",
@@ -15,7 +16,8 @@ export function proxy(request: NextRequest) {
     "base-uri 'self'",
     "form-action 'self'",
     "frame-ancestors 'none'",
-    ...(isDev ? [] : ["upgrade-insecure-requests"]),
+    // Sem upgrade-insecure-requests: o site é servido só por HTTPS com HSTS (nginx) e todos os
+    // recursos são same-origin; a diretiva quebraria o E2E em HTTP local sem ganho de segurança.
   ].join("; ");
 
   const requestHeaders = new Headers(request.headers);
