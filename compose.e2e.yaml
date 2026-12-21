@@ -1,4 +1,5 @@
 # Sobreposição para E2E: frontend em build de PRODUÇÃO (CSP estrita, sem overlay de dev).
+# E-mail vai para o Mailpit (somente teste): nada sai para o SMTP real.
 # Usado por `make test-e2e` em projeto Compose isolado (-p minhasaude-e2e), com volumes descartáveis.
 services:
   frontend:
@@ -9,3 +10,37 @@ services:
     volumes: !reset []
     environment:
       NEXT_TELEMETRY_DISABLED: "1"
+
+  backend:
+    environment: &e2e_mail
+      REGISTRATION_OPEN: "true"
+      PUBLIC_BASE_URL: http://localhost
+      SMTP_HOST: mailpit
+      SMTP_PORT: "1025"
+      SMTP_SECURITY: none
+      SMTP_USER: ""
+      SMTP_PASSWORD: ""
+    depends_on:
+      mailpit: { condition: service_healthy }
+
+  celery_worker:
+    environment: *e2e_mail
+    depends_on:
+      mailpit: { condition: service_healthy }
+
+  e2e:
+    environment:
+      MAILPIT_URL: http://mailpit:8025
+
+  # Captura SMTP de teste; API lida pelo Playwright. Nunca usado em dev/produção.
+  mailpit:
+    image: axllent/mailpit:v1.35.1
+    environment:
+      MP_SMTP_AUTH_ACCEPT_ANY: "1"
+      MP_SMTP_AUTH_ALLOW_INSECURE: "1"
+    networks: [app, egress]
+    healthcheck:
+      test: ["CMD", "/mailpit", "readyz"]
+      interval: 5s
+      timeout: 3s
+      retries: 10

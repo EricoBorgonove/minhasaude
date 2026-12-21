@@ -74,7 +74,8 @@ services:
     depends_on:
       postgres: { condition: service_healthy }
       redis: { condition: service_healthy }
-    networks: [app, data]
+    # egress: saída para provedores OIDC (token/JWKS). Sem portas publicadas.
+    networks: [app, data, egress]
     healthcheck:
       # Host precisa estar em DJANGO_ALLOWED_HOSTS; a rota de health é isenta do redirect HTTPS.
       test: ["CMD", "python", "-c", "import os,sys,urllib.request as u; h=os.environ['DJANGO_ALLOWED_HOSTS'].split(',')[0]; r=u.urlopen(u.Request('http://127.0.0.1:8000/api/v1/health/live', headers={'Host': h}), timeout=3); sys.exit(0 if r.status == 200 else 1)"]
@@ -91,7 +92,8 @@ services:
     depends_on:
       postgres: { condition: service_healthy }
       redis: { condition: service_healthy }
-    networks: [data]
+    # egress: saída SMTP para o Mailu (e-mails transacionais).
+    networks: [data, egress]
     healthcheck:
       test: ["CMD-SHELL", "celery -A config inspect ping -d celery@$$HOSTNAME --timeout 5 | grep -q pong"]
       interval: 30s
@@ -149,6 +151,8 @@ services:
 
 networks:
   edge: {}
+  # Saída para a internet (SMTP/OIDC) separada da borda; só backend e worker participam (ADR-012).
+  egress: {}
   app:
     internal: true
   data:
