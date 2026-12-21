@@ -22,35 +22,35 @@
           {
             "name": "X-CSRFToken",
             "in": "header",
+            "required": true,
             "schema": {
               "type": "string"
             },
-            "description": "Obrigatório para sessão navegador."
+            "description": "Token do cookie csrftoken (obtido em GET /auth/providers ou /auth/me)."
           }
         ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Register"
+              }
+            }
+          },
+          "required": true
+        },
         "responses": {
           "200": {
-            "description": "Sucesso",
             "content": {
               "application/json": {
                 "schema": {
-                  "type": "object",
-                  "description": "Projeção específica do domínio; não retornar campos privados."
+                  "$ref": "#/components/schemas/Status"
                 }
               }
-            }
+            },
+            "description": ""
           },
           "400": {
-            "description": "Erro padronizado",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
-          },
-          "401": {
             "description": "Erro padronizado",
             "content": {
               "application/json": {
@@ -70,27 +70,7 @@
               }
             }
           },
-          "404": {
-            "description": "Erro padronizado",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
-          },
           "409": {
-            "description": "Erro padronizado",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
-          },
-          "413": {
             "description": "Erro padronizado",
             "content": {
               "application/json": {
@@ -106,49 +86,6 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
-          },
-          "500": {
-            "description": "Erro padronizado",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
-          }
-        },
-        "requestBody": {
-          "required": true,
-          "content": {
-            "application/json": {
-              "schema": {
-                "type": "object",
-                "required": [
-                  "email",
-                  "password",
-                  "birth_date",
-                  "privacy_version"
-                ],
-                "additionalProperties": false,
-                "properties": {
-                  "email": {
-                    "type": "string"
-                  },
-                  "password": {
-                    "type": "string",
-                    "minLength": 12
-                  },
-                  "birth_date": {
-                    "type": "string",
-                    "format": "date"
-                  },
-                  "privacy_version": {
-                    "type": "string"
-                  }
                 }
               }
             }
@@ -168,35 +105,35 @@
           {
             "name": "X-CSRFToken",
             "in": "header",
+            "required": true,
             "schema": {
               "type": "string"
             },
-            "description": "Obrigatório para sessão navegador."
+            "description": "Token do cookie csrftoken (obtido em GET /auth/providers ou /auth/me)."
           }
         ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Token"
+              }
+            }
+          },
+          "required": true
+        },
         "responses": {
           "200": {
-            "description": "Sucesso",
             "content": {
               "application/json": {
                 "schema": {
-                  "type": "object",
-                  "description": "Projeção específica do domínio; não retornar campos privados."
+                  "$ref": "#/components/schemas/Status"
                 }
               }
-            }
+            },
+            "description": ""
           },
           "400": {
-            "description": "Erro padronizado",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
-          },
-          "401": {
             "description": "Erro padronizado",
             "content": {
               "application/json": {
@@ -216,71 +153,12 @@
               }
             }
           },
-          "404": {
-            "description": "Erro padronizado",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
-          },
-          "409": {
-            "description": "Erro padronizado",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
-          },
-          "413": {
-            "description": "Erro padronizado",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
-          },
           "429": {
             "description": "Erro padronizado",
             "content": {
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
-          },
-          "500": {
-            "description": "Erro padronizado",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
-          }
-        },
-        "requestBody": {
-          "required": true,
-          "content": {
-            "application/json": {
-              "schema": {
-                "type": "object",
-                "required": [
-                  "token"
-                ],
-                "additionalProperties": false,
-                "properties": {
-                  "token": {
-                    "type": "string"
-                  }
                 }
               }
             }
@@ -300,34 +178,35 @@
           {
             "name": "X-CSRFToken",
             "in": "header",
+            "required": true,
             "schema": {
               "type": "string"
             },
-            "description": "Obrigatório para sessão navegador."
+            "description": "Token do cookie csrftoken (obtido em GET /auth/providers ou /auth/me)."
           }
         ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Login"
+              }
+            }
+          },
+          "required": true
+        },
         "responses": {
           "200": {
-            "description": "Sucesso",
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/AuthSession"
+                  "$ref": "#/components/schemas/Me"
                 }
               }
-            }
+            },
+            "description": ""
           },
           "400": {
-            "description": "Erro padronizado",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
-          },
-          "401": {
             "description": "Erro padronizado",
             "content": {
               "application/json": {
@@ -347,75 +226,12 @@
               }
             }
           },
-          "404": {
-            "description": "Erro padronizado",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
-          },
-          "409": {
-            "description": "Erro padronizado",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
-          },
-          "413": {
-            "description": "Erro padronizado",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
-          },
           "429": {
             "description": "Erro padronizado",
             "content": {
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
-          },
-          "500": {
-            "description": "Erro padronizado",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
-          }
-        },
-        "requestBody": {
-          "required": true,
-          "content": {
-            "application/json": {
-              "schema": {
-                "type": "object",
-                "required": [
-                  "email",
-                  "password"
-                ],
-                "additionalProperties": false,
-                "properties": {
-                  "email": {
-                    "type": "string"
-                  },
-                  "password": {
-                    "type": "string"
-                  }
                 }
               }
             }
@@ -439,25 +255,16 @@
           {
             "name": "X-CSRFToken",
             "in": "header",
+            "required": true,
             "schema": {
               "type": "string"
             },
-            "description": "Obrigatório para sessão navegador."
+            "description": "Token do cookie csrftoken (obtido em GET /auth/providers ou /auth/me)."
           }
         ],
         "responses": {
           "204": {
-            "description": "Sucesso"
-          },
-          "400": {
-            "description": "Erro padronizado",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
+            "description": "No response body"
           },
           "401": {
             "description": "Erro padronizado",
@@ -470,56 +277,6 @@
             }
           },
           "403": {
-            "description": "Erro padronizado",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
-          },
-          "404": {
-            "description": "Erro padronizado",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
-          },
-          "409": {
-            "description": "Erro padronizado",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
-          },
-          "413": {
-            "description": "Erro padronizado",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
-          },
-          "429": {
-            "description": "Erro padronizado",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
-          },
-          "500": {
             "description": "Erro padronizado",
             "content": {
               "application/json": {
@@ -544,35 +301,35 @@
           {
             "name": "X-CSRFToken",
             "in": "header",
+            "required": true,
             "schema": {
               "type": "string"
             },
-            "description": "Obrigatório para sessão navegador."
+            "description": "Token do cookie csrftoken (obtido em GET /auth/providers ou /auth/me)."
           }
         ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Email"
+              }
+            }
+          },
+          "required": true
+        },
         "responses": {
           "200": {
-            "description": "Sucesso",
             "content": {
               "application/json": {
                 "schema": {
-                  "type": "object",
-                  "description": "Projeção específica do domínio; não retornar campos privados."
+                  "$ref": "#/components/schemas/Status"
                 }
               }
-            }
+            },
+            "description": ""
           },
           "400": {
-            "description": "Erro padronizado",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
-          },
-          "401": {
             "description": "Erro padronizado",
             "content": {
               "application/json": {
@@ -592,71 +349,12 @@
               }
             }
           },
-          "404": {
-            "description": "Erro padronizado",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
-          },
-          "409": {
-            "description": "Erro padronizado",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
-          },
-          "413": {
-            "description": "Erro padronizado",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
-          },
           "429": {
             "description": "Erro padronizado",
             "content": {
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
-          },
-          "500": {
-            "description": "Erro padronizado",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
-          }
-        },
-        "requestBody": {
-          "required": true,
-          "content": {
-            "application/json": {
-              "schema": {
-                "type": "object",
-                "required": [
-                  "email"
-                ],
-                "additionalProperties": false,
-                "properties": {
-                  "email": {
-                    "type": "string"
-                  }
                 }
               }
             }
@@ -676,35 +374,35 @@
           {
             "name": "X-CSRFToken",
             "in": "header",
+            "required": true,
             "schema": {
               "type": "string"
             },
-            "description": "Obrigatório para sessão navegador."
+            "description": "Token do cookie csrftoken (obtido em GET /auth/providers ou /auth/me)."
           }
         ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PasswordReset"
+              }
+            }
+          },
+          "required": true
+        },
         "responses": {
           "200": {
-            "description": "Sucesso",
             "content": {
               "application/json": {
                 "schema": {
-                  "type": "object",
-                  "description": "Projeção específica do domínio; não retornar campos privados."
+                  "$ref": "#/components/schemas/Status"
                 }
               }
-            }
+            },
+            "description": ""
           },
           "400": {
-            "description": "Erro padronizado",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
-          },
-          "401": {
             "description": "Erro padronizado",
             "content": {
               "application/json": {
@@ -724,76 +422,12 @@
               }
             }
           },
-          "404": {
-            "description": "Erro padronizado",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
-          },
-          "409": {
-            "description": "Erro padronizado",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
-          },
-          "413": {
-            "description": "Erro padronizado",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
-          },
           "429": {
             "description": "Erro padronizado",
             "content": {
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
-          },
-          "500": {
-            "description": "Erro padronizado",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
-          }
-        },
-        "requestBody": {
-          "required": true,
-          "content": {
-            "application/json": {
-              "schema": {
-                "type": "object",
-                "required": [
-                  "token",
-                  "new_password"
-                ],
-                "additionalProperties": false,
-                "properties": {
-                  "token": {
-                    "type": "string"
-                  },
-                  "new_password": {
-                    "type": "string",
-                    "minLength": 12
-                  }
                 }
               }
             }
@@ -811,52 +445,33 @@
         "security": [],
         "parameters": [
           {
-            "name": "provider",
-            "in": "path",
-            "required": true,
+            "in": "query",
+            "name": "next",
             "schema": {
               "type": "string"
             }
+          },
+          {
+            "in": "path",
+            "name": "provider",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "apple",
+                "google"
+              ]
+            },
+            "required": true
           }
         ],
         "responses": {
-          "200": {
-            "description": "Sucesso",
-            "content": {
-              "application/json": {
+          "302": {
+            "description": "Redireciona o navegador (Location).",
+            "headers": {
+              "Location": {
                 "schema": {
-                  "type": "object",
-                  "description": "Projeção específica do domínio; não retornar campos privados."
-                }
-              }
-            }
-          },
-          "400": {
-            "description": "Erro padronizado",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
-          },
-          "401": {
-            "description": "Erro padronizado",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
-          },
-          "403": {
-            "description": "Erro padronizado",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
+                  "type": "string",
+                  "format": "uri"
                 }
               }
             }
@@ -871,37 +486,7 @@
               }
             }
           },
-          "409": {
-            "description": "Erro padronizado",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
-          },
-          "413": {
-            "description": "Erro padronizado",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
-          },
           "429": {
-            "description": "Erro padronizado",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
-          },
-          "500": {
             "description": "Erro padronizado",
             "content": {
               "application/json": {
@@ -924,77 +509,53 @@
         "security": [],
         "parameters": [
           {
-            "name": "provider",
-            "in": "path",
-            "required": true,
+            "in": "query",
+            "name": "code",
             "schema": {
               "type": "string"
             }
+          },
+          {
+            "in": "query",
+            "name": "error",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "path",
+            "name": "provider",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "apple",
+                "google"
+              ]
+            },
+            "required": true
+          },
+          {
+            "in": "query",
+            "name": "state",
+            "schema": {
+              "type": "string"
+            },
+            "required": true
           }
         ],
         "responses": {
-          "200": {
-            "description": "Sucesso",
-            "content": {
-              "application/json": {
+          "302": {
+            "description": "Redireciona o navegador (Location).",
+            "headers": {
+              "Location": {
                 "schema": {
-                  "type": "object",
-                  "description": "Projeção específica do domínio; não retornar campos privados."
-                }
-              }
-            }
-          },
-          "400": {
-            "description": "Erro padronizado",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
-          },
-          "401": {
-            "description": "Erro padronizado",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
-          },
-          "403": {
-            "description": "Erro padronizado",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
+                  "type": "string",
+                  "format": "uri"
                 }
               }
             }
           },
           "404": {
-            "description": "Erro padronizado",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
-          },
-          "409": {
-            "description": "Erro padronizado",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
-          },
-          "413": {
             "description": "Erro padronizado",
             "content": {
               "application/json": {
@@ -1013,8 +574,73 @@
                 }
               }
             }
+          }
+        }
+      },
+      "post": {
+        "operationId": "post_auth_oauth_provider_callback",
+        "summary": "T02 POST auth/oauth/{provider}/callback",
+        "tags": [
+          "T02"
+        ],
+        "security": [],
+        "parameters": [
+          {
+            "in": "path",
+            "name": "provider",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "apple",
+                "google"
+              ]
+            },
+            "required": true
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/x-www-form-urlencoded": {
+              "schema": {
+                "$ref": "#/components/schemas/OAuthCallbackForm"
+              }
+            }
           },
-          "500": {
+          "required": true
+        },
+        "responses": {
+          "303": {
+            "description": "Redireciona o navegador (Location).",
+            "headers": {
+              "Location": {
+                "schema": {
+                  "type": "string",
+                  "format": "uri"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Erro padronizado",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "405": {
+            "description": "Erro padronizado",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "429": {
             "description": "Erro padronizado",
             "content": {
               "application/json": {
@@ -1039,89 +665,18 @@
             "sessionCookie": []
           }
         ],
-        "parameters": [],
         "responses": {
           "200": {
-            "description": "Sucesso",
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/AuthSession"
+                  "$ref": "#/components/schemas/Me"
                 }
               }
-            }
-          },
-          "400": {
-            "description": "Erro padronizado",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
+            },
+            "description": ""
           },
           "401": {
-            "description": "Erro padronizado",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
-          },
-          "403": {
-            "description": "Erro padronizado",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
-          },
-          "404": {
-            "description": "Erro padronizado",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
-          },
-          "409": {
-            "description": "Erro padronizado",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
-          },
-          "413": {
-            "description": "Erro padronizado",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
-          },
-          "429": {
-            "description": "Erro padronizado",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
-          },
-          "500": {
             "description": "Erro padronizado",
             "content": {
               "application/json": {
@@ -1146,90 +701,18 @@
             "sessionCookie": []
           }
         ],
-        "parameters": [],
         "responses": {
           "200": {
-            "description": "Sucesso",
             "content": {
               "application/json": {
                 "schema": {
-                  "type": "object",
-                  "description": "Projeção específica do domínio; não retornar campos privados."
+                  "$ref": "#/components/schemas/SessionPage"
                 }
               }
-            }
-          },
-          "400": {
-            "description": "Erro padronizado",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
+            },
+            "description": ""
           },
           "401": {
-            "description": "Erro padronizado",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
-          },
-          "403": {
-            "description": "Erro padronizado",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
-          },
-          "404": {
-            "description": "Erro padronizado",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
-          },
-          "409": {
-            "description": "Erro padronizado",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
-          },
-          "413": {
-            "description": "Erro padronizado",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
-          },
-          "429": {
-            "description": "Erro padronizado",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
-          },
-          "500": {
             "description": "Erro padronizado",
             "content": {
               "application/json": {
@@ -1256,44 +739,33 @@
         ],
         "parameters": [
           {
-            "name": "id",
             "in": "path",
-            "required": true,
+            "name": "id",
             "schema": {
-              "type": "string",
-              "format": "uuid"
-            }
+              "type": "string"
+            },
+            "required": true
           },
           {
             "name": "X-CSRFToken",
             "in": "header",
+            "required": true,
             "schema": {
               "type": "string"
             },
-            "description": "Obrigatório para sessão navegador."
+            "description": "Token do cookie csrftoken (obtido em GET /auth/providers ou /auth/me)."
           }
         ],
         "responses": {
           "200": {
-            "description": "Sucesso",
             "content": {
               "application/json": {
                 "schema": {
-                  "type": "object",
-                  "description": "Projeção específica do domínio; não retornar campos privados."
+                  "$ref": "#/components/schemas/RevokedSession"
                 }
               }
-            }
-          },
-          "400": {
-            "description": "Erro padronizado",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
+            },
+            "description": ""
           },
           "401": {
             "description": "Erro padronizado",
@@ -1316,46 +788,6 @@
             }
           },
           "404": {
-            "description": "Erro padronizado",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
-          },
-          "409": {
-            "description": "Erro padronizado",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
-          },
-          "413": {
-            "description": "Erro padronizado",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
-          },
-          "429": {
-            "description": "Erro padronizado",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
-          },
-          "500": {
             "description": "Erro padronizado",
             "content": {
               "application/json": {
@@ -40169,6 +39601,137 @@
           }
         }
       }
+    },
+    "/auth/oauth/pending": {
+      "get": {
+        "operationId": "get_auth_oauth_pending",
+        "summary": "T02 GET auth/oauth/pending",
+        "tags": [
+          "T02"
+        ],
+        "security": [],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PendingOAuth"
+                }
+              }
+            },
+            "description": ""
+          },
+          "404": {
+            "description": "Erro padronizado",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/auth/providers": {
+      "get": {
+        "operationId": "get_auth_providers",
+        "summary": "T02 GET auth/providers",
+        "tags": [
+          "T02"
+        ],
+        "security": [],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Providers"
+                }
+              }
+            },
+            "description": ""
+          }
+        }
+      }
+    },
+    "/auth/verify-email/resend": {
+      "post": {
+        "operationId": "post_auth_verify_email_resend",
+        "summary": "T02 POST auth/verify-email/resend",
+        "tags": [
+          "T02"
+        ],
+        "security": [
+          {
+            "sessionCookie": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "X-CSRFToken",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Token do cookie csrftoken (obtido em GET /auth/providers ou /auth/me)."
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Status"
+                }
+              }
+            },
+            "description": ""
+          },
+          "400": {
+            "description": "Erro padronizado",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Erro padronizado",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Erro padronizado",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Erro padronizado",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
     }
   },
   "components": {
@@ -40362,25 +39925,17 @@
         "properties": {
           "id": {
             "type": "string",
-            "format": "uuid"
+            "format": "uuid",
+            "readOnly": true
+          },
+          "device_label": {
+            "type": "string",
+            "maxLength": 120
           },
           "created_at": {
             "type": "string",
-            "format": "date-time"
-          },
-          "updated_at": {
-            "type": "string",
-            "format": "date-time"
-          },
-          "version": {
-            "type": "integer"
-          },
-          "user_id": {
-            "type": "string",
-            "format": "uuid"
-          },
-          "device_label": {
-            "type": "string"
+            "format": "date-time",
+            "readOnly": true
           },
           "last_seen_at": {
             "type": "string",
@@ -40390,21 +39945,18 @@
             "type": "string",
             "format": "date-time"
           },
-          "revoked_at": {
-            "type": "string",
-            "format": "date-time",
-            "nullable": true
+          "current": {
+            "type": "boolean",
+            "readOnly": true
           }
         },
         "required": [
-          "id",
           "created_at",
-          "updated_at",
-          "version",
-          "user_id",
+          "current",
           "device_label",
-          "last_seen_at",
-          "expires_at"
+          "expires_at",
+          "id",
+          "last_seen_at"
         ]
       },
       "UserSessionInput": {
@@ -48401,30 +47953,6 @@
           }
         }
       },
-      "AuthSession": {
-        "type": "object",
-        "properties": {
-          "id": {
-            "type": "string",
-            "format": "uuid"
-          },
-          "display_name": {
-            "type": "string"
-          },
-          "locale": {
-            "type": "string"
-          },
-          "timezone": {
-            "type": "string"
-          },
-          "capabilities": {
-            "type": "array",
-            "items": {
-              "type": "string"
-            }
-          }
-        }
-      },
       "ShareCreated": {
         "type": "object",
         "required": [
@@ -48495,6 +48023,273 @@
             ]
           }
         }
+      },
+      "RevokedSession": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid",
+            "readOnly": true
+          },
+          "revoked_at": {
+            "type": "string",
+            "format": "date-time",
+            "nullable": true
+          }
+        },
+        "required": [
+          "id"
+        ]
+      },
+      "Providers": {
+        "type": "object",
+        "properties": {
+          "providers": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Provider"
+            }
+          },
+          "registration_open": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "providers",
+          "registration_open"
+        ]
+      },
+      "OAuthCallbackForm": {
+        "type": "object",
+        "description": "Corpo form_post enviado pelo provedor (Apple) ao callback; apenas documentação.",
+        "properties": {
+          "code": {
+            "type": "string"
+          },
+          "state": {
+            "type": "string"
+          },
+          "error": {
+            "type": "string"
+          },
+          "user": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "state"
+        ]
+      },
+      "PasswordReset": {
+        "type": "object",
+        "description": "Rejeita campos não declarados (additionalProperties: false no contrato).\n\nImpede forjar campos do servidor como owner, role, id ou email_verified_at.",
+        "properties": {
+          "token": {
+            "type": "string",
+            "maxLength": 512
+          },
+          "new_password": {
+            "type": "string",
+            "maxLength": 128
+          }
+        },
+        "required": [
+          "new_password",
+          "token"
+        ]
+      },
+      "PendingOAuth": {
+        "type": "object",
+        "properties": {
+          "provider": {
+            "type": "string"
+          },
+          "email": {
+            "type": "string",
+            "format": "email"
+          }
+        },
+        "required": [
+          "email",
+          "provider"
+        ]
+      },
+      "Email": {
+        "type": "object",
+        "description": "Rejeita campos não declarados (additionalProperties: false no contrato).\n\nImpede forjar campos do servidor como owner, role, id ou email_verified_at.",
+        "properties": {
+          "email": {
+            "type": "string",
+            "format": "email",
+            "maxLength": 254
+          }
+        },
+        "required": [
+          "email"
+        ]
+      },
+      "Me": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "email": {
+            "type": "string",
+            "format": "email"
+          },
+          "email_verified": {
+            "type": "boolean"
+          },
+          "birth_date": {
+            "type": "string",
+            "format": "date"
+          },
+          "locale": {
+            "type": "string"
+          },
+          "timezone": {
+            "type": "string"
+          },
+          "role": {
+            "type": "string"
+          },
+          "has_password": {
+            "type": "boolean",
+            "readOnly": true
+          },
+          "providers": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "readOnly": true
+          }
+        },
+        "required": [
+          "birth_date",
+          "email",
+          "email_verified",
+          "has_password",
+          "id",
+          "locale",
+          "providers",
+          "role",
+          "timezone"
+        ]
+      },
+      "Status": {
+        "type": "object",
+        "properties": {
+          "status": {
+            "type": "string"
+          },
+          "message": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "status"
+        ]
+      },
+      "Register": {
+        "type": "object",
+        "description": "Rejeita campos não declarados (additionalProperties: false no contrato).\n\nImpede forjar campos do servidor como owner, role, id ou email_verified_at.",
+        "properties": {
+          "email": {
+            "type": "string",
+            "format": "email",
+            "maxLength": 254
+          },
+          "password": {
+            "type": "string",
+            "writeOnly": true,
+            "maxLength": 128
+          },
+          "birth_date": {
+            "type": "string",
+            "format": "date"
+          },
+          "privacy_version": {
+            "type": "string",
+            "maxLength": 32
+          },
+          "health_data_consent": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "birth_date",
+          "health_data_consent",
+          "privacy_version"
+        ]
+      },
+      "SessionPage": {
+        "type": "object",
+        "properties": {
+          "results": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/UserSession"
+            }
+          },
+          "next": {
+            "type": "string",
+            "nullable": true
+          }
+        },
+        "required": [
+          "next",
+          "results"
+        ]
+      },
+      "Provider": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "available": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "available",
+          "id"
+        ]
+      },
+      "Token": {
+        "type": "object",
+        "description": "Rejeita campos não declarados (additionalProperties: false no contrato).\n\nImpede forjar campos do servidor como owner, role, id ou email_verified_at.",
+        "properties": {
+          "token": {
+            "type": "string",
+            "maxLength": 512
+          }
+        },
+        "required": [
+          "token"
+        ]
+      },
+      "Login": {
+        "type": "object",
+        "description": "Rejeita campos não declarados (additionalProperties: false no contrato).\n\nImpede forjar campos do servidor como owner, role, id ou email_verified_at.",
+        "properties": {
+          "email": {
+            "type": "string",
+            "maxLength": 254
+          },
+          "password": {
+            "type": "string",
+            "maxLength": 128
+          }
+        },
+        "required": [
+          "email",
+          "password"
+        ]
       }
     }
   }
