@@ -9,14 +9,15 @@ Campos obrigatórios não aceitam null, exceto opcionais marcados. Defaults são
 | created_at | timestamptz | Não | Criação UTC |
 | updated_at | timestamptz | Não | Última alteração UTC |
 | version | integer | Não | Controle otimista |
-| email | varchar(254) | Não | email |
-| password_hash | text | Não | password hash |
-| birth_date | date | Não | birth date |
-| is_active | boolean | Não | is active |
-| email_verified_at | timestamptz | Sim | email verified at |
-| locale | text | Não | locale |
-| timezone | text | Não | timezone |
-| role | text | Não | role |
+| email | varchar(254) | Não | E-mail normalizado em minúsculas; único (`unique` + `user_email_ci_unique` em `lower(email)`) |
+| password | varchar(128) | Não | Hash Argon2id (coluna padrão do Django; ADR-012). Senha inutilizável em contas só OAuth |
+| last_login | timestamptz | Sim | Último login (herdado de `AbstractBaseUser`) |
+| birth_date | date | Não | Data de nascimento (maioridade 18+) |
+| is_active | boolean | Não | Conta ativa |
+| email_verified_at | timestamptz | Sim | Confirmação do e-mail; nulo = não verificada (sem acesso à saúde) |
+| locale | varchar(16) | Não | Idioma, padrão `pt-BR` |
+| timezone | varchar(64) | Não | Fuso IANA, padrão `America/Sao_Paulo` |
+| role | varchar(16) | Não | `USER`, `SUPPORT`, `AUDITOR`, `ADMIN` ou `SUPER_ADMIN`; padrão `USER` (staff não lê saúde) |
 
 ## SocialIdentity — social_identity (T02)
 | Campo | Tipo lógico | Nulo | Descrição |
@@ -25,9 +26,9 @@ Campos obrigatórios não aceitam null, exceto opcionais marcados. Defaults são
 | created_at | timestamptz | Não | Criação UTC |
 | updated_at | timestamptz | Não | Última alteração UTC |
 | version | integer | Não | Controle otimista |
-| provider | text | Não | provider |
-| subject | text | Não | subject |
-| user_id | uuid | Não | FK para User |
+| provider | varchar(16) | Não | `google` ou `apple` |
+| subject | varchar(255) | Não | `sub` do id_token; único por provedor |
+| user_id | uuid | Não | FK para User (RESTRICT); um vínculo por provedor por usuário |
 
 ## UserSession — user_session (T02)
 | Campo | Tipo lógico | Nulo | Descrição |
@@ -37,11 +38,11 @@ Campos obrigatórios não aceitam null, exceto opcionais marcados. Defaults são
 | updated_at | timestamptz | Não | Última alteração UTC |
 | version | integer | Não | Controle otimista |
 | user_id | uuid | Não | FK para User |
-| session_key_hash | text | Não | session key hash |
-| device_label | text | Não | device label |
-| last_seen_at | timestamptz | Não | last seen at |
-| expires_at | timestamptz | Não | expires at |
-| revoked_at | timestamptz | Sim | revoked at |
+| session_key_hash | varchar(64) | Não | SHA-256 da chave de sessão (a chave nunca é gravada); único |
+| device_label | varchar(120) | Não | Resumo do navegador e sistema (ex.: "Chrome em macOS"); sem IP |
+| last_seen_at | timestamptz | Não | Último uso (atualizado a cada 5 min) |
+| expires_at | timestamptz | Não | Expiração (7 dias) |
+| revoked_at | timestamptz | Sim | Encerramento (logout, revogação ou troca de senha) |
 
 ## PrivacyAcceptance — privacy_acceptance (T02)
 | Campo | Tipo lógico | Nulo | Descrição |
@@ -51,10 +52,10 @@ Campos obrigatórios não aceitam null, exceto opcionais marcados. Defaults são
 | updated_at | timestamptz | Não | Última alteração UTC |
 | version | integer | Não | Controle otimista |
 | user_id | uuid | Não | FK para User |
-| document_version | text | Não | document version |
-| purpose | text | Não | purpose |
-| accepted_at | timestamptz | Não | accepted at |
-| revoked_at | timestamptz | Sim | revoked at |
+| document_version | varchar(32) | Não | Versão do aviso aceita (`PRIVACY_POLICY_VERSION`) |
+| purpose | varchar(32) | Não | `terms_privacy` ou `health_data` (consentimento específico, LGPD art. 11) |
+| accepted_at | timestamptz | Não | Momento do aceite |
+| revoked_at | timestamptz | Sim | Revogação do consentimento |
 
 ## HealthProfile — health_profile (T03)
 | Campo | Tipo lógico | Nulo | Descrição |

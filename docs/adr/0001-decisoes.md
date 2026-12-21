@@ -12,4 +12,5 @@
 | 009 | [App core e health na T01](0009-app-core-e-health-na-t01.md) | Sem app vazia; T29 estende health |
 | 010 | [Versões fixadas na fundação](0010-versoes-fixadas-t01.md) | TS 6.0, ESLint 9, Django 5.2 LTS, Node 24 LTS |
 | 011 | [CSP com nonce e E2E em build de produção](0011-csp-e-e2e-em-build-de-producao.md) | Produção estrita; E2E isolado |
+| 012 | [Contas, autenticação e sessões](0012-contas-autenticacao-e-sessoes.md) | Contrato `auth/*` refinado, OIDC Google/Apple, Mailu, rede egress, migrate |
 Status: 001–007 decisões de planejamento aprovadas na revisão T00; 008–011 aceitas na T01.

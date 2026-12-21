@@ -2,7 +2,7 @@
 
 Plataforma de gerenciamento pessoal de saúde para adultos (web responsiva e PWA), com especificação V1.0 do Professor Érico Borgonove. A construção segue o [BACKLOG.md](BACKLOG.md), uma tarefa por vez, e o estado real de cada tarefa fica em [PROGRESS.md](PROGRESS.md).
 
-> O Minha Saúde não oferece diagnóstico, prescrição ou atendimento de emergência. O cadastro público fica desligado (`REGISTRATION_OPEN=false`) até a aprovação dos gates de segurança.
+> O Minha Saúde não oferece diagnóstico, prescrição ou atendimento de emergência. O código mantém o cadastro fechado por padrão (`REGISTRATION_OPEN=false`). O `.env.example` o abre por decisão do responsável (ADR-012), mas a abertura pública em produção ainda depende dos gates de segurança e da revisão jurídica do aviso de privacidade.
 
 ## Stack
 
@@ -28,6 +28,14 @@ make help        # lista todos os alvos
 ```
 
 Somente o nginx publica porta, e apenas em `127.0.0.1:8080`. PostgreSQL, Redis e os serviços internos ficam em redes Docker internas. A interface Swagger do contrato existe só em desenvolvimento: `http://localhost:8080/api/v1/schema/swagger/`.
+
+As migrations são aplicadas pelo serviço `migrate`, que roda uma vez antes do backend e do worker. Em produção o serviço só roda manualmente, depois do backup (`--profile migrate`, ver ADR-012).
+
+### Contas: e-mail e login social
+
+- **E-mail transacional (Mailu):** preencha `SMTP_PASSWORD` somente no seu `.env` local ou no do servidor. Nunca o coloque no repositório nem no chat. Sem `SMTP_HOST`, nenhum e-mail é enviado. Os testes usam caixa em memória e o E2E usa o Mailpit, que não existe em dev nem em produção.
+- **Google e Apple:** só aparecem quando há credenciais (`GOOGLE_CLIENT_ID`/`GOOGLE_CLIENT_SECRET`; `APPLE_CLIENT_ID`/`APPLE_TEAM_ID`/`APPLE_KEY_ID`/`APPLE_PRIVATE_KEY`). Registre nos consoles a URI de retorno `{PUBLIC_BASE_URL}/api/v1/auth/oauth/google/callback` (ou `/apple/callback`).
+- Telas: `/register`, `/verify`, `/login`, `/forgot-password`, `/reset-password`, `/settings/sessions` e `/privacidade` (aviso preliminar).
 
 Use apenas dados sintéticos. O comando `docker compose exec backend python manage.py seed_dev` se recusa a rodar fora de `DEBUG`.
 
@@ -56,4 +64,4 @@ Use apenas dados sintéticos. O comando `docker compose exec backend python mana
 
 ## Limitações conhecidas
 
-Modelagem e contratos são baseline e são refinados na tarefa dona de cada um. Antes de qualquer abertura pública ainda faltam: credenciais OAuth, licenças nutricionais, revisão jurídica (LGPD), capacidade da VPS, teste de restauração, MFA de administrador e backup externo. Detalhes em [docs/security/01-seguranca-lgpd.md](docs/security/01-seguranca-lgpd.md).
+Modelagem e contratos são baseline e são refinados na tarefa dona de cada um. Antes de qualquer abertura pública ainda faltam: credenciais OAuth no servidor, licenças nutricionais, revisão jurídica (LGPD), capacidade da VPS, teste de restauração, MFA de administrador e backup externo. Detalhes em [docs/security/01-seguranca-lgpd.md](docs/security/01-seguranca-lgpd.md).
