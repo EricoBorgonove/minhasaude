@@ -3,6 +3,7 @@
 Valores sensíveis vêm exclusivamente de variáveis de ambiente (nunca do Git).
 """
 
+from datetime import timedelta
 from pathlib import Path
 
 import environ
@@ -19,20 +20,26 @@ CSRF_TRUSTED_ORIGINS = env.list("DJANGO_CSRF_TRUSTED_ORIGINS", default=[])
 # Gate de lançamento (docs/security/01-seguranca-lgpd.md): cadastro público fechado por padrão.
 REGISTRATION_OPEN = env.bool("REGISTRATION_OPEN", default=False)
 
-# ADR-008: django.contrib.auth/admin/sessions entram apenas na T02, junto do usuário customizado.
+# Sem django.contrib.admin: o painel administrativo é próprio (T27) e não lê dados clínicos.
 INSTALLED_APPS = [
     "django.contrib.contenttypes",
+    "django.contrib.auth",
+    "django.contrib.sessions",
     "rest_framework",
     "drf_spectacular",
     "apps.core",
+    "apps.accounts",
 ]
 
 MIDDLEWARE = [
     "apps.core.middleware.RequestIdMiddleware",
     "django.middleware.security.SecurityMiddleware",
     "apps.core.middleware.ApiSecurityHeadersMiddleware",
+    "django.contrib.sessions.middleware.SessionMiddleware",
     "django.middleware.common.CommonMiddleware",
     "django.middleware.csrf.CsrfViewMiddleware",
+    "django.contrib.auth.middleware.AuthenticationMiddleware",
+    "apps.accounts.middleware.UserSessionMiddleware",
     "django.middleware.clickjacking.XFrameOptionsMiddleware",
     "apps.core.middleware.RequestLogMiddleware",
 ]
@@ -48,6 +55,70 @@ DATABASES["default"].setdefault("OPTIONS", {})["connect_timeout"] = env.int(
     "DATABASE_CONNECT_TIMEOUT", default=3
 )
 DEFAULT_AUTO_FIELD = "django.db.models.BigAutoField"
+
+# --- Contas e autenticação (T02) ---
+AUTH_USER_MODEL = "accounts.User"
+PASSWORD_HASHERS = [
+    "django.contrib.auth.hashers.Argon2PasswordHasher",
+    "django.contrib.auth.hashers.PBKDF2PasswordHasher",
+]
+AUTH_PASSWORD_VALIDATORS = [
+    {
+        "NAME": "django.contrib.auth.password_validation.UserAttributeSimilarityValidator",
+        "OPTIONS": {"user_attributes": ["email"]},
+    },
+    {
+        "NAME": "django.contrib.auth.password_validation.MinimumLengthValidator",
+        "OPTIONS": {"min_length": 12},
+    },
+    {"NAME": "django.contrib.auth.password_validation.CommonPasswordValidator"},
+    {"NAME": "django.contrib.auth.password_validation.NumericPasswordValidator"},
+]
+MINIMUM_AGE = 18
+DEFAULT_USER_TIMEZONE = "America/Sao_Paulo"
+# Versão vigente do aviso de privacidade/termos exigida no cadastro
+# (texto preliminar até revisão jurídica).
+PRIVACY_POLICY_VERSION = env("PRIVACY_POLICY_VERSION", default="2026-12-21-preliminar")
+EMAIL_VERIFICATION_TTL = timedelta(hours=24)
+PASSWORD_RESET_TTL = timedelta(hours=1)
+LOGIN_LOCKOUT_THRESHOLD = 10
+LOGIN_LOCKOUT_WINDOW = timedelta(minutes=15)
+
+# Sessão server-side (ADR-002). Expiração absoluta de 7 dias controlada também por UserSession.
+SESSION_ENGINE = "django.contrib.sessions.backends.db"
+SESSION_COOKIE_NAME = "sessionid"
+USER_SESSION_TTL = timedelta(days=7)
+SESSION_COOKIE_AGE = int(USER_SESSION_TTL.total_seconds())
+SESSION_COOKIE_HTTPONLY = True
+SESSION_COOKIE_SAMESITE = "Lax"
+SESSION_LAST_SEEN_RESOLUTION = timedelta(minutes=5)
+
+# URL pública (mesmo origin) usada em links de e-mail e redirects OAuth.
+PUBLIC_BASE_URL = env("PUBLIC_BASE_URL", default="http://localhost:8080").rstrip("/")
+
+# OAuth/OpenID Connect: provedor sem credenciais fica indisponível (sem login simulado).
+GOOGLE_CLIENT_ID = env("GOOGLE_CLIENT_ID", default="")
+GOOGLE_CLIENT_SECRET = env("GOOGLE_CLIENT_SECRET", default="")
+APPLE_CLIENT_ID = env("APPLE_CLIENT_ID", default="")
+APPLE_TEAM_ID = env("APPLE_TEAM_ID", default="")
+APPLE_KEY_ID = env("APPLE_KEY_ID", default="")
+APPLE_PRIVATE_KEY = env("APPLE_PRIVATE_KEY", default="").replace("\\n", "\n")
+
+# E-mail transacional (Mailu, naoresponda@borgonove.com). Sem SMTP_HOST nada é enviado.
+EMAIL_HOST = env("SMTP_HOST", default="")
+EMAIL_PORT = int(env("SMTP_PORT", default="") or 465)
+EMAIL_HOST_USER = env("SMTP_USER", default="")
+EMAIL_HOST_PASSWORD = env("SMTP_PASSWORD", default="")
+_smtp_security = env("SMTP_SECURITY", default="ssl").lower()
+EMAIL_USE_SSL = _smtp_security == "ssl"
+EMAIL_USE_TLS = _smtp_security == "starttls"
+EMAIL_TIMEOUT = 15
+EMAIL_BACKEND = (
+    "django.core.mail.backends.smtp.EmailBackend"
+    if EMAIL_HOST
+    else "django.core.mail.backends.dummy.EmailBackend"
+)
+DEFAULT_FROM_EMAIL = env("DEFAULT_FROM_EMAIL", default="Minha Saúde <naoresponda@borgonove.com>")
 
 LANGUAGE_CODE = "pt-br"
 LANGUAGES = [("pt-br", "Português (Brasil)")]
@@ -68,10 +139,20 @@ CSRF_COOKIE_HTTPONLY = False
 CSRF_HEADER_NAME = "HTTP_X_CSRFTOKEN"
 
 REST_FRAMEWORK = {
-    # T02 define autenticação por sessão; até lá nenhuma rota autenticada existe.
-    "DEFAULT_AUTHENTICATION_CLASSES": [],
-    "DEFAULT_PERMISSION_CLASSES": ["rest_framework.permissions.IsAuthenticated"],
-    "UNAUTHENTICATED_USER": None,
+    "DEFAULT_AUTHENTICATION_CLASSES": ["apps.accounts.authentication.CsrfSessionAuthentication"],
+    # Deny-by-default: sessão válida e e-mail verificado; rotas públicas declaram exceção.
+    "DEFAULT_PERMISSION_CLASSES": ["apps.core.permissions.IsVerifiedUser"],
+    "DEFAULT_THROTTLE_RATES": {
+        "login": "10/min",
+        "register": "10/hour",
+        "password_forgot": "10/hour",
+        "password_forgot_email": "3/hour",
+        "token": "30/hour",
+        "verify_resend": "3/hour",
+        "oauth": "30/min",
+    },
+    # Somente o nginx fica à frente do Django.
+    "NUM_PROXIES": 1,
     "DEFAULT_RENDERER_CLASSES": ["rest_framework.renderers.JSONRenderer"],
     "DEFAULT_PARSER_CLASSES": ["rest_framework.parsers.JSONParser"],
     "DEFAULT_SCHEMA_CLASS": "drf_spectacular.openapi.AutoSchema",
@@ -87,6 +168,14 @@ SPECTACULAR_SETTINGS = {
 }
 
 REDIS_URL = env("REDIS_URL")
+CACHES = {
+    "default": {
+        "BACKEND": "django.core.cache.backends.redis.RedisCache",
+        "LOCATION": REDIS_URL,
+        "KEY_PREFIX": "cache",
+        "TIMEOUT": 300,
+    }
+}
 CELERY_BROKER_URL = REDIS_URL
 CELERY_TASK_SERIALIZER = "json"
 CELERY_RESULT_SERIALIZER = "json"

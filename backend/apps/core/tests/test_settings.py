@@ -23,7 +23,11 @@ PROD_ENV = {
 
 
 def run_django(env_overrides, *args):
-    env = {k: v for k, v in os.environ.items() if not k.startswith(("DJANGO_", "DATABASE_"))}
+    env = {
+        k: v
+        for k, v in os.environ.items()
+        if not k.startswith(("DJANGO_", "DATABASE_", "REGISTRATION_"))
+    }
     env.update(env_overrides)
     return subprocess.run(
         [sys.executable, "manage.py", *args],
@@ -36,7 +40,15 @@ def run_django(env_overrides, *args):
 
 
 def test_registration_is_closed_by_default():
-    assert settings.REGISTRATION_OPEN is False
+    """Sem variável de ambiente o cadastro fica fechado; abrir é decisão explícita (ADR-012)."""
+    result = run_django(
+        {**PROD_ENV, "DJANGO_SETTINGS_MODULE": "config.settings.test"},
+        "shell",
+        "--no-imports",
+        "-c",
+        "from django.conf import settings as s\nprint(s.REGISTRATION_OPEN)",
+    )
+    assert result.stdout.strip() == "False", result.stderr
 
 
 def test_database_and_timezone_conventions():
@@ -46,10 +58,11 @@ def test_database_and_timezone_conventions():
     assert settings.LANGUAGE_CODE == "pt-br"
 
 
-def test_no_custom_user_or_auth_tables_before_t02():
-    # I-1/ADR-008: o usuário customizado nasce na primeira migration da T02.
-    assert "django.contrib.auth" not in settings.INSTALLED_APPS
+def test_custom_user_and_no_django_admin():
+    # ADR-008: usuário customizado desde a primeira migration; admin próprio na T27.
+    assert settings.AUTH_USER_MODEL == "accounts.User"
     assert "django.contrib.admin" not in settings.INSTALLED_APPS
+    assert settings.PASSWORD_HASHERS[0].endswith("Argon2PasswordHasher")
 
 
 @pytest.mark.parametrize(
