@@ -5,7 +5,7 @@ Baseline 19/12/2026: planejamento aprovado pelo responsável em 19/12/2026 (T00)
 | Tarefa | Status | Commit / evidência |
 |---|---|---|
 | T00 | COMPLETED | Pacote de especificações aprovado em 19/12/2026 (commit c38608c) |
-| T01 | IN_REVIEW | Todos os gates verdes local e na CI (run 50542028752, commit 94050e3); aguardando aceite do responsável |
+| T01 | COMPLETED | Aceita pelo responsável em 21/12/2026; CI run 50542028752 (commit 94050e3) |
 | T02 | PENDING | — |
 | T03 | PENDING | — |
 | T04 | PENDING | — |
@@ -40,7 +40,7 @@ Baseline 19/12/2026: planejamento aprovado pelo responsável em 19/12/2026 (T00)
 Data, tarefa, arquivos, comandos e resultados reais, migrations, segurança, commit, bloqueios, próximo passo. Não preencher com resultados inventados.
 
 ### T01 — Fundação do repositório
-- **Início:** 19/12/2026 · **Conclusão técnica:** 19/12/2026 · **Status:** IN_REVIEW (aguarda aceite humano para COMPLETED)
+- **Início:** 19/12/2026 · **Conclusão técnica:** 19/12/2026 · **Aceite:** 21/12/2026 · **Status:** COMPLETED
 - **Bloqueio resolvido:** disco do host cheio derrubou o Docker Desktop. O responsável liberou espaço; foram removidos só a imagem `uv` e o cache de build (cerca de 12 GB).
 - **Arquivos criados:** `backend/` (Django 5.2 LTS, `apps/core`, `config/settings/{base,dev,test,prod}.py`, `config/celery.py`, `pyproject.toml`, `uv.lock`, Dockerfile), `frontend/` (Next.js 16, página pública, indisponibilidade, `proxy.ts`/CSP, `lib/http.ts`, `lib/i18n.ts`, e2e, Dockerfile, `package-lock.json`), `compose.yaml`, `compose.e2e.yaml`, `compose.prod.yaml`, `infrastructure/nginx/*`, `infrastructure/scripts/test_clean_compose_boot.sh`, `Makefile`, `.github/workflows/ci.yml`, `.env.example`, `.editorconfig`, ADRs 008–011.
 - **Arquivos modificados:** `docs/api/openapi.json` (health), `docs/adr/0001-decisoes.md`, `docs/requirements/07-rastreabilidade.md`, `README.md`, `BACKLOG.md`, `CHANGELOG.md`, `.gitignore`.
