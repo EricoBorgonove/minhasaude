@@ -112,6 +112,7 @@ class ProviderSerializer(serializers.Serializer):
 class ProvidersSerializer(serializers.Serializer):
     providers = ProviderSerializer(many=True)
     registration_open = serializers.BooleanField()
+    privacy_version = serializers.CharField()
 
 
 class PendingOAuthSerializer(serializers.Serializer):

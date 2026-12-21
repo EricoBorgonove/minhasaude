@@ -48053,9 +48053,13 @@
           },
           "registration_open": {
             "type": "boolean"
+          },
+          "privacy_version": {
+            "type": "string"
           }
         },
         "required": [
+          "privacy_version",
           "providers",
           "registration_open"
         ]

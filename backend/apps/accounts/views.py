@@ -71,7 +71,13 @@ class ProvidersView(PublicView):
     def get(self, request):
         providers = [{"id": "password", "available": True}]
         providers += [{"id": p.id, "available": p.is_available()} for p in PROVIDERS.values()]
-        return Response({"providers": providers, "registration_open": settings.REGISTRATION_OPEN})
+        return Response(
+            {
+                "providers": providers,
+                "registration_open": settings.REGISTRATION_OPEN,
+                "privacy_version": settings.PRIVACY_POLICY_VERSION,
+            }
+        )
 
 
 class RegisterView(PublicView):

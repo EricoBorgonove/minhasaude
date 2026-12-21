@@ -93,6 +93,7 @@ def test_providers_lists_availability(browser, settings):
             {"id": "apple", "available": False},
         ],
         "registration_open": True,
+        "privacy_version": settings.PRIVACY_POLICY_VERSION,
     }
 
 
