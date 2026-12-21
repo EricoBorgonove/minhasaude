@@ -80,4 +80,17 @@ describe("apiFetch", () => {
     await expect(apiFetch(path)).rejects.toThrow();
     expect(fetchMock).not.toHaveBeenCalled();
   });
+
+  it("obtém o cookie CSRF antes da primeira mutação quando ainda não existe", async () => {
+    const fetchMock = vi.fn(async (url: string) => {
+      if (url === "/api/v1/auth/providers") document.cookie = "csrftoken=token-novo";
+      return json({});
+    });
+    vi.stubGlobal("fetch", fetchMock);
+    await apiFetch("/auth/login", { method: "POST", json: {} });
+    const [first, second] = fetchMock.mock.calls as unknown as [string, RequestInit][];
+    expect(first[0]).toBe("/api/v1/auth/providers");
+    expect(second[0]).toBe("/api/v1/auth/login");
+    expect(new Headers(second[1].headers).get("X-CSRFToken")).toBe("token-novo");
+  });
 });

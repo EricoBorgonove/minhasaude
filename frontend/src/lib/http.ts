@@ -27,6 +27,17 @@ export function readCookie(name: string, source: string = typeof document === "u
   return match ? decodeURIComponent(match.slice(name.length + 1)) : undefined;
 }
 
+/**
+ * Garante o cookie csrftoken antes de uma mutação: GET /auth/providers é público e o define.
+ * Necessário no primeiro POST (login/cadastro) de uma aba que ainda não chamou a API.
+ */
+async function ensureCsrfCookie(): Promise<string | undefined> {
+  const existing = readCookie("csrftoken");
+  if (existing) return existing;
+  await fetch(`${API_BASE}/auth/providers`, { credentials: "same-origin", cache: "no-store" }).catch(() => undefined);
+  return readCookie("csrftoken");
+}
+
 export async function apiFetch<T>(path: string, init: ApiInit = {}): Promise<T> {
   if (!path.startsWith("/") || path.startsWith("//")) {
     throw new Error("apiFetch aceita apenas caminhos relativos da API (ex.: /health/live).");
@@ -37,7 +48,7 @@ export async function apiFetch<T>(path: string, init: ApiInit = {}): Promise<T> 
   headers.set("Accept", "application/json");
   if (json !== undefined) headers.set("Content-Type", "application/json");
   if (UNSAFE_METHODS.has(method)) {
-    const csrf = readCookie("csrftoken");
+    const csrf = await ensureCsrfCookie();
     if (csrf) headers.set("X-CSRFToken", csrf);
   }
 
