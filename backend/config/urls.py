@@ -2,7 +2,7 @@ from django.conf import settings
 from django.urls import include, path
 
 urlpatterns = [
-    path("api/v1/", include("apps.core.urls")),
+    path("api/v1/", include("config.urls_api")),
 ]
 
 if getattr(settings, "ENABLE_API_DOCS", False):
