@@ -83,9 +83,19 @@ services:
       - ./frontend/playwright-report:/app/playwright-report
       - ./frontend/test-results:/app/test-results
 
+  # Execução única: aplica migrations antes de backend/worker (dev e E2E). Produção: perfil manual.
+  migrate:
+    <<: *backend
+    command: ["python", "manage.py", "migrate", "--noinput"]
+    depends_on:
+      postgres: { condition: service_healthy }
+    networks: [data]
+    restart: "no"
+
   backend:
     <<: *backend
     depends_on:
+      migrate: { condition: service_completed_successfully }
       postgres: { condition: service_healthy }
       redis: { condition: service_healthy }
     # egress: saída para provedores OIDC (token/JWKS). Sem portas publicadas.
@@ -101,6 +111,7 @@ services:
     <<: *backend
     command: ["celery", "-A", "config", "worker", "--loglevel=INFO", "--concurrency=2"]
     depends_on:
+      migrate: { condition: service_completed_successfully }
       postgres: { condition: service_healthy }
       redis: { condition: service_healthy }
     # egress: saída SMTP para o Mailu (e-mails transacionais).

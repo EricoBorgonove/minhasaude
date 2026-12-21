@@ -69,6 +69,17 @@ services:
     deploy:
       resources: { limits: { cpus: "1.00", memory: 512M } }
 
+  # Nunca automático em produção: rodar após backup pré-migration (docs/deployment/02-cicd.md):
+  #   docker compose -f compose.prod.yaml --env-file ... --profile migrate run --rm migrate
+  migrate:
+    <<: *app
+    profiles: ["migrate"]
+    command: ["python", "manage.py", "migrate", "--noinput"]
+    depends_on:
+      postgres: { condition: service_healthy }
+    networks: [data]
+    restart: "no"
+
   backend:
     <<: *app
     depends_on:
