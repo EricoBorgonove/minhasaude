@@ -17,10 +17,11 @@ describe("Página inicial pública", () => {
     expect(screen.getByText(/192/)).toBeInTheDocument();
   });
 
-  it("não oferece cadastro enquanto o lançamento público não for aprovado", () => {
+  it("leva ao cadastro, ao login e ao aviso de privacidade (cadastro aberto, ADR-012)", () => {
     render(<HomePage />);
-    expect(screen.getByText(/cadastro ainda não está disponível/i)).toBeInTheDocument();
-    expect(screen.queryByRole("link", { name: /cadastr/i })).not.toBeInTheDocument();
+    expect(screen.getByRole("link", { name: "Criar conta" })).toHaveAttribute("href", "/register");
+    expect(screen.getAllByRole("link", { name: "Entrar" })[0]).toHaveAttribute("href", "/login");
+    expect(screen.getByRole("link", { name: "Aviso de privacidade" })).toHaveAttribute("href", "/privacidade");
   });
 
   it("não exibe valores de saúde fictícios", () => {
