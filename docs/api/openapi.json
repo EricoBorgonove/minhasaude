@@ -812,27 +812,16 @@
             "sessionCookie": []
           }
         ],
-        "parameters": [],
         "responses": {
           "200": {
-            "description": "Sucesso",
             "content": {
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/HealthProfile"
                 }
               }
-            }
-          },
-          "400": {
-            "description": "Erro padronizado",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
+            },
+            "description": ""
           },
           "401": {
             "description": "Erro padronizado",
@@ -845,56 +834,6 @@
             }
           },
           "403": {
-            "description": "Erro padronizado",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
-          },
-          "404": {
-            "description": "Erro padronizado",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
-          },
-          "409": {
-            "description": "Erro padronizado",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
-          },
-          "413": {
-            "description": "Erro padronizado",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
-          },
-          "429": {
-            "description": "Erro padronizado",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
-          },
-          "500": {
             "description": "Erro padronizado",
             "content": {
               "application/json": {
@@ -919,32 +858,43 @@
         ],
         "parameters": [
           {
-            "name": "X-CSRFToken",
             "in": "header",
+            "name": "If-Match",
             "schema": {
               "type": "string"
             },
-            "description": "Obrigatório para sessão navegador."
+            "description": "Versão atual, ex.: \"3\".",
+            "required": true
           },
           {
-            "name": "If-Match",
+            "name": "X-CSRFToken",
             "in": "header",
+            "required": true,
             "schema": {
               "type": "string"
             },
-            "description": "Versão atual quando recurso versionado"
+            "description": "Token do cookie csrftoken (obtido em GET /auth/providers ou /auth/me)."
           }
         ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PatchedHealthProfile"
+              }
+            }
+          }
+        },
         "responses": {
           "200": {
-            "description": "Sucesso",
             "content": {
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/HealthProfile"
                 }
               }
-            }
+            },
+            "description": ""
           },
           "400": {
             "description": "Erro padronizado",
@@ -976,16 +926,6 @@
               }
             }
           },
-          "404": {
-            "description": "Erro padronizado",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
-          },
           "409": {
             "description": "Erro padronizado",
             "content": {
@@ -993,46 +933,6 @@
                 "schema": {
                   "$ref": "#/components/schemas/Error"
                 }
-              }
-            }
-          },
-          "413": {
-            "description": "Erro padronizado",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
-          },
-          "429": {
-            "description": "Erro padronizado",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
-          },
-          "500": {
-            "description": "Erro padronizado",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
-          }
-        },
-        "requestBody": {
-          "required": true,
-          "content": {
-            "application/json": {
-              "schema": {
-                "$ref": "#/components/schemas/HealthProfileInput"
               }
             }
           }
@@ -1053,46 +953,44 @@
         ],
         "parameters": [
           {
-            "name": "from",
             "in": "query",
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "to",
-            "in": "query",
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
             "name": "cursor",
-            "in": "query",
             "schema": {
               "type": "string"
             }
           },
           {
-            "name": "limit",
             "in": "query",
+            "name": "from",
             "schema": {
-              "type": "integer",
-              "maximum": 100,
-              "minimum": 1
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "limit",
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "in": "query",
+            "name": "to",
+            "schema": {
+              "type": "string"
             }
           }
         ],
         "responses": {
           "200": {
-            "description": "Sucesso",
             "content": {
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/HeightRecordPage"
                 }
               }
-            }
+            },
+            "description": ""
           },
           "400": {
             "description": "Erro padronizado",
@@ -1115,56 +1013,6 @@
             }
           },
           "403": {
-            "description": "Erro padronizado",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
-          },
-          "404": {
-            "description": "Erro padronizado",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
-          },
-          "409": {
-            "description": "Erro padronizado",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
-          },
-          "413": {
-            "description": "Erro padronizado",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
-          },
-          "429": {
-            "description": "Erro padronizado",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
-          },
-          "500": {
             "description": "Erro padronizado",
             "content": {
               "application/json": {
@@ -1189,32 +1037,43 @@
         ],
         "parameters": [
           {
-            "name": "X-CSRFToken",
             "in": "header",
+            "name": "Idempotency-Key",
             "schema": {
               "type": "string"
             },
-            "description": "Obrigatório para sessão navegador."
+            "description": "UUID opcional."
           },
           {
-            "name": "Idempotency-Key",
+            "name": "X-CSRFToken",
             "in": "header",
+            "required": true,
             "schema": {
-              "type": "string",
-              "format": "uuid"
-            }
+              "type": "string"
+            },
+            "description": "Token do cookie csrftoken (obtido em GET /auth/providers ou /auth/me)."
           }
         ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/HeightRecord"
+              }
+            }
+          },
+          "required": true
+        },
         "responses": {
           "201": {
-            "description": "Sucesso",
             "content": {
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/HeightRecord"
                 }
               }
-            }
+            },
+            "description": ""
           },
           "400": {
             "description": "Erro padronizado",
@@ -1246,16 +1105,6 @@
               }
             }
           },
-          "404": {
-            "description": "Erro padronizado",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
-          },
           "409": {
             "description": "Erro padronizado",
             "content": {
@@ -1263,57 +1112,6 @@
                 "schema": {
                   "$ref": "#/components/schemas/Error"
                 }
-              }
-            }
-          },
-          "413": {
-            "description": "Erro padronizado",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
-          },
-          "429": {
-            "description": "Erro padronizado",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
-          },
-          "500": {
-            "description": "Erro padronizado",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
-          }
-        },
-        "requestBody": {
-          "required": true,
-          "content": {
-            "application/json": {
-              "schema": {
-                "allOf": [
-                  {
-                    "$ref": "#/components/schemas/HeightRecordInput"
-                  },
-                  {
-                    "type": "object",
-                    "required": [
-                      "measured_at",
-                      "height_cm"
-                    ]
-                  }
-                ]
               }
             }
           }
@@ -1334,35 +1132,25 @@
         ],
         "parameters": [
           {
-            "name": "id",
             "in": "path",
-            "required": true,
+            "name": "id",
             "schema": {
               "type": "string",
-              "format": "uuid"
-            }
+              "pattern": "^[^/]+$"
+            },
+            "required": true
           }
         ],
         "responses": {
           "200": {
-            "description": "Sucesso",
             "content": {
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/HeightRecord"
                 }
               }
-            }
-          },
-          "400": {
-            "description": "Erro padronizado",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
+            },
+            "description": ""
           },
           "401": {
             "description": "Erro padronizado",
@@ -1385,46 +1173,6 @@
             }
           },
           "404": {
-            "description": "Erro padronizado",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
-          },
-          "409": {
-            "description": "Erro padronizado",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
-          },
-          "413": {
-            "description": "Erro padronizado",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
-          },
-          "429": {
-            "description": "Erro padronizado",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
-          },
-          "500": {
             "description": "Erro padronizado",
             "content": {
               "application/json": {
@@ -1449,41 +1197,52 @@
         ],
         "parameters": [
           {
-            "name": "id",
+            "in": "header",
+            "name": "If-Match",
+            "schema": {
+              "type": "string"
+            },
+            "description": "Versão atual, ex.: \"3\".",
+            "required": true
+          },
+          {
             "in": "path",
-            "required": true,
+            "name": "id",
             "schema": {
               "type": "string",
-              "format": "uuid"
-            }
+              "pattern": "^[^/]+$"
+            },
+            "required": true
           },
           {
             "name": "X-CSRFToken",
             "in": "header",
+            "required": true,
             "schema": {
               "type": "string"
             },
-            "description": "Obrigatório para sessão navegador."
-          },
-          {
-            "name": "If-Match",
-            "in": "header",
-            "schema": {
-              "type": "string"
-            },
-            "description": "Versão atual quando recurso versionado"
+            "description": "Token do cookie csrftoken (obtido em GET /auth/providers ou /auth/me)."
           }
         ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PatchedHeightRecord"
+              }
+            }
+          }
+        },
         "responses": {
           "200": {
-            "description": "Sucesso",
             "content": {
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/HeightRecord"
                 }
               }
-            }
+            },
+            "description": ""
           },
           "400": {
             "description": "Erro padronizado",
@@ -1532,46 +1291,6 @@
                 "schema": {
                   "$ref": "#/components/schemas/Error"
                 }
-              }
-            }
-          },
-          "413": {
-            "description": "Erro padronizado",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
-          },
-          "429": {
-            "description": "Erro padronizado",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
-          },
-          "500": {
-            "description": "Erro padronizado",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
-          }
-        },
-        "requestBody": {
-          "required": true,
-          "content": {
-            "application/json": {
-              "schema": {
-                "$ref": "#/components/schemas/HeightRecordInput"
               }
             }
           }
@@ -1590,34 +1309,36 @@
         ],
         "parameters": [
           {
-            "name": "id",
+            "in": "header",
+            "name": "If-Match",
+            "schema": {
+              "type": "string"
+            },
+            "description": "Versão atual, ex.: \"3\".",
+            "required": true
+          },
+          {
             "in": "path",
-            "required": true,
+            "name": "id",
             "schema": {
               "type": "string",
-              "format": "uuid"
-            }
+              "pattern": "^[^/]+$"
+            },
+            "required": true
           },
           {
             "name": "X-CSRFToken",
             "in": "header",
+            "required": true,
             "schema": {
               "type": "string"
             },
-            "description": "Obrigatório para sessão navegador."
-          },
-          {
-            "name": "If-Match",
-            "in": "header",
-            "schema": {
-              "type": "string"
-            },
-            "description": "Versão atual quando recurso versionado"
+            "description": "Token do cookie csrftoken (obtido em GET /auth/providers ou /auth/me)."
           }
         ],
         "responses": {
           "204": {
-            "description": "Sucesso"
+            "description": "No response body"
           },
           "400": {
             "description": "Erro padronizado",
@@ -1660,36 +1381,6 @@
             }
           },
           "409": {
-            "description": "Erro padronizado",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
-          },
-          "413": {
-            "description": "Erro padronizado",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
-          },
-          "429": {
-            "description": "Erro padronizado",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
-          },
-          "500": {
             "description": "Erro padronizado",
             "content": {
               "application/json": {
@@ -1716,46 +1407,30 @@
         ],
         "parameters": [
           {
-            "name": "from",
             "in": "query",
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "to",
-            "in": "query",
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
             "name": "cursor",
-            "in": "query",
             "schema": {
               "type": "string"
             }
           },
           {
-            "name": "limit",
             "in": "query",
+            "name": "limit",
             "schema": {
-              "type": "integer",
-              "maximum": 100,
-              "minimum": 1
+              "type": "integer"
             }
           }
         ],
         "responses": {
           "200": {
-            "description": "Sucesso",
             "content": {
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/HealthConditionPage"
                 }
               }
-            }
+            },
+            "description": ""
           },
           "400": {
             "description": "Erro padronizado",
@@ -1778,56 +1453,6 @@
             }
           },
           "403": {
-            "description": "Erro padronizado",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
-          },
-          "404": {
-            "description": "Erro padronizado",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
-          },
-          "409": {
-            "description": "Erro padronizado",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
-          },
-          "413": {
-            "description": "Erro padronizado",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
-          },
-          "429": {
-            "description": "Erro padronizado",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
-          },
-          "500": {
             "description": "Erro padronizado",
             "content": {
               "application/json": {
@@ -1852,32 +1477,43 @@
         ],
         "parameters": [
           {
-            "name": "X-CSRFToken",
             "in": "header",
+            "name": "Idempotency-Key",
             "schema": {
               "type": "string"
             },
-            "description": "Obrigatório para sessão navegador."
+            "description": "UUID opcional."
           },
           {
-            "name": "Idempotency-Key",
+            "name": "X-CSRFToken",
             "in": "header",
+            "required": true,
             "schema": {
-              "type": "string",
-              "format": "uuid"
-            }
+              "type": "string"
+            },
+            "description": "Token do cookie csrftoken (obtido em GET /auth/providers ou /auth/me)."
           }
         ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/HealthCondition"
+              }
+            }
+          },
+          "required": true
+        },
         "responses": {
           "201": {
-            "description": "Sucesso",
             "content": {
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/HealthCondition"
                 }
               }
-            }
+            },
+            "description": ""
           },
           "400": {
             "description": "Erro padronizado",
@@ -1909,16 +1545,6 @@
               }
             }
           },
-          "404": {
-            "description": "Erro padronizado",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
-          },
           "409": {
             "description": "Erro padronizado",
             "content": {
@@ -1926,46 +1552,6 @@
                 "schema": {
                   "$ref": "#/components/schemas/Error"
                 }
-              }
-            }
-          },
-          "413": {
-            "description": "Erro padronizado",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
-          },
-          "429": {
-            "description": "Erro padronizado",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
-          },
-          "500": {
-            "description": "Erro padronizado",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
-          }
-        },
-        "requestBody": {
-          "required": true,
-          "content": {
-            "application/json": {
-              "schema": {
-                "$ref": "#/components/schemas/HealthConditionInput"
               }
             }
           }
@@ -1986,35 +1572,25 @@
         ],
         "parameters": [
           {
-            "name": "id",
             "in": "path",
-            "required": true,
+            "name": "id",
             "schema": {
               "type": "string",
-              "format": "uuid"
-            }
+              "pattern": "^[^/]+$"
+            },
+            "required": true
           }
         ],
         "responses": {
           "200": {
-            "description": "Sucesso",
             "content": {
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/HealthCondition"
                 }
               }
-            }
-          },
-          "400": {
-            "description": "Erro padronizado",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
+            },
+            "description": ""
           },
           "401": {
             "description": "Erro padronizado",
@@ -2037,46 +1613,6 @@
             }
           },
           "404": {
-            "description": "Erro padronizado",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
-          },
-          "409": {
-            "description": "Erro padronizado",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
-          },
-          "413": {
-            "description": "Erro padronizado",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
-          },
-          "429": {
-            "description": "Erro padronizado",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
-          },
-          "500": {
             "description": "Erro padronizado",
             "content": {
               "application/json": {
@@ -2101,41 +1637,52 @@
         ],
         "parameters": [
           {
-            "name": "id",
+            "in": "header",
+            "name": "If-Match",
+            "schema": {
+              "type": "string"
+            },
+            "description": "Versão atual, ex.: \"3\".",
+            "required": true
+          },
+          {
             "in": "path",
-            "required": true,
+            "name": "id",
             "schema": {
               "type": "string",
-              "format": "uuid"
-            }
+              "pattern": "^[^/]+$"
+            },
+            "required": true
           },
           {
             "name": "X-CSRFToken",
             "in": "header",
+            "required": true,
             "schema": {
               "type": "string"
             },
-            "description": "Obrigatório para sessão navegador."
-          },
-          {
-            "name": "If-Match",
-            "in": "header",
-            "schema": {
-              "type": "string"
-            },
-            "description": "Versão atual quando recurso versionado"
+            "description": "Token do cookie csrftoken (obtido em GET /auth/providers ou /auth/me)."
           }
         ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PatchedHealthCondition"
+              }
+            }
+          }
+        },
         "responses": {
           "200": {
-            "description": "Sucesso",
             "content": {
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/HealthCondition"
                 }
               }
-            }
+            },
+            "description": ""
           },
           "400": {
             "description": "Erro padronizado",
@@ -2184,46 +1731,6 @@
                 "schema": {
                   "$ref": "#/components/schemas/Error"
                 }
-              }
-            }
-          },
-          "413": {
-            "description": "Erro padronizado",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
-          },
-          "429": {
-            "description": "Erro padronizado",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
-          },
-          "500": {
-            "description": "Erro padronizado",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
-          }
-        },
-        "requestBody": {
-          "required": true,
-          "content": {
-            "application/json": {
-              "schema": {
-                "$ref": "#/components/schemas/HealthConditionInput"
               }
             }
           }
@@ -2242,34 +1749,36 @@
         ],
         "parameters": [
           {
-            "name": "id",
+            "in": "header",
+            "name": "If-Match",
+            "schema": {
+              "type": "string"
+            },
+            "description": "Versão atual, ex.: \"3\".",
+            "required": true
+          },
+          {
             "in": "path",
-            "required": true,
+            "name": "id",
             "schema": {
               "type": "string",
-              "format": "uuid"
-            }
+              "pattern": "^[^/]+$"
+            },
+            "required": true
           },
           {
             "name": "X-CSRFToken",
             "in": "header",
+            "required": true,
             "schema": {
               "type": "string"
             },
-            "description": "Obrigatório para sessão navegador."
-          },
-          {
-            "name": "If-Match",
-            "in": "header",
-            "schema": {
-              "type": "string"
-            },
-            "description": "Versão atual quando recurso versionado"
+            "description": "Token do cookie csrftoken (obtido em GET /auth/providers ou /auth/me)."
           }
         ],
         "responses": {
           "204": {
-            "description": "Sucesso"
+            "description": "No response body"
           },
           "400": {
             "description": "Erro padronizado",
@@ -2312,36 +1821,6 @@
             }
           },
           "409": {
-            "description": "Erro padronizado",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
-          },
-          "413": {
-            "description": "Erro padronizado",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
-          },
-          "429": {
-            "description": "Erro padronizado",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
-          },
-          "500": {
             "description": "Erro padronizado",
             "content": {
               "application/json": {
@@ -2368,46 +1847,30 @@
         ],
         "parameters": [
           {
-            "name": "from",
             "in": "query",
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "to",
-            "in": "query",
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
             "name": "cursor",
-            "in": "query",
             "schema": {
               "type": "string"
             }
           },
           {
-            "name": "limit",
             "in": "query",
+            "name": "limit",
             "schema": {
-              "type": "integer",
-              "maximum": 100,
-              "minimum": 1
+              "type": "integer"
             }
           }
         ],
         "responses": {
           "200": {
-            "description": "Sucesso",
             "content": {
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/AllergyPage"
                 }
               }
-            }
+            },
+            "description": ""
           },
           "400": {
             "description": "Erro padronizado",
@@ -2430,56 +1893,6 @@
             }
           },
           "403": {
-            "description": "Erro padronizado",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
-          },
-          "404": {
-            "description": "Erro padronizado",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
-          },
-          "409": {
-            "description": "Erro padronizado",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
-          },
-          "413": {
-            "description": "Erro padronizado",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
-          },
-          "429": {
-            "description": "Erro padronizado",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
-          },
-          "500": {
             "description": "Erro padronizado",
             "content": {
               "application/json": {
@@ -2504,32 +1917,43 @@
         ],
         "parameters": [
           {
-            "name": "X-CSRFToken",
             "in": "header",
+            "name": "Idempotency-Key",
             "schema": {
               "type": "string"
             },
-            "description": "Obrigatório para sessão navegador."
+            "description": "UUID opcional."
           },
           {
-            "name": "Idempotency-Key",
+            "name": "X-CSRFToken",
             "in": "header",
+            "required": true,
             "schema": {
-              "type": "string",
-              "format": "uuid"
-            }
+              "type": "string"
+            },
+            "description": "Token do cookie csrftoken (obtido em GET /auth/providers ou /auth/me)."
           }
         ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Allergy"
+              }
+            }
+          },
+          "required": true
+        },
         "responses": {
           "201": {
-            "description": "Sucesso",
             "content": {
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/Allergy"
                 }
               }
-            }
+            },
+            "description": ""
           },
           "400": {
             "description": "Erro padronizado",
@@ -2561,16 +1985,6 @@
               }
             }
           },
-          "404": {
-            "description": "Erro padronizado",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
-          },
           "409": {
             "description": "Erro padronizado",
             "content": {
@@ -2578,46 +1992,6 @@
                 "schema": {
                   "$ref": "#/components/schemas/Error"
                 }
-              }
-            }
-          },
-          "413": {
-            "description": "Erro padronizado",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
-          },
-          "429": {
-            "description": "Erro padronizado",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
-          },
-          "500": {
-            "description": "Erro padronizado",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
-          }
-        },
-        "requestBody": {
-          "required": true,
-          "content": {
-            "application/json": {
-              "schema": {
-                "$ref": "#/components/schemas/AllergyInput"
               }
             }
           }
@@ -2638,35 +2012,25 @@
         ],
         "parameters": [
           {
-            "name": "id",
             "in": "path",
-            "required": true,
+            "name": "id",
             "schema": {
               "type": "string",
-              "format": "uuid"
-            }
+              "pattern": "^[^/]+$"
+            },
+            "required": true
           }
         ],
         "responses": {
           "200": {
-            "description": "Sucesso",
             "content": {
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/Allergy"
                 }
               }
-            }
-          },
-          "400": {
-            "description": "Erro padronizado",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
+            },
+            "description": ""
           },
           "401": {
             "description": "Erro padronizado",
@@ -2689,46 +2053,6 @@
             }
           },
           "404": {
-            "description": "Erro padronizado",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
-          },
-          "409": {
-            "description": "Erro padronizado",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
-          },
-          "413": {
-            "description": "Erro padronizado",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
-          },
-          "429": {
-            "description": "Erro padronizado",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
-          },
-          "500": {
             "description": "Erro padronizado",
             "content": {
               "application/json": {
@@ -2753,41 +2077,52 @@
         ],
         "parameters": [
           {
-            "name": "id",
+            "in": "header",
+            "name": "If-Match",
+            "schema": {
+              "type": "string"
+            },
+            "description": "Versão atual, ex.: \"3\".",
+            "required": true
+          },
+          {
             "in": "path",
-            "required": true,
+            "name": "id",
             "schema": {
               "type": "string",
-              "format": "uuid"
-            }
+              "pattern": "^[^/]+$"
+            },
+            "required": true
           },
           {
             "name": "X-CSRFToken",
             "in": "header",
+            "required": true,
             "schema": {
               "type": "string"
             },
-            "description": "Obrigatório para sessão navegador."
-          },
-          {
-            "name": "If-Match",
-            "in": "header",
-            "schema": {
-              "type": "string"
-            },
-            "description": "Versão atual quando recurso versionado"
+            "description": "Token do cookie csrftoken (obtido em GET /auth/providers ou /auth/me)."
           }
         ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PatchedAllergy"
+              }
+            }
+          }
+        },
         "responses": {
           "200": {
-            "description": "Sucesso",
             "content": {
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/Allergy"
                 }
               }
-            }
+            },
+            "description": ""
           },
           "400": {
             "description": "Erro padronizado",
@@ -2836,46 +2171,6 @@
                 "schema": {
                   "$ref": "#/components/schemas/Error"
                 }
-              }
-            }
-          },
-          "413": {
-            "description": "Erro padronizado",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
-          },
-          "429": {
-            "description": "Erro padronizado",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
-          },
-          "500": {
-            "description": "Erro padronizado",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
-          }
-        },
-        "requestBody": {
-          "required": true,
-          "content": {
-            "application/json": {
-              "schema": {
-                "$ref": "#/components/schemas/AllergyInput"
               }
             }
           }
@@ -2894,34 +2189,36 @@
         ],
         "parameters": [
           {
-            "name": "id",
+            "in": "header",
+            "name": "If-Match",
+            "schema": {
+              "type": "string"
+            },
+            "description": "Versão atual, ex.: \"3\".",
+            "required": true
+          },
+          {
             "in": "path",
-            "required": true,
+            "name": "id",
             "schema": {
               "type": "string",
-              "format": "uuid"
-            }
+              "pattern": "^[^/]+$"
+            },
+            "required": true
           },
           {
             "name": "X-CSRFToken",
             "in": "header",
+            "required": true,
             "schema": {
               "type": "string"
             },
-            "description": "Obrigatório para sessão navegador."
-          },
-          {
-            "name": "If-Match",
-            "in": "header",
-            "schema": {
-              "type": "string"
-            },
-            "description": "Versão atual quando recurso versionado"
+            "description": "Token do cookie csrftoken (obtido em GET /auth/providers ou /auth/me)."
           }
         ],
         "responses": {
           "204": {
-            "description": "Sucesso"
+            "description": "No response body"
           },
           "400": {
             "description": "Erro padronizado",
@@ -2964,36 +2261,6 @@
             }
           },
           "409": {
-            "description": "Erro padronizado",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
-          },
-          "413": {
-            "description": "Erro padronizado",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
-          },
-          "429": {
-            "description": "Erro padronizado",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
-          },
-          "500": {
             "description": "Erro padronizado",
             "content": {
               "application/json": {
@@ -3020,46 +2287,30 @@
         ],
         "parameters": [
           {
-            "name": "from",
             "in": "query",
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "to",
-            "in": "query",
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
             "name": "cursor",
-            "in": "query",
             "schema": {
               "type": "string"
             }
           },
           {
-            "name": "limit",
             "in": "query",
+            "name": "limit",
             "schema": {
-              "type": "integer",
-              "maximum": 100,
-              "minimum": 1
+              "type": "integer"
             }
           }
         ],
         "responses": {
           "200": {
-            "description": "Sucesso",
             "content": {
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/ClinicalHistoryPage"
                 }
               }
-            }
+            },
+            "description": ""
           },
           "400": {
             "description": "Erro padronizado",
@@ -3082,56 +2333,6 @@
             }
           },
           "403": {
-            "description": "Erro padronizado",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
-          },
-          "404": {
-            "description": "Erro padronizado",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
-          },
-          "409": {
-            "description": "Erro padronizado",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
-          },
-          "413": {
-            "description": "Erro padronizado",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
-          },
-          "429": {
-            "description": "Erro padronizado",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
-          },
-          "500": {
             "description": "Erro padronizado",
             "content": {
               "application/json": {
@@ -3156,32 +2357,43 @@
         ],
         "parameters": [
           {
-            "name": "X-CSRFToken",
             "in": "header",
+            "name": "Idempotency-Key",
             "schema": {
               "type": "string"
             },
-            "description": "Obrigatório para sessão navegador."
+            "description": "UUID opcional."
           },
           {
-            "name": "Idempotency-Key",
+            "name": "X-CSRFToken",
             "in": "header",
+            "required": true,
             "schema": {
-              "type": "string",
-              "format": "uuid"
-            }
+              "type": "string"
+            },
+            "description": "Token do cookie csrftoken (obtido em GET /auth/providers ou /auth/me)."
           }
         ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ClinicalHistory"
+              }
+            }
+          },
+          "required": true
+        },
         "responses": {
           "201": {
-            "description": "Sucesso",
             "content": {
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/ClinicalHistory"
                 }
               }
-            }
+            },
+            "description": ""
           },
           "400": {
             "description": "Erro padronizado",
@@ -3213,16 +2425,6 @@
               }
             }
           },
-          "404": {
-            "description": "Erro padronizado",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
-          },
           "409": {
             "description": "Erro padronizado",
             "content": {
@@ -3230,46 +2432,6 @@
                 "schema": {
                   "$ref": "#/components/schemas/Error"
                 }
-              }
-            }
-          },
-          "413": {
-            "description": "Erro padronizado",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
-          },
-          "429": {
-            "description": "Erro padronizado",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
-          },
-          "500": {
-            "description": "Erro padronizado",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
-          }
-        },
-        "requestBody": {
-          "required": true,
-          "content": {
-            "application/json": {
-              "schema": {
-                "$ref": "#/components/schemas/ClinicalHistoryInput"
               }
             }
           }
@@ -3290,35 +2452,25 @@
         ],
         "parameters": [
           {
-            "name": "id",
             "in": "path",
-            "required": true,
+            "name": "id",
             "schema": {
               "type": "string",
-              "format": "uuid"
-            }
+              "pattern": "^[^/]+$"
+            },
+            "required": true
           }
         ],
         "responses": {
           "200": {
-            "description": "Sucesso",
             "content": {
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/ClinicalHistory"
                 }
               }
-            }
-          },
-          "400": {
-            "description": "Erro padronizado",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
+            },
+            "description": ""
           },
           "401": {
             "description": "Erro padronizado",
@@ -3341,46 +2493,6 @@
             }
           },
           "404": {
-            "description": "Erro padronizado",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
-          },
-          "409": {
-            "description": "Erro padronizado",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
-          },
-          "413": {
-            "description": "Erro padronizado",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
-          },
-          "429": {
-            "description": "Erro padronizado",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
-          },
-          "500": {
             "description": "Erro padronizado",
             "content": {
               "application/json": {
@@ -3405,41 +2517,52 @@
         ],
         "parameters": [
           {
-            "name": "id",
+            "in": "header",
+            "name": "If-Match",
+            "schema": {
+              "type": "string"
+            },
+            "description": "Versão atual, ex.: \"3\".",
+            "required": true
+          },
+          {
             "in": "path",
-            "required": true,
+            "name": "id",
             "schema": {
               "type": "string",
-              "format": "uuid"
-            }
+              "pattern": "^[^/]+$"
+            },
+            "required": true
           },
           {
             "name": "X-CSRFToken",
             "in": "header",
+            "required": true,
             "schema": {
               "type": "string"
             },
-            "description": "Obrigatório para sessão navegador."
-          },
-          {
-            "name": "If-Match",
-            "in": "header",
-            "schema": {
-              "type": "string"
-            },
-            "description": "Versão atual quando recurso versionado"
+            "description": "Token do cookie csrftoken (obtido em GET /auth/providers ou /auth/me)."
           }
         ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PatchedClinicalHistory"
+              }
+            }
+          }
+        },
         "responses": {
           "200": {
-            "description": "Sucesso",
             "content": {
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/ClinicalHistory"
                 }
               }
-            }
+            },
+            "description": ""
           },
           "400": {
             "description": "Erro padronizado",
@@ -3488,46 +2611,6 @@
                 "schema": {
                   "$ref": "#/components/schemas/Error"
                 }
-              }
-            }
-          },
-          "413": {
-            "description": "Erro padronizado",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
-          },
-          "429": {
-            "description": "Erro padronizado",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
-          },
-          "500": {
-            "description": "Erro padronizado",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
-          }
-        },
-        "requestBody": {
-          "required": true,
-          "content": {
-            "application/json": {
-              "schema": {
-                "$ref": "#/components/schemas/ClinicalHistoryInput"
               }
             }
           }
@@ -3546,34 +2629,36 @@
         ],
         "parameters": [
           {
-            "name": "id",
+            "in": "header",
+            "name": "If-Match",
+            "schema": {
+              "type": "string"
+            },
+            "description": "Versão atual, ex.: \"3\".",
+            "required": true
+          },
+          {
             "in": "path",
-            "required": true,
+            "name": "id",
             "schema": {
               "type": "string",
-              "format": "uuid"
-            }
+              "pattern": "^[^/]+$"
+            },
+            "required": true
           },
           {
             "name": "X-CSRFToken",
             "in": "header",
+            "required": true,
             "schema": {
               "type": "string"
             },
-            "description": "Obrigatório para sessão navegador."
-          },
-          {
-            "name": "If-Match",
-            "in": "header",
-            "schema": {
-              "type": "string"
-            },
-            "description": "Versão atual quando recurso versionado"
+            "description": "Token do cookie csrftoken (obtido em GET /auth/providers ou /auth/me)."
           }
         ],
         "responses": {
           "204": {
-            "description": "Sucesso"
+            "description": "No response body"
           },
           "400": {
             "description": "Erro padronizado",
@@ -3616,36 +2701,6 @@
             }
           },
           "409": {
-            "description": "Erro padronizado",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
-          },
-          "413": {
-            "description": "Erro padronizado",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
-          },
-          "429": {
-            "description": "Erro padronizado",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
-          },
-          "500": {
             "description": "Erro padronizado",
             "content": {
               "application/json": {
@@ -3672,46 +2727,30 @@
         ],
         "parameters": [
           {
-            "name": "from",
             "in": "query",
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "to",
-            "in": "query",
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
             "name": "cursor",
-            "in": "query",
             "schema": {
               "type": "string"
             }
           },
           {
-            "name": "limit",
             "in": "query",
+            "name": "limit",
             "schema": {
-              "type": "integer",
-              "maximum": 100,
-              "minimum": 1
+              "type": "integer"
             }
           }
         ],
         "responses": {
           "200": {
-            "description": "Sucesso",
             "content": {
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/EmergencyContactPage"
                 }
               }
-            }
+            },
+            "description": ""
           },
           "400": {
             "description": "Erro padronizado",
@@ -3734,56 +2773,6 @@
             }
           },
           "403": {
-            "description": "Erro padronizado",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
-          },
-          "404": {
-            "description": "Erro padronizado",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
-          },
-          "409": {
-            "description": "Erro padronizado",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
-          },
-          "413": {
-            "description": "Erro padronizado",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
-          },
-          "429": {
-            "description": "Erro padronizado",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
-          },
-          "500": {
             "description": "Erro padronizado",
             "content": {
               "application/json": {
@@ -3808,32 +2797,43 @@
         ],
         "parameters": [
           {
-            "name": "X-CSRFToken",
             "in": "header",
+            "name": "Idempotency-Key",
             "schema": {
               "type": "string"
             },
-            "description": "Obrigatório para sessão navegador."
+            "description": "UUID opcional."
           },
           {
-            "name": "Idempotency-Key",
+            "name": "X-CSRFToken",
             "in": "header",
+            "required": true,
             "schema": {
-              "type": "string",
-              "format": "uuid"
-            }
+              "type": "string"
+            },
+            "description": "Token do cookie csrftoken (obtido em GET /auth/providers ou /auth/me)."
           }
         ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/EmergencyContact"
+              }
+            }
+          },
+          "required": true
+        },
         "responses": {
           "201": {
-            "description": "Sucesso",
             "content": {
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/EmergencyContact"
                 }
               }
-            }
+            },
+            "description": ""
           },
           "400": {
             "description": "Erro padronizado",
@@ -3865,16 +2865,6 @@
               }
             }
           },
-          "404": {
-            "description": "Erro padronizado",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
-          },
           "409": {
             "description": "Erro padronizado",
             "content": {
@@ -3882,46 +2872,6 @@
                 "schema": {
                   "$ref": "#/components/schemas/Error"
                 }
-              }
-            }
-          },
-          "413": {
-            "description": "Erro padronizado",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
-          },
-          "429": {
-            "description": "Erro padronizado",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
-          },
-          "500": {
-            "description": "Erro padronizado",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
-          }
-        },
-        "requestBody": {
-          "required": true,
-          "content": {
-            "application/json": {
-              "schema": {
-                "$ref": "#/components/schemas/EmergencyContactInput"
               }
             }
           }
@@ -3942,35 +2892,25 @@
         ],
         "parameters": [
           {
-            "name": "id",
             "in": "path",
-            "required": true,
+            "name": "id",
             "schema": {
               "type": "string",
-              "format": "uuid"
-            }
+              "pattern": "^[^/]+$"
+            },
+            "required": true
           }
         ],
         "responses": {
           "200": {
-            "description": "Sucesso",
             "content": {
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/EmergencyContact"
                 }
               }
-            }
-          },
-          "400": {
-            "description": "Erro padronizado",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
+            },
+            "description": ""
           },
           "401": {
             "description": "Erro padronizado",
@@ -3993,46 +2933,6 @@
             }
           },
           "404": {
-            "description": "Erro padronizado",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
-          },
-          "409": {
-            "description": "Erro padronizado",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
-          },
-          "413": {
-            "description": "Erro padronizado",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
-          },
-          "429": {
-            "description": "Erro padronizado",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
-          },
-          "500": {
             "description": "Erro padronizado",
             "content": {
               "application/json": {
@@ -4057,41 +2957,52 @@
         ],
         "parameters": [
           {
-            "name": "id",
+            "in": "header",
+            "name": "If-Match",
+            "schema": {
+              "type": "string"
+            },
+            "description": "Versão atual, ex.: \"3\".",
+            "required": true
+          },
+          {
             "in": "path",
-            "required": true,
+            "name": "id",
             "schema": {
               "type": "string",
-              "format": "uuid"
-            }
+              "pattern": "^[^/]+$"
+            },
+            "required": true
           },
           {
             "name": "X-CSRFToken",
             "in": "header",
+            "required": true,
             "schema": {
               "type": "string"
             },
-            "description": "Obrigatório para sessão navegador."
-          },
-          {
-            "name": "If-Match",
-            "in": "header",
-            "schema": {
-              "type": "string"
-            },
-            "description": "Versão atual quando recurso versionado"
+            "description": "Token do cookie csrftoken (obtido em GET /auth/providers ou /auth/me)."
           }
         ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PatchedEmergencyContact"
+              }
+            }
+          }
+        },
         "responses": {
           "200": {
-            "description": "Sucesso",
             "content": {
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/EmergencyContact"
                 }
               }
-            }
+            },
+            "description": ""
           },
           "400": {
             "description": "Erro padronizado",
@@ -4140,46 +3051,6 @@
                 "schema": {
                   "$ref": "#/components/schemas/Error"
                 }
-              }
-            }
-          },
-          "413": {
-            "description": "Erro padronizado",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
-          },
-          "429": {
-            "description": "Erro padronizado",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
-          },
-          "500": {
-            "description": "Erro padronizado",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
-          }
-        },
-        "requestBody": {
-          "required": true,
-          "content": {
-            "application/json": {
-              "schema": {
-                "$ref": "#/components/schemas/EmergencyContactInput"
               }
             }
           }
@@ -4198,34 +3069,36 @@
         ],
         "parameters": [
           {
-            "name": "id",
+            "in": "header",
+            "name": "If-Match",
+            "schema": {
+              "type": "string"
+            },
+            "description": "Versão atual, ex.: \"3\".",
+            "required": true
+          },
+          {
             "in": "path",
-            "required": true,
+            "name": "id",
             "schema": {
               "type": "string",
-              "format": "uuid"
-            }
+              "pattern": "^[^/]+$"
+            },
+            "required": true
           },
           {
             "name": "X-CSRFToken",
             "in": "header",
+            "required": true,
             "schema": {
               "type": "string"
             },
-            "description": "Obrigatório para sessão navegador."
-          },
-          {
-            "name": "If-Match",
-            "in": "header",
-            "schema": {
-              "type": "string"
-            },
-            "description": "Versão atual quando recurso versionado"
+            "description": "Token do cookie csrftoken (obtido em GET /auth/providers ou /auth/me)."
           }
         ],
         "responses": {
           "204": {
-            "description": "Sucesso"
+            "description": "No response body"
           },
           "400": {
             "description": "Erro padronizado",
@@ -4268,36 +3141,6 @@
             }
           },
           "409": {
-            "description": "Erro padronizado",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
-          },
-          "413": {
-            "description": "Erro padronizado",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
-          },
-          "429": {
-            "description": "Erro padronizado",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
-          },
-          "500": {
             "description": "Erro padronizado",
             "content": {
               "application/json": {
@@ -40091,104 +38934,76 @@
       },
       "HealthProfile": {
         "type": "object",
+        "description": "Perfil de saúde do titular. Nascimento vem da conta; tipo sanguíneo nunca é deduzido.",
         "properties": {
           "id": {
             "type": "string",
-            "format": "uuid"
+            "format": "uuid",
+            "readOnly": true
+          },
+          "display_name": {
+            "type": "string",
+            "maxLength": 255
+          },
+          "birth_date": {
+            "type": "string",
+            "format": "date",
+            "readOnly": true
+          },
+          "blood_type": {
+            "nullable": true,
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/BloodTypeEnum"
+              },
+              {
+                "$ref": "#/components/schemas/NullEnum"
+              }
+            ]
+          },
+          "notes": {
+            "type": "string",
+            "nullable": true,
+            "maxLength": 10000
+          },
+          "current_height_cm": {
+            "type": "string",
+            "nullable": true,
+            "description": "Altura vigente hoje (última medida); string decimal com 1 casa, ou null.",
+            "readOnly": true
+          },
+          "version": {
+            "type": "integer",
+            "readOnly": true
           },
           "created_at": {
             "type": "string",
-            "format": "date-time"
+            "format": "date-time",
+            "readOnly": true
           },
           "updated_at": {
             "type": "string",
-            "format": "date-time"
-          },
-          "version": {
-            "type": "integer"
-          },
-          "owner_id": {
-            "type": "string",
-            "format": "uuid"
-          },
-          "display_name": {
-            "type": "string"
-          },
-          "blood_type": {
-            "type": "string",
-            "nullable": true
-          },
-          "notes": {
-            "type": "string",
-            "nullable": true
+            "format": "date-time",
+            "readOnly": true
           }
         },
         "required": [
-          "id",
+          "birth_date",
           "created_at",
+          "current_height_cm",
+          "id",
           "updated_at",
-          "version",
-          "owner_id",
-          "display_name"
+          "version"
         ]
-      },
-      "HealthProfileInput": {
-        "type": "object",
-        "additionalProperties": false,
-        "properties": {
-          "display_name": {
-            "type": "string"
-          },
-          "blood_type": {
-            "type": "string",
-            "nullable": true
-          },
-          "notes": {
-            "type": "string",
-            "nullable": true
-          }
-        }
-      },
-      "HealthProfilePage": {
-        "type": "object",
-        "required": [
-          "results",
-          "next"
-        ],
-        "properties": {
-          "results": {
-            "type": "array",
-            "items": {
-              "$ref": "#/components/schemas/HealthProfile"
-            }
-          },
-          "next": {
-            "type": "string",
-            "nullable": true
-          }
-        }
       },
       "HeightRecord": {
         "type": "object",
+        "description": "Medida de altura (cm, 1 casa decimal) válida na data da medição.",
         "properties": {
           "id": {
             "type": "string",
-            "format": "uuid"
-          },
-          "created_at": {
-            "type": "string",
-            "format": "date-time"
-          },
-          "updated_at": {
-            "type": "string",
-            "format": "date-time"
-          },
-          "version": {
-            "type": "integer"
-          },
-          "owner_id": {
-            "type": "string",
-            "format": "uuid"
+            "format": "uuid",
+            "readOnly": true
           },
           "measured_at": {
             "type": "string",
@@ -40196,76 +39011,45 @@
           },
           "height_cm": {
             "type": "string",
-            "pattern": "^-?\\d+(\\.\\d{1,6})?$"
+            "format": "decimal",
+            "pattern": "^-?\\d{0,3}(?:\\.\\d{0,1})?$"
+          },
+          "version": {
+            "type": "integer",
+            "readOnly": true
+          },
+          "created_at": {
+            "type": "string",
+            "format": "date-time",
+            "readOnly": true
+          },
+          "updated_at": {
+            "type": "string",
+            "format": "date-time",
+            "readOnly": true
           }
         },
         "required": [
-          "id",
           "created_at",
-          "updated_at",
-          "version",
-          "owner_id",
+          "height_cm",
+          "id",
           "measured_at",
-          "height_cm"
+          "updated_at",
+          "version"
         ]
-      },
-      "HeightRecordInput": {
-        "type": "object",
-        "additionalProperties": false,
-        "properties": {
-          "measured_at": {
-            "type": "string",
-            "format": "date-time"
-          },
-          "height_cm": {
-            "type": "string",
-            "pattern": "^-?\\d+(\\.\\d{1,6})?$"
-          }
-        }
-      },
-      "HeightRecordPage": {
-        "type": "object",
-        "required": [
-          "results",
-          "next"
-        ],
-        "properties": {
-          "results": {
-            "type": "array",
-            "items": {
-              "$ref": "#/components/schemas/HeightRecord"
-            }
-          },
-          "next": {
-            "type": "string",
-            "nullable": true
-          }
-        }
       },
       "HealthCondition": {
         "type": "object",
+        "description": "Condição de saúde informada pelo titular.",
         "properties": {
           "id": {
             "type": "string",
-            "format": "uuid"
-          },
-          "created_at": {
-            "type": "string",
-            "format": "date-time"
-          },
-          "updated_at": {
-            "type": "string",
-            "format": "date-time"
-          },
-          "version": {
-            "type": "integer"
-          },
-          "owner_id": {
-            "type": "string",
-            "format": "uuid"
+            "format": "uuid",
+            "readOnly": true
           },
           "name": {
-            "type": "string"
+            "type": "string",
+            "maxLength": 255
           },
           "onset_date": {
             "type": "string",
@@ -40273,295 +39057,181 @@
             "nullable": true
           },
           "status": {
-            "type": "string"
+            "$ref": "#/components/schemas/HealthConditionStatusEnum"
           },
           "notes": {
             "type": "string",
-            "nullable": true
+            "nullable": true,
+            "maxLength": 10000
+          },
+          "version": {
+            "type": "integer",
+            "readOnly": true
+          },
+          "created_at": {
+            "type": "string",
+            "format": "date-time",
+            "readOnly": true
+          },
+          "updated_at": {
+            "type": "string",
+            "format": "date-time",
+            "readOnly": true
           }
         },
         "required": [
-          "id",
           "created_at",
-          "updated_at",
-          "version",
-          "owner_id",
+          "id",
           "name",
-          "status"
+          "updated_at",
+          "version"
         ]
-      },
-      "HealthConditionInput": {
-        "type": "object",
-        "additionalProperties": false,
-        "properties": {
-          "name": {
-            "type": "string"
-          },
-          "onset_date": {
-            "type": "string",
-            "format": "date",
-            "nullable": true
-          },
-          "notes": {
-            "type": "string",
-            "nullable": true
-          }
-        }
-      },
-      "HealthConditionPage": {
-        "type": "object",
-        "required": [
-          "results",
-          "next"
-        ],
-        "properties": {
-          "results": {
-            "type": "array",
-            "items": {
-              "$ref": "#/components/schemas/HealthCondition"
-            }
-          },
-          "next": {
-            "type": "string",
-            "nullable": true
-          }
-        }
       },
       "Allergy": {
         "type": "object",
+        "description": "Alergia informada pelo titular; o registro não garante segurança.",
         "properties": {
           "id": {
             "type": "string",
-            "format": "uuid"
+            "format": "uuid",
+            "readOnly": true
+          },
+          "name": {
+            "type": "string",
+            "maxLength": 255
+          },
+          "reaction": {
+            "type": "string",
+            "nullable": true,
+            "maxLength": 10000
+          },
+          "severity": {
+            "nullable": true,
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/SeverityEnum"
+              },
+              {
+                "$ref": "#/components/schemas/BlankEnum"
+              },
+              {
+                "$ref": "#/components/schemas/NullEnum"
+              }
+            ]
+          },
+          "version": {
+            "type": "integer",
+            "readOnly": true
           },
           "created_at": {
             "type": "string",
-            "format": "date-time"
+            "format": "date-time",
+            "readOnly": true
           },
           "updated_at": {
             "type": "string",
-            "format": "date-time"
-          },
-          "version": {
-            "type": "integer"
-          },
-          "owner_id": {
-            "type": "string",
-            "format": "uuid"
-          },
-          "name": {
-            "type": "string"
-          },
-          "reaction": {
-            "type": "string",
-            "nullable": true
-          },
-          "severity": {
-            "type": "string",
-            "nullable": true
+            "format": "date-time",
+            "readOnly": true
           }
         },
         "required": [
-          "id",
           "created_at",
+          "id",
+          "name",
           "updated_at",
-          "version",
-          "owner_id",
-          "name"
+          "version"
         ]
-      },
-      "AllergyInput": {
-        "type": "object",
-        "additionalProperties": false,
-        "properties": {
-          "name": {
-            "type": "string"
-          },
-          "reaction": {
-            "type": "string",
-            "nullable": true
-          },
-          "severity": {
-            "type": "string",
-            "nullable": true
-          }
-        }
-      },
-      "AllergyPage": {
-        "type": "object",
-        "required": [
-          "results",
-          "next"
-        ],
-        "properties": {
-          "results": {
-            "type": "array",
-            "items": {
-              "$ref": "#/components/schemas/Allergy"
-            }
-          },
-          "next": {
-            "type": "string",
-            "nullable": true
-          }
-        }
       },
       "ClinicalHistory": {
         "type": "object",
+        "description": "Evento do histórico clínico: cirurgia, histórico familiar, internação ou outro.",
         "properties": {
           "id": {
             "type": "string",
-            "format": "uuid"
+            "format": "uuid",
+            "readOnly": true
+          },
+          "kind": {
+            "$ref": "#/components/schemas/KindEnum"
+          },
+          "description": {
+            "type": "string",
+            "maxLength": 10000
+          },
+          "event_date": {
+            "type": "string",
+            "format": "date",
+            "nullable": true
+          },
+          "version": {
+            "type": "integer",
+            "readOnly": true
           },
           "created_at": {
             "type": "string",
-            "format": "date-time"
+            "format": "date-time",
+            "readOnly": true
           },
           "updated_at": {
             "type": "string",
-            "format": "date-time"
-          },
-          "version": {
-            "type": "integer"
-          },
-          "owner_id": {
-            "type": "string",
-            "format": "uuid"
-          },
-          "kind": {
-            "type": "string"
-          },
-          "description": {
-            "type": "string"
-          },
-          "event_date": {
-            "type": "string",
-            "format": "date",
-            "nullable": true
+            "format": "date-time",
+            "readOnly": true
           }
         },
         "required": [
-          "id",
           "created_at",
-          "updated_at",
-          "version",
-          "owner_id",
+          "description",
+          "id",
           "kind",
-          "description"
+          "updated_at",
+          "version"
         ]
-      },
-      "ClinicalHistoryInput": {
-        "type": "object",
-        "additionalProperties": false,
-        "properties": {
-          "kind": {
-            "type": "string"
-          },
-          "description": {
-            "type": "string"
-          },
-          "event_date": {
-            "type": "string",
-            "format": "date",
-            "nullable": true
-          }
-        }
-      },
-      "ClinicalHistoryPage": {
-        "type": "object",
-        "required": [
-          "results",
-          "next"
-        ],
-        "properties": {
-          "results": {
-            "type": "array",
-            "items": {
-              "$ref": "#/components/schemas/ClinicalHistory"
-            }
-          },
-          "next": {
-            "type": "string",
-            "nullable": true
-          }
-        }
       },
       "EmergencyContact": {
         "type": "object",
+        "description": "Contato de emergência (dado de terceiro; no máximo 10 por titular).",
         "properties": {
           "id": {
             "type": "string",
-            "format": "uuid"
+            "format": "uuid",
+            "readOnly": true
+          },
+          "name": {
+            "type": "string",
+            "maxLength": 255
+          },
+          "relationship": {
+            "type": "string",
+            "maxLength": 100
+          },
+          "phone": {
+            "type": "string",
+            "maxLength": 32
+          },
+          "version": {
+            "type": "integer",
+            "readOnly": true
           },
           "created_at": {
             "type": "string",
-            "format": "date-time"
+            "format": "date-time",
+            "readOnly": true
           },
           "updated_at": {
             "type": "string",
-            "format": "date-time"
-          },
-          "version": {
-            "type": "integer"
-          },
-          "owner_id": {
-            "type": "string",
-            "format": "uuid"
-          },
-          "name": {
-            "type": "string"
-          },
-          "relationship": {
-            "type": "string"
-          },
-          "phone": {
-            "type": "string"
+            "format": "date-time",
+            "readOnly": true
           }
         },
         "required": [
-          "id",
           "created_at",
-          "updated_at",
-          "version",
-          "owner_id",
+          "id",
           "name",
+          "phone",
           "relationship",
-          "phone"
+          "updated_at",
+          "version"
         ]
-      },
-      "EmergencyContactInput": {
-        "type": "object",
-        "additionalProperties": false,
-        "properties": {
-          "name": {
-            "type": "string"
-          },
-          "relationship": {
-            "type": "string"
-          },
-          "phone": {
-            "type": "string"
-          }
-        }
-      },
-      "EmergencyContactPage": {
-        "type": "object",
-        "required": [
-          "results",
-          "next"
-        ],
-        "properties": {
-          "results": {
-            "type": "array",
-            "items": {
-              "$ref": "#/components/schemas/EmergencyContact"
-            }
-          },
-          "next": {
-            "type": "string",
-            "nullable": true
-          }
-        }
       },
       "DashboardLayout": {
         "type": "object",
@@ -48293,6 +46963,412 @@
         "required": [
           "email",
           "password"
+        ]
+      },
+      "PatchedHealthProfile": {
+        "type": "object",
+        "description": "Perfil de saúde do titular. Nascimento vem da conta; tipo sanguíneo nunca é deduzido.",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid",
+            "readOnly": true
+          },
+          "display_name": {
+            "type": "string",
+            "maxLength": 255
+          },
+          "birth_date": {
+            "type": "string",
+            "format": "date",
+            "readOnly": true
+          },
+          "blood_type": {
+            "nullable": true,
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/BloodTypeEnum"
+              },
+              {
+                "$ref": "#/components/schemas/NullEnum"
+              }
+            ]
+          },
+          "notes": {
+            "type": "string",
+            "nullable": true,
+            "maxLength": 10000
+          },
+          "current_height_cm": {
+            "type": "string",
+            "nullable": true,
+            "description": "Altura vigente hoje (última medida); string decimal com 1 casa, ou null.",
+            "readOnly": true
+          },
+          "version": {
+            "type": "integer",
+            "readOnly": true
+          },
+          "created_at": {
+            "type": "string",
+            "format": "date-time",
+            "readOnly": true
+          },
+          "updated_at": {
+            "type": "string",
+            "format": "date-time",
+            "readOnly": true
+          }
+        }
+      },
+      "PatchedClinicalHistory": {
+        "type": "object",
+        "description": "Evento do histórico clínico: cirurgia, histórico familiar, internação ou outro.",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid",
+            "readOnly": true
+          },
+          "kind": {
+            "$ref": "#/components/schemas/KindEnum"
+          },
+          "description": {
+            "type": "string",
+            "maxLength": 10000
+          },
+          "event_date": {
+            "type": "string",
+            "format": "date",
+            "nullable": true
+          },
+          "version": {
+            "type": "integer",
+            "readOnly": true
+          },
+          "created_at": {
+            "type": "string",
+            "format": "date-time",
+            "readOnly": true
+          },
+          "updated_at": {
+            "type": "string",
+            "format": "date-time",
+            "readOnly": true
+          }
+        }
+      },
+      "BloodTypeEnum": {
+        "enum": [
+          "A+",
+          "A-",
+          "B+",
+          "B-",
+          "AB+",
+          "AB-",
+          "O+",
+          "O-"
+        ],
+        "type": "string",
+        "description": "* `A+` - A+\n* `A-` - A-\n* `B+` - B+\n* `B-` - B-\n* `AB+` - AB+\n* `AB-` - AB-\n* `O+` - O+\n* `O-` - O-"
+      },
+      "PatchedHealthCondition": {
+        "type": "object",
+        "description": "Condição de saúde informada pelo titular.",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid",
+            "readOnly": true
+          },
+          "name": {
+            "type": "string",
+            "maxLength": 255
+          },
+          "onset_date": {
+            "type": "string",
+            "format": "date",
+            "nullable": true
+          },
+          "status": {
+            "$ref": "#/components/schemas/HealthConditionStatusEnum"
+          },
+          "notes": {
+            "type": "string",
+            "nullable": true,
+            "maxLength": 10000
+          },
+          "version": {
+            "type": "integer",
+            "readOnly": true
+          },
+          "created_at": {
+            "type": "string",
+            "format": "date-time",
+            "readOnly": true
+          },
+          "updated_at": {
+            "type": "string",
+            "format": "date-time",
+            "readOnly": true
+          }
+        }
+      },
+      "PatchedEmergencyContact": {
+        "type": "object",
+        "description": "Contato de emergência (dado de terceiro; no máximo 10 por titular).",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid",
+            "readOnly": true
+          },
+          "name": {
+            "type": "string",
+            "maxLength": 255
+          },
+          "relationship": {
+            "type": "string",
+            "maxLength": 100
+          },
+          "phone": {
+            "type": "string",
+            "maxLength": 32
+          },
+          "version": {
+            "type": "integer",
+            "readOnly": true
+          },
+          "created_at": {
+            "type": "string",
+            "format": "date-time",
+            "readOnly": true
+          },
+          "updated_at": {
+            "type": "string",
+            "format": "date-time",
+            "readOnly": true
+          }
+        }
+      },
+      "PatchedAllergy": {
+        "type": "object",
+        "description": "Alergia informada pelo titular; o registro não garante segurança.",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid",
+            "readOnly": true
+          },
+          "name": {
+            "type": "string",
+            "maxLength": 255
+          },
+          "reaction": {
+            "type": "string",
+            "nullable": true,
+            "maxLength": 10000
+          },
+          "severity": {
+            "nullable": true,
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/SeverityEnum"
+              },
+              {
+                "$ref": "#/components/schemas/BlankEnum"
+              },
+              {
+                "$ref": "#/components/schemas/NullEnum"
+              }
+            ]
+          },
+          "version": {
+            "type": "integer",
+            "readOnly": true
+          },
+          "created_at": {
+            "type": "string",
+            "format": "date-time",
+            "readOnly": true
+          },
+          "updated_at": {
+            "type": "string",
+            "format": "date-time",
+            "readOnly": true
+          }
+        }
+      },
+      "BlankEnum": {
+        "enum": [
+          ""
+        ]
+      },
+      "HealthConditionStatusEnum": {
+        "enum": [
+          "active",
+          "controlled",
+          "resolved"
+        ],
+        "type": "string",
+        "description": "* `active` - Ativa\n* `controlled` - Controlada\n* `resolved` - Resolvida"
+      },
+      "NullEnum": {
+        "enum": [
+          null
+        ]
+      },
+      "KindEnum": {
+        "enum": [
+          "surgery",
+          "family_history",
+          "hospitalization",
+          "other"
+        ],
+        "type": "string",
+        "description": "* `surgery` - Cirurgia\n* `family_history` - Histórico familiar\n* `hospitalization` - Internação\n* `other` - Outro"
+      },
+      "SeverityEnum": {
+        "enum": [
+          "mild",
+          "moderate",
+          "severe"
+        ],
+        "type": "string",
+        "description": "* `mild` - Leve\n* `moderate` - Moderada\n* `severe` - Grave"
+      },
+      "PatchedHeightRecord": {
+        "type": "object",
+        "description": "Medida de altura (cm, 1 casa decimal) válida na data da medição.",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid",
+            "readOnly": true
+          },
+          "measured_at": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "height_cm": {
+            "type": "string",
+            "format": "decimal",
+            "pattern": "^-?\\d{0,3}(?:\\.\\d{0,1})?$"
+          },
+          "version": {
+            "type": "integer",
+            "readOnly": true
+          },
+          "created_at": {
+            "type": "string",
+            "format": "date-time",
+            "readOnly": true
+          },
+          "updated_at": {
+            "type": "string",
+            "format": "date-time",
+            "readOnly": true
+          }
+        }
+      },
+      "HealthConditionPage": {
+        "type": "object",
+        "description": "Página por cursor: `next` é o cursor opaco da próxima página ou null.",
+        "properties": {
+          "results": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/HealthCondition"
+            }
+          },
+          "next": {
+            "type": "string",
+            "nullable": true
+          }
+        },
+        "required": [
+          "next",
+          "results"
+        ]
+      },
+      "HeightRecordPage": {
+        "type": "object",
+        "description": "Página por cursor: `next` é o cursor opaco da próxima página ou null.",
+        "properties": {
+          "results": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/HeightRecord"
+            }
+          },
+          "next": {
+            "type": "string",
+            "nullable": true
+          }
+        },
+        "required": [
+          "next",
+          "results"
+        ]
+      },
+      "AllergyPage": {
+        "type": "object",
+        "description": "Página por cursor: `next` é o cursor opaco da próxima página ou null.",
+        "properties": {
+          "results": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Allergy"
+            }
+          },
+          "next": {
+            "type": "string",
+            "nullable": true
+          }
+        },
+        "required": [
+          "next",
+          "results"
+        ]
+      },
+      "EmergencyContactPage": {
+        "type": "object",
+        "description": "Página por cursor: `next` é o cursor opaco da próxima página ou null.",
+        "properties": {
+          "results": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/EmergencyContact"
+            }
+          },
+          "next": {
+            "type": "string",
+            "nullable": true
+          }
+        },
+        "required": [
+          "next",
+          "results"
+        ]
+      },
+      "ClinicalHistoryPage": {
+        "type": "object",
+        "description": "Página por cursor: `next` é o cursor opaco da próxima página ou null.",
+        "properties": {
+          "results": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ClinicalHistory"
+            }
+          },
+          "next": {
+            "type": "string",
+            "nullable": true
+          }
+        },
+        "required": [
+          "next",
+          "results"
         ]
       }
     }
