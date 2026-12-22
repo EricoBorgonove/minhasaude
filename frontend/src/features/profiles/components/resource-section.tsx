@@ -287,7 +287,8 @@ export function ResourceSection<T extends { id: string; version: number }>({ con
               onSubmit={async (values) => {
                 await api.create(config.toPayload(values));
                 setStatus(t("common.created"));
-                await refresh();
+                // Sem aguardar: o formulário limpa já, antes de o titular começar o próximo registro.
+                void refresh();
               }}
             />
           </div>

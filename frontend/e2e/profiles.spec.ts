@@ -12,9 +12,13 @@ async function addRecord(page: Page, region: string, addLabel: string, fill: () 
   if (!(await details.evaluate((el) => (el as HTMLDetailsElement).open))) {
     await box.getByText(addLabel, { exact: true }).click();
   }
+  // Cada registro listado tem um botão "Excluir: …"; a mensagem de sucesso pode ser de um envio anterior.
+  const items = box.getByRole("button", { name: /^Excluir:/ });
+  const before = await items.count();
   await fill();
   await box.getByRole("button", { name: "Adicionar", exact: true }).click();
-  await expect(box.getByText("Registro adicionado.")).toBeVisible(SERVER);
+  await expect(items).toHaveCount(before + 1, SERVER);
+  await expect(box.getByText("Registro adicionado.")).toBeVisible();
 }
 
 async function expectAccessible(page: Page, label: string) {
