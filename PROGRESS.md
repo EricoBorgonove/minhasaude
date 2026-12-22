@@ -7,7 +7,7 @@ Baseline 19/12/2026: planejamento aprovado pelo responsável em 19/12/2026 (T00)
 | T00 | COMPLETED | Pacote de especificações aprovado em 19/12/2026 (commit c38608c) |
 | T01 | COMPLETED | Aceita pelo responsável em 21/12/2026; CI run 50542028752 (commit 94050e3) |
 | T02 | COMPLETED | Aceita pelo responsável em 21/12/2026; CI run 50951021115 (commit f8a8d1f) |
-| T03 | PENDING | — |
+| T03 | IN_PROGRESS | Autorizada em 21/12/2026 (D1–D8) |
 | T04 | PENDING | — |
 | T09 | PENDING | — |
 | T05 | PENDING | — |

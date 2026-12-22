@@ -523,3 +523,7 @@ Ficha PDF (T26), peso e IMC (T05), cartão de emergência e compartilhamento (T2
 #### Riscos
 - A barra mínima (D7) será substituída na T04, com retrabalho pequeno e intencional.
 - A idempotência (D5) acrescenta uma tabela ao `core`. Ela guarda a resposta original por 24 h, com o mesmo isolamento por dono.
+
+### Decisão do responsável (21/12/2026)
+
+"Autorizado, pode iniciar a T03 com D1 a D8." Decisões D1 a D8 aprovadas como recomendadas.
