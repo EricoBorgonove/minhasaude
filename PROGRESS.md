@@ -7,7 +7,7 @@ Baseline 19/12/2026: planejamento aprovado pelo responsável em 19/12/2026 (T00)
 | T00 | COMPLETED | Pacote de especificações aprovado em 19/12/2026 (commit c38608c) |
 | T01 | COMPLETED | Aceita pelo responsável em 21/12/2026; CI run 50542028752 (commit 94050e3) |
 | T02 | COMPLETED | Aceita pelo responsável em 21/12/2026; CI run 50951021115 (commit f8a8d1f) |
-| T03 | IN_PROGRESS | Autorizada em 21/12/2026 (D1–D8) |
+| T03 | IN_REVIEW | Conclusão técnica 21/12/2026; CI run 50956989130 (commit 2873396); aguardando aceite |
 | T04 | PENDING | — |
 | T09 | PENDING | — |
 | T05 | PENDING | — |
@@ -97,3 +97,47 @@ Data, tarefa, arquivos, comandos e resultados reais, migrations, segurança, com
 - **Decisões arquiteturais:** ADR-012.
 - **Commits:** e157f4c, 7bdfb55, 1bccb33, 50fa9d5, af148dc, 0893da1, 0c20f25, f7b21ef, 0885828, 56cf74d, 5da8be7, ef8f55f, 0e7b6d0, 1536df6, 2dd8912, f8a8d1f.
 - **Próxima tarefa (após aceite):** T03 — Perfil e histórico de saúde.
+
+### T03 — Perfil e histórico de saúde
+- **Início:** 21/12/2026 · **Conclusão técnica:** 21/12/2026 · **Status:** IN_REVIEW (aguardando aceite)
+- **Decisões do responsável (21/12/2026, "Autorizado, pode iniciar a T03 com D1 a D8"):**
+  - D1: sem peso; altura histórica.
+  - D2: tipos de histórico clínico.
+  - D3: enums de condição e alergia, com aviso.
+  - D4: `If-Match` obrigatório.
+  - D5: `Idempotency-Key` genérico com 24 h.
+  - D6: sem `owner_id` na API.
+  - D7: barra mínima e destino `/profile`.
+  - D8: até 10 contatos, telefone validado e aviso de consentimento.
+  - Todas registradas no ADR-013.
+- **Arquivos criados:**
+  - Backend: `apps/profiles/` (models, migration `0001_initial`, selectors, services, serializers, views, urls, testes); `apps/core/{concurrency,idempotency,pagination,resources,tasks,testing}.py`; migration `core.0001_initial`; `backend/conftest.py` (fixtures `owner`/`intruder`).
+  - Frontend: `src/features/profiles/` (api, schemas, resources, componentes, testes); `src/components/app/{app-shell,require-verified}.tsx`; `src/features/accounts/logout.ts` e `components/unverified-notice.tsx`; rotas `(app)/profile`, `(app)/profile/history`, `(app)/profile/emergency-contacts`; `e2e/profiles.spec.ts`; `e2e/support/accounts.ts`.
+  - Infra/docs: `.gitleaksignore` e `docs/adr/0013-perfil-concorrencia-e-idempotencia.md`.
+- **Arquivos modificados:**
+  - Backend: `core/{models,serializers}.py`; settings `base` (app, beat de purga, `THROTTLE_RATE_LOGIN`); `config/urls_api.py`; `accounts/oauth.py` (destino `/profile`).
+  - Frontend: `form-field.tsx` (select/textarea), mensagens pt-BR, telas de conta (destino `/profile`); `/settings/sessions` movida para o grupo `(app)`.
+  - Infra: `compose.e2e.yaml`; `pyproject.toml` (per-file-ignores).
+  - Docs: `docs/api/openapi.json`, dicionário, rastreabilidade, README.
+- **Migrations:** `core.0001_initial` (idempotency_record) e `profiles.0001_initial` (health_profile, height_record, health_condition, allergy, clinical_history, emergency_contact), com checks de tipo sanguíneo e faixa de altura. São novas e não alteram migrations aplicadas. `makemigrations --check`: "No changes detected".
+- **Endpoints:** `GET|PATCH /profile`. CRUD (`GET` lista e `POST`; `GET|PATCH|DELETE /{id}`) de `/heights`, `/conditions`, `/allergies`, `/clinical-history` e `/emergency-contacts`.
+- **Testes, com resultados reais:**
+  - Fase vermelha: "76 failed, 136 passed, 2 errors" (modelos e rotas inexistentes).
+  - `make test-backend`: 238 passed; cobertura total 95%; contrato OpenAPI conferido.
+  - `make test-frontend`: 67 passed. `make lint`: Ruff, ESLint e tsc sem erros.
+  - `make test-e2e`, 33 passed (3 viewports): fluxo de perfil com tipo sanguíneo, duas alturas (a atual é a medição mais recente), condição criada e editada, alergia com aviso, cirurgia excluída com confirmação e contato com aviso de consentimento; axe WCAG 2.2 AA claro/escuro nas 3 telas; sem rolagem horizontal e sem erros de página.
+  - `make test-compose-boot`: PASSOU. `make test-security`: pip-audit sem vulnerabilidades, npm audit 0, gitleaks "no leaks found".
+  - CI GitHub Actions: run 50956989130 (commit 2873396), 4/4 jobs com sucesso.
+- **Critérios de aceitação:** AC-03.1 a AC-03.4, mais o isolamento A/B em todas as rotas, atendidos (evidências na matriz de rastreabilidade).
+- **Problemas encontrados e corrigidos:**
+  - As páginas passavam configurações com funções de Server para Client Components. Isso quebrava o build de produção e só apareceu no E2E. Corrigido com componentes cliente por seção.
+  - O formulário de inclusão era limpo só após a atualização da lista e apagava o que o titular já digitava no registro seguinte. Agora é limpo logo após o sucesso.
+  - Gitleaks deu falso positivo num marcador sintético de teste (variável `secret`). A variável foi renomeada e a ocorrência específica entrou no `.gitleaksignore`, sem reescrever o histórico.
+  - No E2E, todos os navegadores saem do mesmo IP. Para não esbarrar no limite de 10 logins/min, `THROTTLE_RATE_LOGIN` foi ajustado só no `compose.e2e.yaml`.
+- **Limitações:**
+  - Os caminhos de corrida de `ensure_profile` e da idempotência (`IntegrityError`) não têm cobertura de teste.
+  - A barra de navegação é provisória (a T04 traz o shell completo).
+  - O peso fica para a T05.
+- **Decisões arquiteturais:** ADR-013.
+- **Commits:** c9787be, e8b9895, 1db5e90, 1157832, 6d31b17, 2d6b145, 74106e5, 87ad913, 1b5c6b2, a10c907, 8204c10, f7e7544, 17cef2b, 0c00ba9, 041959a, 48cb967, 0aa2899, 2873396.
+- **Próxima tarefa (após aceite):** T04 — Design system, navegação e dashboard.

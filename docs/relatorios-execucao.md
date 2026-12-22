@@ -527,3 +527,98 @@ Ficha PDF (T26), peso e IMC (T05), cartão de emergência e compartilhamento (T2
 ### Decisão do responsável (21/12/2026)
 
 "Autorizado, pode iniciar a T03 com D1 a D8." Decisões D1 a D8 aprovadas como recomendadas.
+
+### Relatório de execução (21/12/2026)
+
+#### 1. Tarefa executada
+T03 — Perfil e histórico de saúde, conforme as decisões D1–D8 aprovadas.
+
+#### 2. Objetivo
+Permitir que o titular registre os dados básicos de saúde: perfil, altura histórica, condições, alergias, cirurgias e histórico familiar, e contatos de emergência. Tudo isolado por titular e sem dado inventado. A tarefa também cria a base reutilizável (concorrência, idempotência, paginação) para os recursos de saúde seguintes.
+
+#### 3. Funcionalidades
+- **Perfil 1:1**, criado no primeiro acesso.
+  - Nome de exibição, tipo sanguíneo opcional (8 valores ABO/Rh ou não informado) e observações.
+  - A data de nascimento vem da conta e não pode ser alterada aqui.
+  - A altura atual é derivada da medição mais recente.
+- **Altura histórica** (D1): 50,0–272,0 cm com 1 casa decimal. A medição não pode estar no futuro nem antes do nascimento. A lista aceita filtro `from`/`to` e cursor.
+- **Condições:** situação ativa, controlada ou resolvida.
+- **Alergias:** gravidade leve, moderada, grave ou não informada, com aviso de segurança (SAMU 192).
+- **Histórico clínico:** cirurgia, histórico familiar, internação ou outro. Só o histórico familiar aceita data anterior ao nascimento.
+- **Contatos de emergência:** até 10, telefone com 8–15 dígitos e aviso de consentimento.
+- **Base comum para os recursos:**
+  - `If-Match` obrigatório em alterações e exclusões (D4).
+  - `Idempotency-Key` com repetição por 24 h e purga diária (D5).
+  - Cursor `{results, next}`.
+  - Rejeição de campos não permitidos; `owner_id` nunca exposto (D6).
+- **Frontend:**
+  - Telas `/profile`, `/profile/history` e `/profile/emergency-contacts`, com barra mínima (Perfil, Histórico, Contatos, Sessões, Sair). Após o login, o destino é `/profile` (D7).
+  - Incluir, editar e excluir com confirmação; "Carregar mais"; aviso de conflito de versão com recarga.
+
+#### 4. Arquivos
+- **Criados:**
+  - `backend/apps/profiles/` (completo); `backend/apps/core/{concurrency,idempotency,pagination,resources,tasks,testing}.py`; `backend/conftest.py`.
+  - `frontend/src/features/profiles/`; `frontend/src/components/app/`; `frontend/src/features/accounts/{logout.ts,components/unverified-notice.tsx}`; rotas `frontend/src/app/(app)/…`; `frontend/e2e/{profiles.spec.ts,support/accounts.ts}`.
+  - `.gitleaksignore` e ADR-013.
+- **Modificados:**
+  - `core/{models,serializers}.py`, settings `base`, `urls_api.py`, `accounts/oauth.py`.
+  - `form-field.tsx`, mensagens pt-BR, telas de conta, `e2e/accounts.spec.ts`.
+  - `compose.e2e.yaml`.
+  - `openapi.json`, dicionário, rastreabilidade, README, PROGRESS, BACKLOG, CHANGELOG.
+
+#### 5. Banco
+- **Migrations novas:** `core.0001_initial` (`idempotency_record`) e `profiles.0001_initial` (`health_profile`, `height_record`, `health_condition`, `allergy`, `clinical_history`, `emergency_contact`).
+- **Restrições:** FK do titular com `RESTRICT` nas tabelas de saúde; check de tipo sanguíneo e de faixa de altura; índices por titular.
+- Nenhuma migration aplicada foi alterada. `makemigrations --check`: "No changes detected".
+
+#### 6. Endpoints
+- `GET|PATCH /api/v1/profile`.
+- `GET|POST` mais `GET|PATCH|DELETE /{id}` em `/heights`, `/conditions`, `/allergies`, `/clinical-history` e `/emergency-contacts`.
+- O contrato OpenAPI foi refinado e é conferido por `test_contract.py`.
+
+#### 7. Testes e resultados reais
+- **Fase vermelha:** "76 failed, 136 passed, 2 errors".
+- **Gates locais:**
+  - `make test-backend`: 238 passed, cobertura 95%.
+  - `make test-frontend`: 67 passed. `make lint`: limpo.
+  - `make test-e2e`: 33 passed. Inclui o fluxo completo do perfil em 3 viewports e axe WCAG 2.2 AA claro/escuro nas 3 telas.
+  - `make test-compose-boot`: PASSOU.
+  - `make test-security`: 0 vulnerabilidades; gitleaks "no leaks found".
+- **CI:** run 50956989130 (commit 2873396), 4/4 jobs verdes.
+- **Execuções anteriores do E2E** (falhas reais, corrigidas):
+  - 1ª: 30 passed, 3 failed. As configurações com funções cruzavam a fronteira Server→Client.
+  - 2ª: 32 passed, 1 failed. A limpeza tardia do formulário apagava o próximo registro.
+
+#### 8. Validações de segurança
+- **Titular:** vem sempre da sessão.
+- **Isolamento A/B:** testado no perfil, nos 5 recursos (ler, alterar e excluir dão 404 para outra conta), no seletor de altura e nas chaves de idempotência por titular.
+- **Campos do servidor:** `owner`, `owner_id`, `id`, `version`, `birth_date` e `dependents` são rejeitados.
+- **Acesso:** só conta verificada (401 sem sessão, 403 sem verificação); CSRF obrigatório.
+- **Logs:** conteúdo clínico não vai para logs (teste com `caplog`).
+- **Dados de teste:** somente sintéticos.
+- **Sem diagnóstico ou recomendação:** os textos só orientam procurar atendimento.
+
+#### 9. Critérios de aceitação
+- **AC-03.1 — altura válida na data:** atendido.
+- **AC-03.2 — não inventar tipo sanguíneo:** atendido.
+- **AC-03.3 — opcionais não impedem uso:** atendido.
+- **AC-03.4 — sem dependentes:** atendido.
+- As evidências estão em `docs/requirements/07-rastreabilidade.md`.
+
+#### 10. Problemas e limitações
+- **Corrigidos:**
+  - Fronteira Server/Client no build de produção.
+  - Corrida na limpeza do formulário de inclusão.
+  - Falso positivo do gitleaks (variável renomeada e ignorado pontual, sem reescrever o histórico).
+  - Limite de login no E2E (ajustável só em `compose.e2e.yaml`).
+- **Limitações:**
+  - Sem teste dos caminhos de corrida de `ensure_profile` e de `IntegrityError` da idempotência.
+  - A barra de navegação é provisória (T04).
+  - O peso fica para a T05.
+  - Continuam as pendências da T02: SMTP real, credenciais Google/Apple, revisão jurídica e VPS.
+
+#### 11. Status final
+IN_REVIEW — aguardando aceite.
+
+#### 12. Próxima tarefa
+T04 — Design system, navegação e dashboard. O plano será apresentado após o aceite.

@@ -2,6 +2,12 @@
 
 ## [Não lançado]
 
+### T03 — Perfil e histórico de saúde (21/12/2026)
+- Perfil de saúde 1:1 criado sob demanda, com tipo sanguíneo opcional (nunca deduzido), altura histórica e altura atual derivada. Condições, alergias (com aviso), cirurgias e histórico familiar, e contatos de emergência (até 10). Migrations `core.0001_initial` e `profiles.0001_initial`.
+- Base genérica para recursos do titular: `If-Match` obrigatório (`409 version_conflict`), `Idempotency-Key` com repetição por 24 h e purga diária, paginação por cursor `{results, next}`, rejeição de campos não permitidos e `owner_id` nunca exposto.
+- Telas `/profile`, `/profile/history` e `/profile/emergency-contacts` com barra de navegação mínima. O destino padrão após o login passa a ser `/profile`.
+- Contrato OpenAPI do perfil refinado a partir da implementação; ADR-013.
+
 ### T02 — Contas, autenticação e sessões (21/12/2026)
 - Usuário customizado (UUID, e-mail único normalizado, Argon2id), identidades sociais, sessões revogáveis e aceites de privacidade versionados (`accounts.0001_initial`).
 - Cadastro 18+ com resposta anti-enumeração, verificação de e-mail, login com bloqueio por tentativas, logout, recuperação de senha (revoga todas as sessões), lista e revogação de sessões.

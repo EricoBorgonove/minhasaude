@@ -6,7 +6,7 @@ T00 = pacote de planejamento aprovado em 19/12/2026. Estados: PENDING, IN_PROGRE
 |---:|---|---|---|---|
 | 1 | [T01](tasks/01-foundation.md) | Fundação do repositório | 00 | COMPLETED |
 | 2 | [T02](tasks/02-accounts.md) | Contas, autenticação e sessões | 01 | COMPLETED |
-| 3 | [T03](tasks/03-profiles.md) | Perfil e histórico de saúde | 02 | IN_PROGRESS |
+| 3 | [T03](tasks/03-profiles.md) | Perfil e histórico de saúde | 02 | IN_REVIEW |
 | 4 | [T04](tasks/04-dashboard.md) | Design system, navegação e dashboard | 03 | PENDING |
 | 5 | [T09](tasks/09-documents.md) | Documentos privados | 03 | PENDING |
 | 6 | [T05](tasks/05-body_metrics.md) | Peso e composição corporal | 03,04,09 | PENDING |
