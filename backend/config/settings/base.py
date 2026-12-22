@@ -144,7 +144,8 @@ REST_FRAMEWORK = {
     # Deny-by-default: sessão válida e e-mail verificado; rotas públicas declaram exceção.
     "DEFAULT_PERMISSION_CLASSES": ["apps.core.permissions.IsVerifiedUser"],
     "DEFAULT_THROTTLE_RATES": {
-        "login": "10/min",
+        # Ajustável só para o E2E (mesmo IP para todos os navegadores de teste); padrão 10/min.
+        "login": env("THROTTLE_RATE_LOGIN", default="10/min"),
         "register": "10/hour",
         "password_forgot": "10/hour",
         "password_forgot_email": "3/hour",
