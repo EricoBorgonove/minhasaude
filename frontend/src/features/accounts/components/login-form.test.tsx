@@ -62,7 +62,7 @@ describe("LoginForm", () => {
     renderWithClient(<LoginForm />);
     expect(screen.getByRole("alert")).toHaveTextContent(/conta com este e-mail ainda não confirmada/);
     const google = await screen.findByRole("link", { name: "Continuar com Google" });
-    expect(google).toHaveAttribute("href", "/api/v1/auth/oauth/google/start?next=%2Fsettings%2Fsessions");
+    expect(google).toHaveAttribute("href", "/api/v1/auth/oauth/google/start?next=%2Fprofile");
     expect(screen.queryByRole("link", { name: "Continuar com Apple" })).not.toBeInTheDocument();
   });
 });

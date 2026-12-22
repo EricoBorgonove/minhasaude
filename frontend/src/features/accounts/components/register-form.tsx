@@ -165,7 +165,7 @@ function OAuthRegister({ config }: { config: ProvidersResponse }) {
       }),
     onSuccess: async () => {
       await queryClient.invalidateQueries({ queryKey: accountKeys.me });
-      router.replace("/settings/sessions");
+      router.replace("/profile");
     },
     onError: (error) => applyFieldErrors(error, form.setError, CONSENT_FIELD_MAP),
   });

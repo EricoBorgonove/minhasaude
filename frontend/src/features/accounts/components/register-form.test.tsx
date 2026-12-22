@@ -95,7 +95,7 @@ describe("RegisterForm", () => {
     await userEvent.click(screen.getByLabelText(/Li e aceito o aviso de privacidade/));
     await userEvent.click(screen.getByLabelText(/Autorizo o tratamento dos dados de saúde/));
     await userEvent.click(screen.getByRole("button", { name: "Criar conta" }));
-    await vi.waitFor(() => expect(nav.replace).toHaveBeenCalledWith("/settings/sessions"));
+    await vi.waitFor(() => expect(nav.replace).toHaveBeenCalledWith("/profile"));
     expect(api.bodyOf("POST /auth/register")).toEqual({
       birth_date: "1990-05-17",
       privacy_version: "2026-12-21-preliminar",

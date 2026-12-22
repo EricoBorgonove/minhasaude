@@ -11,6 +11,8 @@ import { formatDateTime, t } from "@/lib/i18n";
 
 import { accountKeys, accountsApi, type SessionPage } from "../api";
 import { errorMessage } from "../errors";
+import { isLeaving, useLogout } from "../logout";
+import { UnverifiedNotice } from "./unverified-notice";
 
 const isUnauthorized = (error: unknown) => error instanceof ApiError && error.status === 401;
 
@@ -24,15 +26,9 @@ export function SessionsPanel() {
     enabled: me.isSuccess,
     retry: false,
   });
-  const logout = useMutation({
-    mutationFn: accountsApi.logout,
-    onSettled: () => {
-      router.replace("/login");
-      queryClient.clear();
-    },
-  });
+  const logout = useLogout();
   // Depois de pedir logout, o 401 esperado não deve redirecionar para /login?next=… (corrida com o logout).
-  const leaving = !logout.isIdle;
+  const leaving = !logout.isIdle || isLeaving();
   const unauthorized = !leaving && (isUnauthorized(me.error) || isUnauthorized(sessions.error));
 
   useEffect(() => {
@@ -148,19 +144,3 @@ function SessionList({ query }: { query: UseQueryResult<SessionPage> }) {
     </section>
   );
 }
-
-function UnverifiedNotice() {
-  const resend = useMutation({ mutationFn: accountsApi.resendVerification });
-  return (
-    <Alert tone="warning">
-      <p className="font-semibold">{t("unverified.title")}</p>
-      <p className="mt-1">{t("unverified.body")}</p>
-      {resend.isSuccess ? <p className="mt-2">{t("unverified.sent")}</p> : null}
-      {resend.isError ? <p className="mt-2 text-danger">{errorMessage(resend.error)}</p> : null}
-      <Button variant="link" className="mt-2" onClick={() => resend.mutate()} disabled={resend.isPending}>
-        {resend.isPending ? t("unverified.resending") : t("unverified.resend")}
-      </Button>
-    </Alert>
-  );
-}
-

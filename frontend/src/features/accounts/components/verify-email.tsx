@@ -36,7 +36,7 @@ export function VerifyEmail() {
     return (
       <div className="flex flex-col gap-4">
         <Alert tone="success">{t("verify.success")}</Alert>
-        <Link href="/settings/sessions" className={buttonClasses("primary")}>
+        <Link href="/profile" className={buttonClasses("primary")}>
           {t("verify.continue")}
         </Link>
       </div>

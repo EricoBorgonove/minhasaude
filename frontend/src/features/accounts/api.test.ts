@@ -7,10 +7,10 @@ import { ApiError } from "@/lib/http";
 describe("navegação segura de contas", () => {
   it("aceita só caminhos internos em next (evita open redirect)", () => {
     expect(safeNextPath("/settings/sessions")).toBe("/settings/sessions");
-    expect(safeNextPath("//evil.example")).toBe("/settings/sessions");
-    expect(safeNextPath("/\\evil.example")).toBe("/settings/sessions");
-    expect(safeNextPath("https://evil.example")).toBe("/settings/sessions");
-    expect(safeNextPath(null)).toBe("/settings/sessions");
+    expect(safeNextPath("//evil.example")).toBe("/profile");
+    expect(safeNextPath("/\\evil.example")).toBe("/profile");
+    expect(safeNextPath("https://evil.example")).toBe("/profile");
+    expect(safeNextPath(null)).toBe("/profile");
   });
 
   it("monta a URL de início OAuth no mesmo origin", () => {

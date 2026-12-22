@@ -82,7 +82,7 @@ export function oauthStartUrl(provider: OAuthProviderId, next?: string): string 
 }
 
 /** Aceita apenas caminhos internos ("/x"), recusando "//host" e URLs absolutas (open redirect). */
-export function safeNextPath(value: string | null | undefined, fallback = "/settings/sessions"): string {
+export function safeNextPath(value: string | null | undefined, fallback = "/profile"): string {
   if (!value || !value.startsWith("/") || value.startsWith("//") || value.startsWith("/\\")) return fallback;
   return value;
 }
