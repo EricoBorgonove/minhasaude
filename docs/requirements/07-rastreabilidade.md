@@ -41,3 +41,8 @@
 | T01 | AC-01.2 health 200 sem dados privados | `apps/core/tests/test_health.py`, `test_contract.py`, `frontend/e2e/home.spec.ts` |
 | T01 | AC-01.3 serviços internos não publicados | `test_clean_compose_boot.sh` (config e `docker ps`), redes `internal: true` |
 | T01 | AC-01.4 lint e testes passam | `make lint`, `make test-backend`, `make test-frontend`, `make test-e2e`, CI `.github/workflows/ci.yml` |
+| T02 | AC-02.1 e-mail único normalizado | `accounts/tests/test_register_and_verify.py` (`test_account_boundaries_duplicate_email_any_casing`), constraint `user_email_ci_unique` |
+| T02 | AC-02.2 não verificada não acessa saúde | `IsVerifiedUser` como permissão padrão; `test_unverified_user_can_log_in_but_not_access_health` e `test_verified_user_accesses_health_and_anonymous_gets_401` (rota-sonda) |
+| T02 | AC-02.3 OAuth state/nonce/PKCE e sem vínculo por e-mail não verificado | `accounts/tests/test_oauth.py` (IdP sintético: state/nonce/PKCE, form_post Apple, `email_not_verified`, `account_exists_unverified`) |
+| T02 | AC-02.4 sessão revogada perde acesso imediatamente | `test_account_boundaries_revoked_session_loses_access_immediately`; `frontend/e2e/accounts.spec.ts` (dois contextos) |
+| T02 | Fronteira 18+ (2009-12-20 rejeitado, 2008-12-19 aceito em 2026-12-19) | `test_account_boundaries_age`; `frontend/src/features/accounts/schemas.test.ts` |
