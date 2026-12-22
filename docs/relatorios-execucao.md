@@ -463,3 +463,63 @@ Você aceita a T02 para eu marcá-la como concluída e apresentar o plano da T03
 ### Aceite (21/12/2026)
 
 "Aceito, marque como concluída e apresente o plano da T03." Status: COMPLETED.
+
+---
+
+## T03 — Perfil e histórico de saúde
+
+### Plano (apresentado em 21/12/2026)
+
+A T02 está `COMPLETED` e enviada ao GitHub (CI run 50951021115). A dependência da T03 está atendida e o repositório está limpo.
+
+#### Objetivo
+Perfil de saúde do próprio titular, com nome de exibição, nascimento (lido da conta, sem edição), altura histórica, tipo sanguíneo opcional, alergias, condições, histórico clínico (cirurgias e histórico familiar) e contatos de emergência. A ficha em PDF fica para a T26.
+
+#### O que será construído
+- **Backend: app `profiles`** com 6 tabelas, todas com `owner` obtido da sessão e uma migration nova (`profiles.0001_initial`):
+  - `HealthProfile`: um por titular, criado no primeiro acesso.
+  - `HeightRecord`.
+  - `HealthCondition`.
+  - `Allergy`.
+  - `ClinicalHistory`.
+  - `EmergencyContact`.
+- **27 rotas do contrato:**
+  - `GET` e `PATCH /profile`.
+  - CRUD de `/heights`, `/conditions`, `/allergies`, `/clinical-history` e `/emergency-contacts`.
+  - Listas com cursor e `limit` até 100. `If-Match` (versão) em PATCH e DELETE, com 409 quando a versão está desatualizada.
+- **Selector `height_at(user, momento)`:** devolve a última altura medida até aquele momento. A T05 o usará para o IMC.
+- **Regras:**
+  - Altura entre 50,0 e 272,0 cm com até 1 casa decimal; data entre o nascimento e agora (AC-03.1).
+  - Tipo sanguíneo só entre os 8 valores ABO/Rh ou vazio, exibido como "Não informado" e nunca deduzido (AC-03.2).
+  - Todos os campos de saúde são opcionais: um perfil vazio funciona normalmente (AC-03.3).
+  - Não existe nenhum campo, rota ou vínculo de dependente (AC-03.4).
+- **Acesso:** apenas contas com e-mail confirmado (permissão padrão da T02). Objeto de outra conta ou ID inválido retorna 404. Staff não tem rota. Logs sem conteúdo clínico.
+- **Frontend:**
+  - `/profile`: dados básicos, altura atual e histórico de alturas.
+  - `/profile/history`: condições, alergias, cirurgias e histórico familiar.
+  - `/profile/emergency-contacts`.
+  - Estados vazio, carregando, erro e sem conexão; teclado e tema claro/escuro; confirmação antes de excluir; o formulário preserva o que foi digitado quando há erro.
+- **Testes:**
+  - Primeiro, testes falhantes por critério, incluindo o obrigatório `test_profile_height_history` (170 cm e depois 175 cm: a consulta anterior à segunda medida retorna 170; outra conta não vê os contatos).
+  - Isolamento entre dois usuários em todas as rotas (listar, ver, editar, excluir) e teste de contrato.
+  - Vitest das telas e um E2E do fluxo completo, com acessibilidade.
+- **Documentação:** contrato OpenAPI refinado, dicionário de dados, ADR-013, PROGRESS, CHANGELOG, matriz de rastreabilidade e este documento.
+
+#### Decisões para aprovação
+| # | Lacuna | Recomendação |
+|---|---|---|
+| **D1** | "Peso inicial derivado" depende de pesagens, que só existem na T05 | Não criar campo nem valor de peso agora. A T05 acrescenta o peso inicial derivado ao perfil; até lá a tela não mostra peso. |
+| **D2** | Tipos de histórico clínico | `kind` com 4 valores: `surgery` (cirurgia), `family_history` (histórico familiar), `hospitalization` (internação) e `other` (outro), com descrição em texto livre. |
+| **D3** | Valores de status e gravidade não definidos | Condição: `active`, `controlled` ou `resolved` (padrão `active`; o contrato preliminar não tinha `status` na entrada, então será acrescentado). Alergia: gravidade `mild`, `moderate`, `severe` ou vazio, com aviso de que o registro não garante segurança. |
+| **D4** | `If-Match` em PATCH e DELETE | Obrigatório: sem o cabeçalho, 400 `if_match_required`; versão desatualizada, 409. Evita sobrescrever em silêncio edições feitas em outro dispositivo. |
+| **D5** | `Idempotency-Key` em POST | Implementar agora, de forma genérica no `core`, com cabeçalho opcional. A mesma chave repete a resposta original; chave igual com conteúdo diferente gera 409. Os registros expiram em 24 h, com limpeza diária pelo Celery beat. Todas as tarefas seguintes e o modo offline (T28) dependem disso. |
+| **D6** | Campos internos nas respostas | Não devolver `owner_id`, conforme a regra "DTO sem campos internos". O dono é sempre o titular da sessão. |
+| **D7** | Navegação entre telas | Criar uma barra superior mínima para usuários logados (Perfil, Histórico, Contatos, Sessões, Sair) e passar o destino padrão após o login para `/profile`. A T04 substitui essa barra pelo AppShell completo. |
+| **D8** | Contatos de emergência são dados de terceiros | No máximo 10 contatos. Telefone validado com 8 a 15 dígitos (aceita `+`, espaços, parênteses e hífens). Aviso na tela para cadastrar só quem concordou. Os contatos não são compartilhados até o cartão de emergência (T23). |
+
+#### Fora do escopo
+Ficha PDF (T26), peso e IMC (T05), cartão de emergência e compartilhamento (T23), exportação e exclusão de conta (T27), auditoria administrativa, dependentes, catálogo CID e qualquer sugestão clínica.
+
+#### Riscos
+- A barra mínima (D7) será substituída na T04, com retrabalho pequeno e intencional.
+- A idempotência (D5) acrescenta uma tabela ao `core`. Ela guarda a resposta original por 24 h, com o mesmo isolamento por dono.
