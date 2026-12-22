@@ -191,7 +191,7 @@ def pkce_challenge(verifier: str) -> str:
     return base64.urlsafe_b64encode(digest).rstrip(b"=").decode()
 
 
-def safe_next(value: str | None, default: str = "/settings/sessions") -> str:
+def safe_next(value: str | None, default: str = "/profile") -> str:
     """Somente caminhos locais: evita open redirect."""
     if not value or not value.startswith("/") or value.startswith("//") or "\\" in value:
         return default
