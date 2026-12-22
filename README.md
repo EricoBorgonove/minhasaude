@@ -37,6 +37,11 @@ As migrations são aplicadas pelo serviço `migrate`, que roda uma vez antes do 
 - **Google e Apple:** só aparecem quando há credenciais (`GOOGLE_CLIENT_ID`/`GOOGLE_CLIENT_SECRET`; `APPLE_CLIENT_ID`/`APPLE_TEAM_ID`/`APPLE_KEY_ID`/`APPLE_PRIVATE_KEY`). Registre nos consoles a URI de retorno `{PUBLIC_BASE_URL}/api/v1/auth/oauth/google/callback` (ou `/apple/callback`).
 - Telas: `/register`, `/verify`, `/login`, `/forgot-password`, `/reset-password`, `/settings/sessions` e `/privacidade` (aviso preliminar).
 
+### Perfil de saúde (T03)
+
+- Telas autenticadas (conta verificada): `/profile` (dados básicos e altura histórica), `/profile/history` (condições, alergias, cirurgias e histórico familiar) e `/profile/emergency-contacts`. Após o login, o destino padrão é `/profile`.
+- API: `GET/PATCH /api/v1/profile` e CRUD de `heights`, `conditions`, `allergies`, `clinical-history` e `emergency-contacts`. Alterações e exclusões exigem `If-Match` com a `version` atual. Criações aceitam `Idempotency-Key` (UUID). As listas usam cursor `{results, next}` (ADR-013).
+
 Use apenas dados sintéticos. O comando `docker compose exec backend python manage.py seed_dev` se recusa a rodar fora de `DEBUG`.
 
 ## Gates de qualidade
