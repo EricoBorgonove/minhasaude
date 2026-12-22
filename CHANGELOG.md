@@ -2,6 +2,15 @@
 
 ## [Não lançado]
 
+### T02 — Contas, autenticação e sessões (22/12/2026)
+- Usuário customizado (UUID, e-mail único normalizado, Argon2id), identidades sociais, sessões revogáveis e aceites de privacidade versionados (`accounts.0001_initial`).
+- Cadastro 18+ com resposta anti-enumeração, verificação de e-mail, login com bloqueio por tentativas, logout, recuperação de senha (revoga todas as sessões), lista e revogação de sessões.
+- Login com Google (OIDC + PKCE) e Apple (form_post, client secret ES256), com state/nonce e vinculação só com e-mail verificado nos dois lados; provedores sem credenciais ficam indisponíveis.
+- E-mails transacionais via Celery pelo Mailu; Mailpit apenas no E2E; rede `egress` só para backend e worker.
+- Telas `/login`, `/register`, `/verify`, `/forgot-password`, `/reset-password`, `/settings/sessions` e aviso de privacidade preliminar.
+- Contrato OpenAPI de `auth/*` refinado a partir da implementação; serviço `migrate` (automático em dev/E2E, manual em produção).
+- ADR-012.
+
 ### T01 — Fundação do repositório (19/12/2026)
 - Monorepo com backend Django 5.2 LTS/DRF (Python 3.13, `uv.lock`) e frontend Next.js 16/React 19/TypeScript 6 (`package-lock.json`).
 - Settings `base/dev/test/prod`; produção recusa iniciar sem segredo forte, hosts e origens CSRF; `REGISTRATION_OPEN=false` por padrão.

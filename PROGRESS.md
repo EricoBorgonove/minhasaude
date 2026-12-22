@@ -6,7 +6,7 @@ Baseline 19/12/2026: planejamento aprovado pelo responsável em 19/12/2026 (T00)
 |---|---|---|
 | T00 | COMPLETED | Pacote de especificações aprovado em 19/12/2026 (commit c38608c) |
 | T01 | COMPLETED | Aceita pelo responsável em 21/12/2026; CI run 50542028752 (commit 94050e3) |
-| T02 | PENDING | — |
+| T02 | IN_REVIEW | Gates locais e CI run 50951021115 verdes (commit f8a8d1f); aguardando aceite |
 | T03 | PENDING | — |
 | T04 | PENDING | — |
 | T09 | PENDING | — |
@@ -66,3 +66,34 @@ Data, tarefa, arquivos, comandos e resultados reais, migrations, segurança, com
 - **Decisões arquiteturais:** ADR-008, ADR-009, ADR-010, ADR-011.
 - **Commits:** c38608c, d9f4f7f, 2da8a11, 7ab0cd7, e84543d, 6ca6e80, 16d28d1, 2d68fd5, 8efff70, 0a7d9e2, 1d7128e, 407cc66, e94d251, e5de279, 0604dae, 94050e3.
 - **Próxima tarefa:** T02 — Contas, autenticação e sessões.
+
+### T02 — Contas, autenticação e sessões
+- **Início:** 21/12/2026 · **Conclusão técnica:** 22/12/2026 · **Status:** IN_REVIEW (aguardando aceite do responsável)
+- **Decisões do responsável (21/12/2026):** login por e-mail/senha, Google e Apple (d1); envio pelo Mailu `naoresponda@borgonove.com` (d3); cadastro aberto (d4); rede de saída (d6). Registradas no ADR-012.
+- **Arquivos criados:**
+  - Backend: `backend/apps/accounts/` (models, migration `0001_initial`, authentication, sessions, middleware, device, validators, tokens, emails, tasks, throttles, oauth, services, serializers, views, urls, schema, testes), `apps/core/{models,ownership,permissions,serializers}.py`, `config/urls_api.py`.
+  - Frontend: `src/features/accounts/` (api, schemas, erros, componentes, testes), `src/components/ui/{button,alert,form-field}.tsx`, `src/app/providers.tsx`, rotas `/login`, `/register`, `/verify`, `/forgot-password`, `/reset-password`, `/settings/sessions`, `/privacidade`, `e2e/accounts.spec.ts`, `e2e/support/mailpit.ts`.
+  - Infra/docs: `infrastructure/scripts/refine_openapi.py`, `docs/adr/0012-contas-autenticacao-e-sessoes.md`.
+- **Arquivos modificados:** settings `base/test/prod`, `config/urls.py`, `pyproject.toml`/`uv.lock`, `package.json`/`package-lock.json`, `lib/http.ts` (CSRF automático), home, mensagens pt-BR, `compose.yaml`/`compose.e2e.yaml`/`compose.prod.yaml`, `.env.example`, `docs/api/openapi.json`, `docs/database/02-dicionario.md`, `docs/requirements/07-rastreabilidade.md`, `README.md`.
+- **Migrations:** `accounts.0001_initial` (user, social_identity, user_session, privacy_acceptance). Ela é aplicada em banco vazio pelo serviço `migrate`. `makemigrations --check`: "No changes detected".
+- **Endpoints:** `GET auth/providers`, `POST auth/register`, `POST auth/verify-email`, `POST auth/verify-email/resend`, `POST auth/login`, `POST auth/logout`, `POST auth/password/forgot`, `POST auth/password/reset`, `GET auth/oauth/{provider}/start`, `GET|POST auth/oauth/{provider}/callback`, `GET auth/oauth/pending`, `GET auth/me`, `GET auth/sessions`, `POST auth/sessions/{id}/revoke`.
+- **Testes, com resultados reais:**
+  - Fase vermelha: com OAuth ignorado, "27 failed, 43 passed, 32 errors"; `test_oauth.py` não coletava (módulo inexistente).
+  - `make test-backend`: 118 passed; cobertura total 94%; contrato OpenAPI conferido.
+  - `make test-frontend`: 49 passed. `make lint`: Ruff, ESLint (0 avisos) e tsc sem erros.
+  - `make test-e2e`: 27 passed (3 viewports). Inclui fluxo completo com Mailpit: cadastro, verificação, duas sessões, revogação, logout, redefinição e novo login. Também axe WCAG 2.2 AA claro/escuro em 4 telas de conta.
+  - `make test-compose-boot`: PASSOU. `make test-security`: pip-audit sem vulnerabilidades, npm audit 0, gitleaks "no leaks found".
+  - CI GitHub Actions: run 50951021115 (commit f8a8d1f), 4/4 jobs com sucesso.
+- **Critérios de aceitação:** AC-02.1 a AC-02.4 e o teste focal `test_account_boundaries` atendidos (evidências na matriz de rastreabilidade).
+- **Problemas encontrados e corrigidos:**
+  - Nenhuma etapa aplicava migrations (o T01 não tinha modelos), e o cadastro no E2E dava 500. Corrigido com o serviço `migrate`.
+  - Corrida entre o logout e o redirecionamento de sessão perdida. Corrigido, com teste de regressão.
+  - Timeouts do E2E com a stack de dev rodando em paralelo na VM de cerca de 4 GiB. A stack de dev foi parada (volumes preservados) e as esperas de passos lentos do servidor foram ampliadas (hash Argon2id).
+- **Limitações e pendências do responsável:**
+  - `SMTP_PASSWORD` deve ser preenchido só no `.env` local ou do servidor. Desta máquina, `mail.borgonove.com` não respondeu nas portas 25/465/587/993, por isso o envio real pelo Mailu não foi verificado.
+  - Credenciais Google/Apple não configuradas: os botões não aparecem. O fluxo foi validado só com um IdP sintético nos testes.
+  - O aviso de privacidade é preliminar e depende de revisão jurídica.
+  - O deploy em produção depende da VPS e dos gates.
+- **Decisões arquiteturais:** ADR-012.
+- **Commits:** e157f4c, 7bdfb55, 1bccb33, 50fa9d5, af148dc, 0893da1, 0c20f25, f7b21ef, 0885828, 56cf74d, 5da8be7, ef8f55f, 0e7b6d0, 1536df6, 2dd8912, f8a8d1f.
+- **Próxima tarefa (após aceite):** T03 — Perfil e histórico de saúde.
