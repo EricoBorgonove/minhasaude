@@ -77,15 +77,22 @@ describe("SessionsPanel", () => {
     expect(api.calls.filter((c) => c.key === "POST /auth/verify-email/resend")).toHaveLength(1);
   });
 
-  it("sai da conta e limpa o estado", async () => {
+  it("sai da conta e vai para /login sem corrida com o redirecionamento de sessão perdida", async () => {
+    let loggedOut = false;
     const api = mockApi({
-      "GET /auth/me": { status: 200, body: ME },
+      "GET /auth/me": () =>
+        loggedOut ? { status: 401, body: errorBody("not_authenticated", "x") } : { status: 200, body: ME },
       "GET /auth/sessions": { status: 200, body: { results: [CURRENT], next: null } },
-      "POST /auth/logout": { status: 204 },
+      "POST /auth/logout": () => {
+        loggedOut = true;
+        return { status: 204 };
+      },
     });
     renderWithClient(<SessionsPanel />);
     await userEvent.click(await screen.findByRole("button", { name: "Sair desta conta" }));
     await vi.waitFor(() => expect(nav.replace).toHaveBeenCalledWith("/login"));
+    await new Promise((resolve) => setTimeout(resolve, 50));
+    expect(nav.replace).not.toHaveBeenCalledWith("/login?next=/settings/sessions");
     expect(new Headers(api.calls.find((c) => c.key === "POST /auth/logout")?.init.headers).get("X-CSRFToken")).toBe(
       "token-sintetico",
     );

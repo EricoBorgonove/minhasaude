@@ -24,7 +24,16 @@ export function SessionsPanel() {
     enabled: me.isSuccess,
     retry: false,
   });
-  const unauthorized = isUnauthorized(me.error) || isUnauthorized(sessions.error);
+  const logout = useMutation({
+    mutationFn: accountsApi.logout,
+    onSettled: () => {
+      router.replace("/login");
+      queryClient.clear();
+    },
+  });
+  // Depois de pedir logout, o 401 esperado não deve redirecionar para /login?next=… (corrida com o logout).
+  const leaving = !logout.isIdle;
+  const unauthorized = !leaving && (isUnauthorized(me.error) || isUnauthorized(sessions.error));
 
   useEffect(() => {
     // Sessão ausente ou revogada em outro dispositivo: volta ao login sem manter dados em memória.
@@ -34,16 +43,10 @@ export function SessionsPanel() {
     }
   }, [unauthorized, queryClient, router]);
 
-  const logout = useMutation({
-    mutationFn: accountsApi.logout,
-    onSettled: () => {
-      queryClient.clear();
-      router.replace("/login");
-    },
-  });
-
-  if (me.isPending || unauthorized) return <p role="status">{t("common.loading")}</p>;
-  if (me.isError) return <Alert tone="error">{errorMessage(me.error)}</Alert>;
+  if (me.isPending || unauthorized || logout.isSuccess || (leaving && !me.data)) {
+    return <p role="status">{t("common.loading")}</p>;
+  }
+  if (!me.data) return <Alert tone="error">{errorMessage(me.error)}</Alert>;
 
   return (
     <div className="flex flex-col gap-6">
