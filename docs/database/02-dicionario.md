@@ -58,76 +58,94 @@ Campos obrigatórios não aceitam null, exceto opcionais marcados. Defaults são
 | revoked_at | timestamptz | Sim | Revogação do consentimento |
 
 ## HealthProfile — health_profile (T03)
+Um por titular (`owner_id` único), criado sob demanda no primeiro `GET /profile`. Sem peso (D1); data de nascimento vem de `user.birth_date`; altura atual é derivada de `height_record`.
 | Campo | Tipo lógico | Nulo | Descrição |
 |---|---|---|---|
 | id | uuid | Não | Identificador UUID |
 | created_at | timestamptz | Não | Criação UTC |
 | updated_at | timestamptz | Não | Última alteração UTC |
-| version | integer | Não | Controle otimista |
-| owner_id | uuid | Não | FK para User |
-| display_name | text | Não | display name |
-| blood_type | text | Sim | blood type |
-| notes | text | Sim | notes |
+| version | integer | Não | Controle otimista (`If-Match`/`ETag`, ADR-013) |
+| owner_id | uuid | Não | FK para User (`RESTRICT`); sempre o titular da sessão, nunca exposto na API |
+| display_name | varchar(255) | Não | Nome de exibição; vazio = não informado |
+| blood_type | varchar(3) | Sim | `A+`, `A-`, `B+`, `B-`, `AB+`, `AB-`, `O+`, `O-` (check `health_profile_blood_type_valid`); nulo = não informado |
+| notes | text (≤10 000) | Sim | Observações livres do titular |
 
 ## HeightRecord — height_record (T03)
+Altura histórica (D1). Índice `height_owner_measured_idx` (owner, -measured_at).
 | Campo | Tipo lógico | Nulo | Descrição |
 |---|---|---|---|
 | id | uuid | Não | Identificador UUID |
 | created_at | timestamptz | Não | Criação UTC |
 | updated_at | timestamptz | Não | Última alteração UTC |
-| version | integer | Não | Controle otimista |
-| owner_id | uuid | Não | FK para User |
-| measured_at | timestamptz | Não | measured at |
-| height_cm | numeric(18,6) | Não | height cm |
+| version | integer | Não | Controle otimista (`If-Match`/`ETag`, ADR-013) |
+| owner_id | uuid | Não | FK para User (`RESTRICT`); sempre o titular da sessão, nunca exposto na API |
+| measured_at | timestamptz | Não | Data da medição; não futura e não anterior ao nascimento (fuso do titular) |
+| height_cm | numeric(18,6) | Não | 50,0–272,0 cm (check `height_record_range`); API aceita 1 casa decimal |
 
 ## HealthCondition — health_condition (T03)
+Índice `condition_owner_idx` (owner, -created_at).
 | Campo | Tipo lógico | Nulo | Descrição |
 |---|---|---|---|
 | id | uuid | Não | Identificador UUID |
 | created_at | timestamptz | Não | Criação UTC |
 | updated_at | timestamptz | Não | Última alteração UTC |
-| version | integer | Não | Controle otimista |
-| owner_id | uuid | Não | FK para User |
-| name | text | Não | name |
-| onset_date | date | Sim | onset date |
-| status | text | Não | status |
-| notes | text | Sim | notes |
+| version | integer | Não | Controle otimista (`If-Match`/`ETag`, ADR-013) |
+| owner_id | uuid | Não | FK para User (`RESTRICT`); sempre o titular da sessão, nunca exposto na API |
+| name | varchar(255) | Não | Nome informado pelo titular |
+| onset_date | date | Sim | Início; não futuro e não anterior ao nascimento |
+| status | varchar | Não | `active` (padrão), `controlled`, `resolved` (D3) |
+| notes | text (≤10 000) | Sim | Observações |
 
 ## Allergy — allergy (T03)
+Índice `allergy_owner_idx` (owner, -created_at). A tela exibe aviso de que o registro não garante segurança (D3).
 | Campo | Tipo lógico | Nulo | Descrição |
 |---|---|---|---|
 | id | uuid | Não | Identificador UUID |
 | created_at | timestamptz | Não | Criação UTC |
 | updated_at | timestamptz | Não | Última alteração UTC |
-| version | integer | Não | Controle otimista |
-| owner_id | uuid | Não | FK para User |
-| name | text | Não | name |
-| reaction | text | Sim | reaction |
-| severity | text | Sim | severity |
+| version | integer | Não | Controle otimista (`If-Match`/`ETag`, ADR-013) |
+| owner_id | uuid | Não | FK para User (`RESTRICT`); sempre o titular da sessão, nunca exposto na API |
+| name | varchar(255) | Não | Substância/agente |
+| reaction | text (≤10 000) | Sim | Reação descrita pelo titular |
+| severity | varchar | Sim | `mild`, `moderate`, `severe`; nulo = não informado (D3) |
 
 ## ClinicalHistory — clinical_history (T03)
+Índice `clinical_owner_idx` (owner, -created_at).
 | Campo | Tipo lógico | Nulo | Descrição |
 |---|---|---|---|
 | id | uuid | Não | Identificador UUID |
 | created_at | timestamptz | Não | Criação UTC |
 | updated_at | timestamptz | Não | Última alteração UTC |
-| version | integer | Não | Controle otimista |
-| owner_id | uuid | Não | FK para User |
-| kind | text | Não | kind |
-| description | text | Não | description |
-| event_date | date | Sim | event date |
+| version | integer | Não | Controle otimista (`If-Match`/`ETag`, ADR-013) |
+| owner_id | uuid | Não | FK para User (`RESTRICT`); sempre o titular da sessão, nunca exposto na API |
+| kind | varchar(24) | Não | `surgery`, `family_history`, `hospitalization`, `other` (D2) |
+| description | text (≤10 000) | Não | Descrição |
+| event_date | date | Sim | Não futura; anterior ao nascimento só para `family_history` |
 
 ## EmergencyContact — emergency_contact (T03)
+Máximo de 10 por titular (D8, `409 emergency_contact_limit`). Índice `contact_owner_idx` (owner, -created_at).
 | Campo | Tipo lógico | Nulo | Descrição |
 |---|---|---|---|
 | id | uuid | Não | Identificador UUID |
 | created_at | timestamptz | Não | Criação UTC |
 | updated_at | timestamptz | Não | Última alteração UTC |
-| version | integer | Não | Controle otimista |
-| owner_id | uuid | Não | FK para User |
-| name | text | Não | name |
-| relationship | text | Não | relationship |
-| phone | text | Não | phone |
+| version | integer | Não | Controle otimista (`If-Match`/`ETag`, ADR-013) |
+| owner_id | uuid | Não | FK para User (`RESTRICT`); sempre o titular da sessão, nunca exposto na API |
+| name | varchar(255) | Não | Nome do contato (que consentiu, conforme aviso na tela) |
+| relationship | varchar(100) | Não | Relação com o titular |
+| phone | varchar(32) | Não | 8–15 dígitos; aceita `+`, espaço, parênteses, ponto e hífen |
+
+## IdempotencyRecord — idempotency_record (T03, core)
+Repetições de `POST` com `Idempotency-Key` (D5, ADR-013). Sem `version`: registro imutável. Expira em 24 h; purga diária por Celery beat (`core.purge_idempotency_records`). Único (`owner_id`, `key`) — `idempotency_owner_key_unique`; índice `idempotency_created_idx` (created_at).
+| Campo | Tipo lógico | Nulo | Descrição |
+|---|---|---|---|
+| id | bigint | Não | Identificador sequencial interno (nunca exposto) |
+| owner_id | uuid | Não | FK para User (`CASCADE`) |
+| key | uuid | Não | Valor do cabeçalho `Idempotency-Key` |
+| fingerprint | varchar(64) | Não | SHA-256 de método, caminho e corpo |
+| response_status | smallint | Não | Status 2xx original |
+| response_body | jsonb | Não | Corpo original (pode conter texto do próprio titular; nunca logado) |
+| created_at | timestamptz | Não | Criação UTC |
 
 ## DashboardLayout — dashboard_layout (T04)
 | Campo | Tipo lógico | Nulo | Descrição |
