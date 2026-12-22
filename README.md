@@ -56,6 +56,7 @@ Use apenas dados sintéticos. O comando `docker compose exec backend python mana
 
 - [CLAUDE.md](CLAUDE.md) e [AGENTS.md](AGENTS.md): regras permanentes para agentes.
 - [BACKLOG.md](BACKLOG.md) e [PROGRESS.md](PROGRESS.md): ordem das tarefas e status.
+- [docs/relatorios-execucao.md](docs/relatorios-execucao.md): planos, decisões do responsável e relatórios integrais de cada tarefa.
 - [docs/requirements](docs/requirements): visão, requisitos funcionais e não funcionais, regras, casos de uso, roadmap.
 - [docs/architecture](docs/architecture), [docs/database](docs/database), [docs/api](docs/api): arquitetura, dicionário de dados, DDL de referência (não executar) e contrato OpenAPI.
 - [docs/design](docs/design), [docs/security](docs/security), [docs/testing](docs/testing), [docs/deployment](docs/deployment): telas, LGPD/PWA, testes, Docker/CI/CD/backup.

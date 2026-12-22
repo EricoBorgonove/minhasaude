@@ -6,7 +6,7 @@ Baseline 19/12/2026: planejamento aprovado pelo responsável em 19/12/2026 (T00)
 |---|---|---|
 | T00 | COMPLETED | Pacote de especificações aprovado em 19/12/2026 (commit c38608c) |
 | T01 | COMPLETED | Aceita pelo responsável em 21/12/2026; CI run 50542028752 (commit 94050e3) |
-| T02 | IN_REVIEW | Gates locais e CI run 50951021115 verdes (commit f8a8d1f); aguardando aceite |
+| T02 | COMPLETED | Aceita pelo responsável em 21/12/2026; CI run 50951021115 (commit f8a8d1f) |
 | T03 | PENDING | — |
 | T04 | PENDING | — |
 | T09 | PENDING | — |
@@ -68,7 +68,7 @@ Data, tarefa, arquivos, comandos e resultados reais, migrations, segurança, com
 - **Próxima tarefa:** T02 — Contas, autenticação e sessões.
 
 ### T02 — Contas, autenticação e sessões
-- **Início:** 21/12/2026 · **Conclusão técnica:** 21/12/2026 · **Status:** IN_REVIEW (aguardando aceite do responsável)
+- **Início:** 21/12/2026 · **Conclusão técnica:** 21/12/2026 · **Aceite:** 21/12/2026 · **Status:** COMPLETED
 - **Decisões do responsável (21/12/2026):** login por e-mail/senha, Google e Apple (d1); envio pelo Mailu `naoresponda@borgonove.com` (d3); cadastro aberto (d4); rede de saída (d6). Registradas no ADR-012.
 - **Arquivos criados:**
   - Backend: `backend/apps/accounts/` (models, migration `0001_initial`, authentication, sessions, middleware, device, validators, tokens, emails, tasks, throttles, oauth, services, serializers, views, urls, schema, testes), `apps/core/{models,ownership,permissions,serializers}.py`, `config/urls_api.py`.
