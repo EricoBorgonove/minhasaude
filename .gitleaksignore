@@ -1,0 +1,3 @@
+# Falsos positivos revisados manualmente (nunca credenciais reais). Formato: commit:arquivo:regra:linha.
+# Marcador sintético de conteúdo clínico em teste de logs (variável renomeada depois para `marker`).
+1157832585f5b219e3fb59c50c3a4377ed7d3912:backend/apps/profiles/tests/test_records.py:generic-api-key:167

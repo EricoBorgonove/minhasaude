@@ -164,6 +164,6 @@ def test_emergency_contacts_are_limited_to_ten(browser, owner):
 
 
 def test_clinical_content_is_not_logged(browser, owner, caplog):
-    secret = "Conteudo-Clinico-Sintetico-7731"
-    create(browser, "/conditions", name=secret, notes=secret)
-    assert secret not in caplog.text
+    marker = "Conteudo-Clinico-Sintetico-7731"
+    create(browser, "/conditions", name=marker, notes=marker)
+    assert marker not in caplog.text
