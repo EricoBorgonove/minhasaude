@@ -68,7 +68,7 @@ Data, tarefa, arquivos, comandos e resultados reais, migrations, segurança, com
 - **Próxima tarefa:** T02 — Contas, autenticação e sessões.
 
 ### T02 — Contas, autenticação e sessões
-- **Início:** 21/12/2026 · **Conclusão técnica:** 22/12/2026 · **Status:** IN_REVIEW (aguardando aceite do responsável)
+- **Início:** 21/12/2026 · **Conclusão técnica:** 21/12/2026 · **Status:** IN_REVIEW (aguardando aceite do responsável)
 - **Decisões do responsável (21/12/2026):** login por e-mail/senha, Google e Apple (d1); envio pelo Mailu `naoresponda@borgonove.com` (d3); cadastro aberto (d4); rede de saída (d6). Registradas no ADR-012.
 - **Arquivos criados:**
   - Backend: `backend/apps/accounts/` (models, migration `0001_initial`, authentication, sessions, middleware, device, validators, tokens, emails, tasks, throttles, oauth, services, serializers, views, urls, schema, testes), `apps/core/{models,ownership,permissions,serializers}.py`, `config/urls_api.py`.

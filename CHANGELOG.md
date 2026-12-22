@@ -2,7 +2,7 @@
 
 ## [Não lançado]
 
-### T02 — Contas, autenticação e sessões (22/12/2026)
+### T02 — Contas, autenticação e sessões (21/12/2026)
 - Usuário customizado (UUID, e-mail único normalizado, Argon2id), identidades sociais, sessões revogáveis e aceites de privacidade versionados (`accounts.0001_initial`).
 - Cadastro 18+ com resposta anti-enumeração, verificação de e-mail, login com bloqueio por tentativas, logout, recuperação de senha (revoga todas as sessões), lista e revogação de sessões.
 - Login com Google (OIDC + PKCE) e Apple (form_post, client secret ES256), com state/nonce e vinculação só com e-mail verificado nos dois lados; provedores sem credenciais ficam indisponíveis.
