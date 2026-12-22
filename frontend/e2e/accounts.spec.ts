@@ -1,21 +1,14 @@
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test, type Page } from "@playwright/test";
 
+import { login, PASSWORD, register, SERVER, syntheticEmail, verifyByEmail } from "./support/accounts";
 import { waitForLink } from "./support/mailpit";
 
-// Dados 100% sintéticos. Cada projeto (360/768/1440) usa um e-mail próprio.
-const PASSWORD = "Sintetica-Forte-2026!";
 const NEW_PASSWORD = "Sintetica-Nova-2026!";
-// Passos que dependem do servidor (hash Argon2id de 100 MiB, e-mail via Celery) são lentos na VM de CI/dev.
-const SERVER = { timeout: 20_000 };
 
-async function login(page: Page, email: string, password: string) {
-  await page.goto("/login");
-  await page.getByLabel("E-mail").fill(email);
-  await page.getByLabel("Senha", { exact: true }).fill(password);
-  await page.getByRole("button", { name: "Entrar" }).click();
-  await expect(page).toHaveURL(/\/settings\/sessions$/, SERVER);
-  await expect(page.getByText("Esta sessão")).toBeVisible();
+async function openSessions(page: Page) {
+  await page.goto("/settings/sessions");
+  await expect(page.getByText("Esta sessão")).toBeVisible(SERVER);
 }
 
 test.describe("Contas (T02): fluxo completo via nginx", () => {
@@ -23,22 +16,12 @@ test.describe("Contas (T02): fluxo completo via nginx", () => {
     test.slow(); // fluxo longo com e-mails assíncronos (Celery + Mailpit)
     const consoleErrors: string[] = [];
     page.on("pageerror", (err) => consoleErrors.push(err.message));
-    const email = `e2e-${testInfo.project.name}-${Date.now()}@example.test`;
+    const email = syntheticEmail(testInfo, "contas");
 
-    // Cadastro 18+ com aceite do aviso e consentimento de dados de saúde.
-    await page.goto("/register");
-    await page.getByLabel("E-mail").fill(email);
-    await page.getByLabel("Senha", { exact: true }).fill(PASSWORD);
-    await page.getByLabel("Confirme a senha").fill(PASSWORD);
-    await page.getByLabel("Data de nascimento").fill("1990-05-17");
-    await page.getByLabel(/Li e aceito o aviso de privacidade/).check();
-    await page.getByLabel(/Autorizo o tratamento dos dados de saúde/).check();
-    await page.getByRole("button", { name: "Criar conta" }).click();
-    await expect(page.getByText("Verifique seu e-mail")).toBeVisible(SERVER);
-
-    // Link de verificação chega por e-mail; o token sai da barra de endereço.
-    await page.goto(await waitForLink(email, /Confirme seu e-mail/, "/verify"));
-    await expect(page.getByText(/E-mail confirmado/)).toBeVisible(SERVER);
+    // Cadastro 18+ com aceite do aviso e consentimento de dados de saúde;
+    // link de verificação chega por e-mail e o token sai da barra de endereço.
+    await register(page, email);
+    await verifyByEmail(page, email);
     expect(new URL(page.url()).search).toBe("");
 
     // Duas sessões: a primeira encerra a segunda, que perde acesso imediatamente (AC-02.4).
@@ -47,12 +30,12 @@ test.describe("Contas (T02): fluxo completo via nginx", () => {
     const otherPage = await other.newPage();
     await login(otherPage, email, PASSWORD);
 
-    await page.reload();
-    await expect(page.getByRole("listitem")).toHaveCount(2);
+    await openSessions(page);
+    await expect(page.getByRole("main").getByRole("listitem")).toHaveCount(2);
     await page.getByRole("button", { name: /^Encerrar sessão:/ }).click();
     await page.getByRole("button", { name: /^Confirmar encerramento:/ }).click();
     await expect(page.getByText("Sessão encerrada.")).toBeVisible(SERVER);
-    await expect(page.getByRole("listitem")).toHaveCount(1);
+    await expect(page.getByRole("main").getByRole("listitem")).toHaveCount(1);
 
     await otherPage.reload();
     await expect(otherPage).toHaveURL(/\/login\?next=/, SERVER);
