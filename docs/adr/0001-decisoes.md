@@ -13,4 +13,5 @@
 | 010 | [Versões fixadas na fundação](0010-versoes-fixadas-t01.md) | TS 6.0, ESLint 9, Django 5.2 LTS, Node 24 LTS |
 | 011 | [CSP com nonce e E2E em build de produção](0011-csp-e-e2e-em-build-de-producao.md) | Produção estrita; E2E isolado |
 | 012 | [Contas, autenticação e sessões](0012-contas-autenticacao-e-sessoes.md) | Contrato `auth/*` refinado, OIDC Google/Apple, Mailu, rede egress, migrate |
+| 013 | [Perfil, concorrência e idempotência](0013-perfil-concorrencia-e-idempotencia.md) | D1–D8, `If-Match` obrigatório, `Idempotency-Key` 24 h, cursor `{results, next}`, `OwnedResourceViewSet` |
 Status: 001–007 decisões de planejamento aprovadas na revisão T00; 008–011 aceitas na T01.
