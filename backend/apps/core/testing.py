@@ -1,10 +1,9 @@
-import pytest
-from django.core.cache import cache
+"""Utilitários de teste compartilhados (somente testes; não importar em código de produção)."""
+
 from rest_framework.test import APIClient
 
-from .factories import SYNTHETIC_PASSWORD, UserFactory
-
 API = "/api/v1"
+SYNTHETIC_PASSWORD = "Sintetica-Forte-2026!"
 
 
 class CsrfClient(APIClient):
@@ -20,9 +19,30 @@ class CsrfClient(APIClient):
             self.get(f"{API}/auth/providers")
         return self.cookies["csrftoken"].value
 
-    def post_json(self, path, data=None, **extra):
+    @staticmethod
+    def _if_match(version):
+        return {} if version is None else {"HTTP_IF_MATCH": f'"{version}"'}
+
+    def post_json(self, path, data=None, *, idempotency_key=None, **extra):
+        if idempotency_key is not None:
+            extra["HTTP_IDEMPOTENCY_KEY"] = str(idempotency_key)
         return self.post(
             f"{API}{path}", data or {}, format="json", HTTP_X_CSRFTOKEN=self.csrf(), **extra
+        )
+
+    def patch_json(self, path, data=None, *, version=None, **extra):
+        return self.patch(
+            f"{API}{path}",
+            data or {},
+            format="json",
+            HTTP_X_CSRFTOKEN=self.csrf(),
+            **self._if_match(version),
+            **extra,
+        )
+
+    def delete_json(self, path, *, version=None, **extra):
+        return self.delete(
+            f"{API}{path}", HTTP_X_CSRFTOKEN=self.csrf(), **self._if_match(version), **extra
         )
 
     def api_get(self, path, **extra):
@@ -32,30 +52,3 @@ class CsrfClient(APIClient):
         response = self.post_json("/auth/login", {"email": user.email, "password": password})
         assert response.status_code == 200, response.content
         return response
-
-
-@pytest.fixture(autouse=True)
-def _clear_cache():
-    cache.clear()
-    yield
-    cache.clear()
-
-
-@pytest.fixture
-def browser():
-    return CsrfClient()
-
-
-@pytest.fixture
-def make_browser():
-    return CsrfClient
-
-
-@pytest.fixture
-def user(db):
-    return UserFactory()
-
-
-@pytest.fixture
-def other_user(db):
-    return UserFactory()

@@ -192,7 +192,7 @@ def test_existing_verified_account_is_linked_when_provider_verifies_email(browse
     location, _ = callback(
         browser, idp, claims={"sub": "g-4", "email": user.email.upper(), "email_verified": True}
     )
-    assert location == "https://saude.example.test/settings/sessions"
+    assert location == "https://saude.example.test/profile"
     assert SocialIdentity.objects.get().user == user
     assert browser.api_get("/auth/me").status_code == 200
 
@@ -215,7 +215,7 @@ def test_known_identity_logs_in_and_respects_safe_next(browser, idp, user):
     response = browser.get(
         "/api/v1/auth/oauth/google/callback", {"code": "c", "state": params["state"][0]}
     )
-    assert response["Location"] == "https://saude.example.test/settings/sessions"
+    assert response["Location"] == "https://saude.example.test/profile"
 
 
 def test_registration_closed_blocks_new_oauth_accounts(browser, idp, settings):

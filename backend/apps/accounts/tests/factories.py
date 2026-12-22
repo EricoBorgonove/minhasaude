@@ -4,8 +4,7 @@ import factory
 from django.utils import timezone
 
 from apps.accounts.models import User
-
-SYNTHETIC_PASSWORD = "Sintetica-Forte-2026!"
+from apps.core.testing import SYNTHETIC_PASSWORD
 
 
 class UserFactory(factory.django.DjangoModelFactory):
